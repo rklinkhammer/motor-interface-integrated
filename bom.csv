@@ -4,8 +4,8 @@ Qty (vehicle set),Value,Footprint,References (per board),Notes
 12,100k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"motor-board: R2,R4,R8",motor-board refs x4 boards
 8,100k 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"motor-board: R10,R11",motor-board refs x4 boards
 8,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"motor-board: R1,R3",motor-board refs x4 boards
+8,4.7k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"monitor: R16,R17,R7,R8; motor-board: R7",motor-board refs x4 boards
 6,10u 25V,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,"monitor: C1,C3; motor-board: C7",motor-board refs x4 boards
-6,4.7k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"monitor: R7,R8; motor-board: R7",motor-board refs x4 boards
 5,HiLetgo INA226 module (shunt removed),Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,monitor: U3; motor-board: U3,motor-board refs x4 boards
 5,Pololu D24V5F5 #2843,Pololu_Carriers:Pololu_D24V5F5_2843_Horizontal,monitor: U2; motor-board: U2,motor-board refs x4 boards
 4,100,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"monitor: R12,R13,R14,R15",

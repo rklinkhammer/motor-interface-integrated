@@ -24,28 +24,28 @@ VDD and SLEEP moved to +3V3 (C3 bypass follows); motor board regenerated,
 rerouted, silkscreened (ERC 0, parity OK, DRC 0/0) and the panel, gerbers
 and BOM rebuilt (panel DRC 0/0).
 
-## I2 — Five INA226s need an A1 strap, not just A0 — CLOSED (documented)
+## I2 — INA226 addressing — CLOSED (superseded by dual-bus change)
 
-A0 ∈ {GND, VS, SDA, SCL} with A1 = GND yields only **four** addresses — the
-four motor boards. The **battery module on the monitor must strap A1 ≠ GND**
-(e.g., A1 = VS, A0 = GND → 0x44). Assignment to adopt:
+The battery module now lives on its own local I2C bus (see I3), so A0 straps
+alone suffice. Assignment:
 
-| Device | A1 | A0 | Address |
-|---|---|---|---|
-| Motor 0 | GND | GND | 0x40 |
-| Motor 1 | GND | VS | 0x41 |
-| Motor 2 | GND | SDA | 0x42 |
-| Motor 3 | GND | SCL | 0x43 |
-| Battery (monitor) | VS | GND | 0x44 |
+| Device | Bus | A1 | A0 | Address |
+|---|---|---|---|---|
+| Motor 0 | I2C0 (harness) | GND | GND | 0x40 |
+| Motor 1 | I2C0 (harness) | GND | VS | 0x41 |
+| Motor 2 | I2C0 (harness) | GND | SDA | 0x42 |
+| Motor 3 | I2C0 (harness) | GND | SCL | 0x43 |
+| Battery (monitor) | I2C1 (local) | GND | GND | 0x40 (default, no straps) |
 
-## I3 — I2C bus across four 0.5 m harnesses — GATED (medium)
+## I3 — I2C bus across four 0.5 m harnesses — MITIGATED, still GATED (low)
 
-The bus is a star of four harness runs plus the local battery module.
-Estimated bus capacitance 200–400 pF; with 4.7 kΩ pull-ups the rise time is
-marginal against the 100 kHz standard-mode 1000 ns limit. At bring-up:
-measure rise time with all boards connected; if marginal, fit 2.2 kΩ at
-R7/R8 (monitor) and stay at ≤100 kHz. Keep SDA/SCL twisted with GND in the
-harness, away from motor leads.
+**2026-10-30: the monitor now uses both ESP32-S3 I2C controllers.** The
+harness bus (I2C0, GPIO15/16, R7/R8) carries only the four motor-board
+modules; the battery module moved to a local bus (I2C1, GPIO21/48, R16/R17).
+The harness star remains four runs (~200–400 pF total); at bring-up measure
+rise time with all boards connected; if marginal, fit 2.2 kΩ at R7/R8 and
+stay at ≤100 kHz. Keep SDA/SCL twisted with GND, away from motor leads. The
+local bus is short and uncritical.
 
 ## I4 — STOP_SENSE transient logic margin — FIRMWARE (low)
 
