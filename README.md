@@ -28,6 +28,9 @@ repository: `dmotor/DMOTOR_CONTROL.md`. Read it before schematic work.
 |---|---|
 | [motor-board/](motor-board/) | Per-motor PCB: **rev A schematic (ERC/parity-clean) + routed 3.5×3 in 2-layer PCB (0 DRC errors, 0 unconnected)** |
 | [monitor/](monitor/) | Central monitor/protection module: **rev A schematic + routed 3.5×3 in PCB (0 DRC violations, 0 unconnected)**, MON connections 2 per side |
+| [panel/](panel/) | **2×3 V-cut fabrication panel (187.9 × 238.7 mm): 5× motor-board (incl. 1 spare) + 1× monitor**, DRC clean, gerber zip |
+| [bom.csv](bom.csv) | Combined vehicle-set BOM: 4× motor-board + 1× monitor placed parts + off-board/plug-in items |
+| [tools/](tools/) | Workspace tools: `gen_bom.py`, `make_panel.py` (kikit) |
 | [libraries/](libraries/) | Retained footprint libraries (Pololu carrier, interface parts) |
 | `Modular.kicad_sym`, `Rails.kicad_sym` | Retained symbol libraries |
 | [candidates/](candidates/), [quotes/](quotes/) | Historical material for the archived designs |
@@ -36,6 +39,31 @@ repository: `dmotor/DMOTOR_CONTROL.md`. Read it before schematic work.
 No KiCad project exists at the root. `motor-board/` contains its own KiCad
 project with project-local `sym-lib-table` (generated `MotorBoard.kicad_sym`)
 and `fp-lib-table` referencing `${KIPRJMOD}/../libraries`.
+
+## Fabrication panel and BOM
+
+`tools/make_panel.py` (kikit 1.8.1) builds
+[panel/dmotor-panel.kicad_pcb](panel/dmotor-panel.kicad_pcb): a **2×3 V-cut
+panel, 187.9 × 238.7 mm with 5 mm rails**, carrying one full vehicle set —
+four motor-boards plus the monitor — with a fifth motor-board filling the
+sixth cell as a spare (both designs share the 88.9 × 76.2 mm outline, so all
+V-cuts run the full panel). Panel DRC: 0 violations, 0 unconnected; the
+per-board custom rules (2 mm motor/12 V widths with the SENSE_TAPS exemption)
+are preserved on the panel. Gerbers + drill:
+[panel/dmotor-panel-gerbers.zip](panel/dmotor-panel-gerbers.zip);
+preview: [panel/dmotor-panel-top.svg](panel/dmotor-panel-top.svg).
+
+`tools/gen_bom.py` writes [bom.csv](bom.csv): 38 line items, 157 placed
+components per vehicle set, plus the off-board/plug-in items (Pololu
+carriers, HiLetgo INA226 modules, ESP32-S3-DevKitC-1, battery shunt,
+ARM/STOP switches, sockets/shunts).
+
+**This is a prototype panel, not a released fabrication package.** Before
+ordering: verify the ESP32-S3-DevKitC-1 socket-row spacing and the HiLetgo
+module pin order against physical parts, confirm the fab's stackup/drill and
+V-cut capabilities, and review the 2 oz/1 oz copper decision for the motor
+boards' current paths. The user-edited F.Fab label removals (2026-10-30) were
+reviewed: both boards remain ERC/DRC-clean with netlist parity verified.
 
 ## Status
 
