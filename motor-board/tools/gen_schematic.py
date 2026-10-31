@@ -121,6 +121,16 @@ SYMS["2N3904"] = dict(ref="Q", w=2.54, h=5.08,
                             ("1", "E", 2.54, -5.08, 90, "passive"),
                             ("3", "C", 2.54, 5.08, 270, "passive")])
 
+# 3-terminal trimmer (1 = top, 2 = wiper out the right side, 3 = bottom)
+SYMS["RV"] = dict(ref="RV", w=1.016, h=2.54,
+                  pins=[("1", "1", 0.0, 3.81, 270, "passive"),
+                        ("2", "2", 3.81, 0.0, 180, "passive"),
+                        ("3", "3", 0.0, -3.81, 90, "passive")])
+
+# single-pin test point (wire loop)
+SYMS["TP"] = dict(ref="TP", w=1.27, h=1.27,
+                  pins=[("1", "1", 0.0, -2.54, 90, "passive")])
+
 for pw in POWER_NETS:
     SYMS[pw] = dict(ref="#PWR", power=True, w=0, h=0,
                     pins=[("1", pw, 0.0, 0.0, 90 if pw == "GND" else 270, "power_in")])
@@ -220,13 +230,24 @@ COMPONENTS = [
     ("R11", "R", "100k 1%", FP["R"], 140, 210, False, {"1": "IPROPI_F", "2": "GND"}),
     ("C6", "C", "10n", FP["C"], 155, 210, False, {"1": "IPROPI_F", "2": "GND"}),
     ("R9", "R", "10k", FP["R"], 170, 210, False, {"1": "+3V3", "2": "NFAULT"}),
-    # ITRIP current-regulation level select (DRV8263H 5-level pin): DNP =
-    # carrier default 3 V trip (~10 A @ 300 mV/A). Populate the datasheet
-    # level resistor chosen at D03b qualification (target ~3 A for the
-    # 2.3-2.6 A stall motors). NEVER fit 0R: ITRIP tied directly to GND
-    # DISABLES current regulation (Pololu #5238 docs).
-    ("R13", "R", "DNP (ITRIP level, D03b)", FP["R"], 185, 210, False,
-     {"1": "ITRIP", "2": "GND"}),
+    # ITRIP current-regulation level select (DRV8263H 5-level pin, senses
+    # resistance to GND): RV1 25-turn rheostat (wiper tied to the low end;
+    # wiper failure -> max resistance -> carrier default, not disable) in
+    # series with floor resistor R13 so the trimmer can never reach the
+    # disable band (ITRIP hard to GND DISABLES current regulation - Pololu
+    # #5238 docs). Shipped: RV1 fitted, R13 DNP -> chain open -> carrier
+    # default 3 V trip (~10 A @ 300 mV/A). D03b calibration: fit R13 (floor
+    # value or wire link per the full-datasheet level table), then trim RV1
+    # into the ~3 A band while measuring resistance/voltage at TP1 -> TP2.
+    ("RV1", "RV", "100k 25-turn 3296W",
+     "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+     185, 210, False, {"1": "ITRIP", "2": "ITRIP_SET", "3": "ITRIP_SET"}),
+    ("R13", "R", "DNP (ITRIP floor, D03b)", FP["R"], 200, 210, False,
+     {"1": "ITRIP_SET", "2": "GND"}),
+    ("TP1", "TP", "ITRIP", "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+     215, 210, False, {"1": "ITRIP"}),
+    ("TP2", "TP", "GND", "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
+     228, 210, False, {"1": "GND"}),
 
     ("Q1", "2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline",
      235, 195, False, {"2": "Q1_B", "1": "STOP_CHAIN", "3": "DRVOFF"}),

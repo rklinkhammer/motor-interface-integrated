@@ -85,6 +85,18 @@ behavior is position-dependent:
   the grounded-side boards depends on the monitor firmware (and, one level
   up, HB loss stopping FPGA drive).
 
+**Partial population (1–3 motors, documented 2026-10-31):** the chain must
+remain electrically continuous through every MON position, populated or not.
+Fit a standard 2.54 mm jumper shunt across **pins 9–10 of each unused MON
+header** (they are adjacent, so a plain shunt is the loopback — no special
+plug needed). Populated boards can occupy any positions; the shunted
+positions are simply pass-throughs. Firmware must be configured with the
+set of populated channels: skip their INA226 addresses on the I2C scan and
+ignore/weakly-pull the floating NFAULTn and IPROPIn inputs of absent
+channels (same mechanism as I5). Without the shunt, STOP_SENSE floats high
+and the monitor treats the system as permanently stopped — fail-safe, but
+inoperable.
+
 Transient margin: during switch bounce with permits still driven, conducting
 B–E junctions can hold the node near PERMIT−V_BE ≈ 2.6 V, only ~0.13 V above
 the S3's V_IH (≈2.47 V). Firmware rule: treat any STOP_SENSE sample that is
@@ -114,19 +126,27 @@ NFAULT/IPROPI readings rather than interpreting them.
   1 oz stackup — copper weight is an ordering parameter, not encoded in the
   gerbers; record it on the fab order.
 - **D03b (dmotor) is a release gate — hardware provision added
-  2026-10-31:** the motor board now routes the carrier's ITRIP pin to
-  **R13 (ITRIP → GND, shipped DNP)**. DNP leaves the carrier default: a 3 V
-  trip at the 300 mV/A IPROPI sense, ≈10 A — far above the documented
-  2.3–2.6 A motor stall figures. Closing D03b = selecting the ITRIP level
-  resistor (target trip ≈3 A), populating R13 on all boards, and measuring
-  the coast/chop truth table before powered motor use — this is the primary
+  2026-10-31, upgraded to a calibratable trimmer network:** the motor board
+  routes the carrier's ITRIP pin through **RV1 (100 kΩ 25-turn 3296W
+  rheostat, wiper tied to the low end) in series with floor resistor R13
+  (shipped DNP) to GND**, with **TP1 (ITRIP) / TP2 (GND)** wire-loop test
+  points across the network. As shipped (R13 DNP) the chain is open and the
+  carrier default applies: a 3 V trip at the 300 mV/A IPROPI sense, ≈10 A —
+  far above the documented 2.3–2.6 A motor stall figures. Closing D03b =
+  per-board calibration: fit R13 (wire link, or a floor value that keeps
+  the total above the disable band once the level table is known), trim RV1
+  into the ≈3 A level band while measuring at TP1/TP2, and measure the
+  coast/chop truth table before powered motor use — this is the primary
   fast current protection in the architecture. Cautions: the DRV8263H-Q1
-  ITRIP pin is a **5-level** input; **never fit 0 Ω** (ITRIP tied directly
-  to GND *disables* current regulation per the Pololu docs — only the ≥28 A
-  OCP remains). The exact level-resistor table is in the full DRV8263H-Q1
-  datasheet (TI currently publishes only a 10-page abridged PDF; get the
-  full document via TI or ask Pololu — they also offer factory-configured
-  ITRIP as a carrier customization).
+  ITRIP pin is a **5-level** input that senses resistance to GND — the
+  trimmer selects among discrete bands, it is NOT a continuous current
+  adjustment; and **ITRIP at/near 0 Ω to GND *disables* current regulation**
+  (Pololu docs — only the ≥28 A OCP remains), which is why the R13 floor
+  exists and why the wiper ties to the low end (wiper failure → maximum
+  resistance → carrier default, never disable). The exact level-resistor
+  table is in the full DRV8263H-Q1 datasheet (TI currently publishes only a
+  10-page abridged PDF; get the full document via TI or ask Pololu — they
+  also offer factory-configured ITRIP as a carrier customization).
 - **Promotional pricing restored (2026-10-31):** removing the battery
   INA226 let both boards shrink to **99.06 × 76.2 mm** (under the common
   100 × 100 mm promo limit), so each design can also be ordered separately

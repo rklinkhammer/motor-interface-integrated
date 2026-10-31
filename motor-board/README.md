@@ -9,8 +9,8 @@ protection architecture: `dmotor/DMOTOR_CONTROL.md`.
 
 **[motor-board.kicad_sch](motor-board.kicad_sch) exists and validates: ERC 0
 violations (KiCad 10.0.8); netlist parity against
-[circuit-intent.json](circuit-intent.json) verified (36 nets, 119 pins, 4 NC
-pins).** [Preview](exports/motor-board.svg). 31 components, **all through-hole**
+[circuit-intent.json](circuit-intent.json) verified (37 nets, 124 pins, 4 NC
+pins).** [Preview](exports/motor-board.svg). 34 components, **all through-hole**
 (axial/disc/radial passives, TO-92, DIP, carrier/breakout modules on header
 rows). No PCB exists yet; nothing is routed or released.
 
@@ -101,7 +101,7 @@ kicad-cli pcb export svg --layers F.Cu,F.SilkS,Edge.Cuts --page-size-mode 2 \
 
 | Block | Parts (rev A refs) | Notes |
 |---|---|---|
-| Driver | U1 Pololu #5238 carrier on socket headers | PH/EN mode (MODE=GND), **VDD and SLEEP on harness +3V3** (the carrier's onboard nFAULT pull-up then sits at 3.3 V for the ESP32, and an unplugged MON harness puts the driver to sleep → coast; ISSUES.md I1), SR=GND, DIAG set by R5 9.1 kΩ 1%, **ITRIP → R13 to GND (shipped DNP = carrier default ≈10 A trip; populate the D03b-selected level resistor — never 0 Ω, which disables current regulation)**, VM unconnected; 1 kΩ series + 100 kΩ pulldown on EN (R1/R2) and PH (R3/R4) so a disconnected FPGA means zero drive |
+| Driver | U1 Pololu #5238 carrier on socket headers | PH/EN mode (MODE=GND), **VDD and SLEEP on harness +3V3** (the carrier's onboard nFAULT pull-up then sits at 3.3 V for the ESP32, and an unplugged MON harness puts the driver to sleep → coast; ISSUES.md I1), SR=GND, DIAG set by R5 9.1 kΩ 1%, **ITRIP → RV1 100 kΩ 25-turn rheostat + R13 series floor (shipped DNP = carrier default ≈10 A trip) to GND, with TP1/TP2 test loops for calibration — ITRIP near 0 Ω disables current regulation, hence the floor**, VM unconnected; 1 kΩ series + 100 kΩ pulldown on EN (R1/R2) and PH (R3/R4) so a disconnected FPGA means zero drive |
 | Current telemetry + hardware threshold | U3 **HiLetgo INA226 breakout module** on a 1×8 header — pin order 1 VCC, 2 GND, 3 SDA, 4 SCL, 5 ALE, 6 VBUS, 7 IN−, 8 IN+ per [how2electronics INA226 guide](https://how2electronics.com/how-to-use-ina226-dc-current-sensor-with-arduino/) — plus R12 **5 mΩ 3 W bare-metal-element shunt** (e.g., Vishay LVR03) in the 12 V feed; IN+/IN− Kelvin-sense R12 directly through the header (IN+ → VIN_RAW source side, IN− → BUS12 load side) | **Remove the module's onboard 0.1 Ω shunt** (it would parallel R12, skewing readings ~5 % and bleeding motor current through the module); set each board's address on the module's A0/A1 solder pads; **remove the module's I2C pull-ups** (the monitor board provides discrete 4.7 kΩ pull-ups for the whole bus). ALERT wire-ORs onto the shared monitor line. Confirm pin order against the received batch before layout |
 | IPROPI | R10/R11 100 kΩ 1% halver + C6 10 nF at IPROPI_F, routed to the monitor ADC | Coarse per-motor telemetry; carrier IPROPI resistor sets scaling |
 | DRVOFF fail-safe | R6 10 kΩ pull-up to local 5 V (default coast); Q1 2N3904 (TO-92) pulls DRVOFF low to permit drive (R7 4.7 kΩ base, R8 100 kΩ base–emitter) | Q1's emitter returns through the series STOP chain — opening STOP removes the pull-low path on every board regardless of controller state |
@@ -141,8 +141,8 @@ the archived design's 2 mm minimum width rule at layout.
    itself) → DRVOFF pull-low return broken → coast. A break on the other
    side of this board leaves it grounded; such boards are stopped by the
    monitor firmware via STOP_SENSE (see ISSUES.md I4).
-3. The ITRIP level resistor (R13, shipped DNP) is selected and populated
-   per dmotor D03b (target trip ≈3 A for the 2.3–2.6 A stall motors; value
-   from the full DRV8263H-Q1 datasheet level table — never 0 Ω); it is the
-   primary microsecond-scale current protection, not the INA226 or
-   firmware.
+3. The ITRIP network is calibrated per dmotor D03b: fit R13 (floor/link,
+   shipped DNP) and trim RV1 into the ≈3 A level band (DRV8263H 5-level
+   pin — discrete bands, not continuous; target chosen for the 2.3–2.6 A
+   stall motors) measuring at TP1/TP2; it is the primary microsecond-scale
+   current protection, not the INA226 or firmware.

@@ -53,7 +53,7 @@ are preserved on the panel. Gerbers + drill:
 [panel/dmotor-panel-gerbers.zip](panel/dmotor-panel-gerbers.zip);
 preview: [panel/dmotor-panel-top.svg](panel/dmotor-panel-top.svg).
 
-`tools/gen_bom.py` writes [bom.csv](bom.csv): 41 line items, 161 placed
+`tools/gen_bom.py` writes [bom.csv](bom.csv): 44 line items, 173 placed
 components per vehicle set, plus the off-board/plug-in items (Pololu
 carriers, HiLetgo INA226 modules, ESP32-S3-DevKitC-1, battery shunt,
 ARM/STOP switches, sockets/shunts).

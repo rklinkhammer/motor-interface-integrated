@@ -15,10 +15,10 @@ OFF_BOARD = [
     ("Pololu DRV8263H carrier #5238", "plugs into motor-board U1 sockets", 4),
     ("Pololu D24V5F5 regulator #2843", "plugs into U2 sockets (4x motor + 1x monitor)", 5),
     ("HiLetgo INA226 module", "plugs into motor-board U3 sockets; remove onboard shunt and I2C pull-ups; set A0 per board (A1=GND)", 4),
-    ("ESP32-S3-DevKitC-1 v1.1 (pin exact revision)", "plugs into monitor U1 socket rows; RGB LED shares GPIO38/HB on v1.1, GPIO48/SCL2 on v1.0 - see ISSUES.md I8", 1),
+    ("ESP32-S3-DevKitC-1 v1.1 (pin exact revision)", "plugs into monitor U1 socket rows; RGB LED shares GPIO38/HB on v1.1, GPIO48 (J2 expansion pin) on the original revision - see ISSUES.md I8", 1),
     ("STOP switch, normally-closed", "in series with the STOP chain", 1),
     ("ARM button, momentary normally-open", "to monitor J8", 1),
-    ("Pin header sockets / shunt jumpers", "sockets for all carrier modules; shunts for motor-board JP1 columns", 1),
+    ("Pin header sockets / shunt jumpers", "sockets for all carrier modules; shunts for motor-board JP1 columns; a shunt across pins 9-10 of EVERY unused monitor MON header (STOP-chain loopback for partial motor population)", 1),
 ]
 
 
