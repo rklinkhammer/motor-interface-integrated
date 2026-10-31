@@ -173,7 +173,7 @@ ESP_MAP = {
     "28": "NFAULT3", "29": "ARM", "30": "STOP_SENSE",
     "31": "HALT_IN", "32": "HB",
     "33": ("NC",), "34": ("NC",), "35": ("NC",), "36": ("NC",),
-    "37": ("NC",), "38": "SCL2", "39": "ALERT", "40": "SDA2",
+    "37": ("NC",), "38": ("NC",), "39": "ALERT", "40": ("NC",),
     "41": ("NC",), "42": ("NC",), "43": "GND", "44": "GND",
 }
 
@@ -224,25 +224,13 @@ COMPONENTS = [
      97, 102, False, {"1": "+3V3", "2": "ADC_MID"}),
 
     # battery INA226 module + off-board shunt Kelvin sense
-    # battery INA226 on its own local I2C bus (I2C1: GPIO21/48) so the
-    # harness bus carries only the four motor-board modules (ISSUES.md I3);
-    # module keeps default address 0x40 (no A1 strap needed)
-    ("U3", "INA226_HiLetgo", "HiLetgo INA226 module (shunt removed)",
-     "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
-     40, 135, False, {"1": "+3V3", "2": "GND", "3": "SDA2", "4": "SCL2",
-                      "5": "ALERT", "6": "VBAT_SNS", "7": "SENSE_N", "8": "SENSE_P"}),
-    ("C8", "C", "100n", FP["C"], 62, 128, False, {"1": "+3V3", "2": "GND"}),
-    ("J2", "Conn_1x02", "SHUNT SENSE to off-board battery shunt", FP["H02"],
-     62, 142, False, {"1": "SENSE_P", "2": "SENSE_N"}),
-
     # pull-ups and line series resistors
     ("R7", "R", "4.7k", FP["R"], 120, 80, False, {"1": "+3V3", "2": "SDA"}),
     ("R8", "R", "4.7k", FP["R"], 135, 80, False, {"1": "+3V3", "2": "SCL"}),
     ("R9", "R", "10k", FP["R"], 150, 80, False, {"1": "+3V3", "2": "ALERT"}),
     ("R10", "R", "10k", FP["R"], 165, 80, False, {"1": "+3V3", "2": "STOP_SENSE"}),
     ("R11", "R", "10k", FP["R"], 180, 80, False, {"1": "+3V3", "2": "ARM"}),
-    ("R16", "R", "4.7k", FP["R"], 195, 80, False, {"1": "+3V3", "2": "SDA2"}),
-    ("R17", "R", "4.7k", FP["R"], 210, 80, False, {"1": "+3V3", "2": "SCL2"}),
+
     ("R12", "R", "100", FP["R"], 120, 102, False, {"1": "HB", "2": "HB_OUT"}),
     ("R13", "R", "100", FP["R"], 135, 102, False, {"1": "HALT_IN_J", "2": "HALT_IN"}),
     ("R14", "R", "100", FP["R"], 150, 102, False, {"1": "TXD", "2": "TXD_OUT"}),
@@ -276,9 +264,9 @@ FLAG_STATIONS = {"VBAT": (220, 40), "GND": (235, 40)}
 TEXTS = [
     ("BATTERY PWR + BALANCE-CONNECTOR SENSE (VBAT = 4S, 12.0-16.8V)", 30, 28),
     ("PER-PACK DIVIDERS + ADC PROTECTION (calibrate at install)", 30, 68),
-    ("PULL-UPS (remove I2C pull-ups from ALL INA226 modules; SDA2/SCL2 = local battery bus)", 115, 68),
+    ("PULL-UPS (remove I2C pull-ups from ALL INA226 modules)", 115, 68),
     ("ZYNQ / HB / UART SERIES", 115, 94),
-    ("BATTERY INA226 (remove onboard shunt; off-board shunt via J2)", 30, 120),
+    ("BATTERY CURRENT IS DEDUCED FROM THE FOUR MOTOR INA226s", 30, 120),
     ("ESP32-S3-DevKitC-1 (strap/PSRAM/USB pins unused)", 60, 132),
     ("MON HARNESS 0-3 (STOP chain: J9 -> MON0 -> ... -> MON3 -> sense)", 150, 120),
     ("OPERATOR CONTROLS", 30, 176),

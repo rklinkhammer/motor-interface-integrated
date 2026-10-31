@@ -3,7 +3,7 @@
 vehicle set — 4x motor-board + 1x monitor-board — plus a 5th (spare)
 motor-board filling the sixth cell so the panel has no void.
 
-Both boards are 101.6 x 76.2 mm, so the grid shares straight edges and the
+Both boards are 99.06 x 76.2 mm, so the grid shares straight edges and the
 panel is V-cut compatible (all cuts run the full panel). 5 mm rails on all
 sides. Run from the workspace root; requires kikit.
 """
@@ -18,7 +18,7 @@ MOTOR = os.path.join(HERE, "motor-board", "motor-board.kicad_pcb")
 MONITOR = os.path.join(HERE, "monitor", "monitor-board.kicad_pcb")
 OUT = os.path.join(HERE, "panel", "dmotor-panel.kicad_pcb")
 
-W, H = 101.6, 76.2       # both board outlines
+W, H = 99.06, 76.2       # both board outlines
 X0, Y0 = 50.0, 50.0      # panel grid origin
 FRAME = 5.0              # rail width
 

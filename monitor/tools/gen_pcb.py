@@ -17,17 +17,17 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYS_FP = "/usr/share/kicad/footprints"
 PRJ_FP = os.path.join(HERE, "..", "libraries")
 
-# Board outline (mm): 101.6 x 76.2 (4 x 3 inch), margin 20.
+# Board outline (mm): 99.06 x 76.2 (3.9 x 3 inch, fits 100x100 promo), margin 20.
 X0, Y0 = 20.0, 20.0
-X1, Y1 = X0 + 101.6, Y0 + 76.2
+X1, Y1 = X0 + 99.06, Y0 + 76.2
 
 # ref -> (x, y, rot)
 PLACE = {
     # MON harness headers: two per side
     "J3": (24.5, 32.0, 0),    # MON0 left-top
     "J4": (24.5, 62.0, 0),    # MON1 left-bottom
-    "J5": (117.1, 32.0, 0),   # MON2 right-top
-    "J6": (117.1, 62.0, 0),   # MON3 right-bottom
+    "J5": (114.56, 32.0, 0),   # MON2 right-top
+    "J6": (114.56, 62.0, 0),   # MON3 right-bottom
     # ESP32-S3-DevKitC-1 horizontal, center (pin rows at y=53 and y=30.1)
     "U1": (38.5, 53.0, 90),
     # top strip: ADC filters and clamps near GPIO1/2 (row 2)
@@ -56,12 +56,9 @@ PLACE = {
     "J7": (84.0, 93.0, 270),
     "J8": (92.0, 92.0, 90),
     "J9": (100.0, 92.0, 90),
-    # battery INA226 module + sense, +5V/+3V3 bypass row
-    "C8": (66.8, 66.0, 0),
+    # +5V/+3V3 bypass row
     "C4": (74.6, 66.0, 0),
     "C3": (83.5, 65.5, 0),
-    "U3": (67.0, 72.0, 90),
-    "J2": (90.0, 72.0, 0),
     # divider field and remaining series resistors
     "R1": (65.0, 80.0, 0),
     "R5": (79.0, 80.0, 0),
@@ -70,16 +67,14 @@ PLACE = {
     "R2": (100.0, 67.7, 90),
     "R4": (100.0, 81.2, 90),
     "R15": (79.5, 23.5, 0),
-    "R16": (66.5, 23.5, 0),
-    "R17": (105.5, 67.0, 90),
 }
 
 # mounting holes (not in the netlist)
 HOLES = {
     "H1": (24.5, 24.5),
-    "H2": (117.1, 24.5),
+    "H2": (114.56, 24.5),
     "H3": (24.5, 91.7),
-    "H4": (117.1, 91.7),
+    "H4": (114.56, 91.7),
 }
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3"
 

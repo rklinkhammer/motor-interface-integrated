@@ -24,10 +24,12 @@ VDD and SLEEP moved to +3V3 (C3 bypass follows); motor board regenerated,
 rerouted, silkscreened (ERC 0, parity OK, DRC 0/0) and the panel, gerbers
 and BOM rebuilt (panel DRC 0/0).
 
-## I2 — INA226 addressing — CLOSED (superseded by dual-bus change)
+## I2 — INA226 addressing — CLOSED (battery module removed 2026-10-31)
 
-The battery module now lives on its own local I2C bus (see I3), so A0 straps
-alone suffice. Assignment:
+The battery INA226 was removed entirely: per-pack voltage comes from the
+balance-connector dividers, and total battery current is deduced from the
+sum of the four motor-board INA226 feeds plus the monitor's small known
+draw. One I2C bus remains, with A0 straps only:
 
 | Device | Bus | A1 | A0 | Address |
 |---|---|---|---|---|
@@ -35,17 +37,19 @@ alone suffice. Assignment:
 | Motor 1 | I2C0 (harness) | GND | VS | 0x41 |
 | Motor 2 | I2C0 (harness) | GND | SDA | 0x42 |
 | Motor 3 | I2C0 (harness) | GND | SCL | 0x43 |
-| Battery (monitor) | I2C1 (local) | GND | GND | 0x40 (default, no straps) |
+
+Trade-off accepted: no independent digital stack-voltage cross-check (ADC
+calibration is validated manually at install) and coulomb counting is an
+estimate rather than a measurement.
 
 ## I3 — I2C bus across four 0.5 m harnesses — MITIGATED, still GATED (low)
 
-**2026-10-30: the monitor now uses both ESP32-S3 I2C controllers.** The
-harness bus (I2C0, GPIO15/16, R7/R8) carries only the four motor-board
-modules; the battery module moved to a local bus (I2C1, GPIO21/48, R16/R17).
-The harness star remains four runs (~200–400 pF total); at bring-up measure
-rise time with all boards connected; if marginal, fit 2.2 kΩ at R7/R8 and
-stay at ≤100 kHz. Keep SDA/SCL twisted with GND, away from motor leads. The
-local bus is short and uncritical.
+**2026-10-31: the battery INA226 was removed**, so a single bus (I2C0,
+GPIO15/16, pull-ups R7/R8) carries only the four motor-board modules — the
+earlier second-bus split became unnecessary. The harness star remains four
+runs (~200–400 pF total); at bring-up measure rise time with all boards
+connected; if marginal, fit 2.2 kΩ at R7/R8 and stay at ≤100 kHz. Keep
+SDA/SCL twisted with GND, away from motor leads.
 
 ## I4 — STOP chain semantics and transient margin — FIRMWARE (corrected 2026-10-31)
 
@@ -100,10 +104,10 @@ NFAULT/IPROPI readings rather than interpreting them.
   current-limit components must be selected/qualified (and the coast truth
   table measured) before powered motor use — this remains the primary fast
   current protection in the architecture.
-- **Panel/boards exceed common 100 × 100 mm promotional pricing:** each
-  board is now 101.6 × 76.2 mm and the panel 213.3 × 238.7 mm. If promo
-  pricing matters, the boards would need to shrink below 100 mm; current
-  sizing favors the uniform V-cut panel instead.
+- **Promotional pricing restored (2026-10-31):** removing the battery
+  INA226 let both boards shrink to **99.06 × 76.2 mm** (under the common
+  100 × 100 mm promo limit), so each design can also be ordered separately
+  at promo pricing; the uniform V-cut panel is 208.2 × 238.7 mm.
 
 ## I7 — Companion work not in this repo — OPEN (dmotor side)
 
@@ -121,13 +125,14 @@ NFAULT/IPROPI readings rather than interpreting them.
 ## I8 — Pin the exact ESP32-S3-DevKitC-1 revision — GATED (low)
 
 The DevKitC-1's addressable RGB LED data input shares **GPIO48 on the
-original revision** and **GPIO38 on v1.1**. This design uses GPIO48 = SCL2
-(local I2C) and GPIO38 = HB — so on either revision one signal also drives
-the LED's DIN. Electrically this is a benign high-impedance load (the LED
+original revision** and **GPIO38 on v1.1**. After the battery-INA226 removal
+GPIO48 is unused, so only v1.1 shares a signal: GPIO38 = HB drives the LED's
+DIN. Electrically this is a benign high-impedance load (the LED
 may flicker meaninglessly), but it must be treated as a validated shared
 function, not ignored: **specify the exact module and board revision in the
-order** (prefer v1.1: HB's 100 Hz square wave on the LED input is harmless
-and even a liveness indicator), confirm the revision on receipt, and
+order** (either revision is now workable — on v1.1 HB's 100 Hz square wave on the
+LED input is harmless, arguably a liveness indicator; on the original
+revision the LED pin is unused), confirm the revision on receipt, and
 optionally remove the LED. Do not treat DevKitC variants as interchangeable;
 also confirm the module's PSRAM variant leaves GPIO35–37 unused as assumed.
 

@@ -14,7 +14,7 @@ import pcbnew
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOARD = os.path.join(HERE, "monitor-board.kicad_pcb")
-X0, Y0, X1, Y1 = 20.0, 20.0, 121.6, 96.2
+X0, Y0, X1, Y1 = 20.0, 20.0, 119.06, 96.2
 EDGE = 0.8          # min distance of text bbox to board edge
 GAP = 0.5          # margin between text bbox and obstacles
 SIZE = 1.0
