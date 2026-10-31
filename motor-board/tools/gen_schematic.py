@@ -189,7 +189,7 @@ COMPONENTS = [
      155, 47, False, {"SHDN": ("NC",), "VIN": "BUS12", "GND": "GND", "VOUT": "+5V"}),
     ("C7", "CP", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
      185, 45, False, {"1": "+5V", "2": "GND"}),
-    ("C3", "C", "100n", FP["C"], 200, 45, False, {"1": "+5V", "2": "GND"}),
+    ("C3", "C", "100n", FP["C"], 200, 45, False, {"1": "+3V3", "2": "GND"}),
 
     # HiLetgo INA226 module on a 1x8 header, pin order per
     # https://how2electronics.com/how-to-use-ina226-dc-current-sensor-with-arduino/
@@ -203,7 +203,10 @@ COMPONENTS = [
     ("C4", "C", "100n", FP["C"], 110, 112, False, {"1": "+3V3", "2": "GND"}),
 
     ("U1", "DRV8263H_5238", "Pololu 5238", "Pololu_Carriers:Pololu_DRV8263H_5238_HeaderRows",
-     70, 195, False, {"VIN": "BUS12", "GND": "GND", "VDD": "+5V", "SLEEP": "+5V",
+     # VDD/SLEEP on +3V3: the carrier's onboard nFAULT pull-up then sits at
+     # 3.3 V (ESP32-safe, ISSUES.md I1), and losing the MON harness puts the
+     # driver to sleep (coast)
+     70, 195, False, {"VIN": "BUS12", "GND": "GND", "VDD": "+3V3", "SLEEP": "+3V3",
                       "DRVOFF": "DRVOFF", "EN": "PWM_DRV", "PH": "DIR_DRV", "MODE": "GND",
                       "SR": "GND", "DIAG": "DIAG_SET", "ITRIP": ("NC",), "IPROPI": "IPROPI",
                       "FAULT": "NFAULT", "VM": ("NC",), "OUT1": "OUT1", "OUT2": "OUT2"}),

@@ -81,7 +81,7 @@ fab-specific stackup/drill review and current/thermal validation remain.
   column facing the resistor field.
 - **Decoupling placed at its loads:** C2 (100 n) in the J2/carrier gap at the
   VIN pads, C1 bulk electrolytic just below the carrier's VIN corner, C3
-  (+5 V 100 n) at the carrier VDD pad (right side after rotation), C4 (+3V3)
+  (+3V3 100 n) at the carrier VDD pad (right side after rotation), C4 (+3V3)
   at U3 pin 1 (VCC), C5 at U4 pin 1 (VDD), C7 at U2 VOUT, C6 at the IPROPI
   divider.
 - DRC: **0 violations of any severity, 0 unconnected**. Default clearance
@@ -101,7 +101,7 @@ kicad-cli pcb export svg --layers F.Cu,F.SilkS,Edge.Cuts --page-size-mode 2 \
 
 | Block | Parts (rev A refs) | Notes |
 |---|---|---|
-| Driver | U1 Pololu #5238 carrier on socket headers | PH/EN mode (MODE=GND), SLEEP to local 5 V, SR=GND, DIAG set by R5 9.1 kΩ 1%, ITRIP/VM unconnected; 1 kΩ series + 100 kΩ pulldown on EN (R1/R2) and PH (R3/R4) so a disconnected FPGA means zero drive |
+| Driver | U1 Pololu #5238 carrier on socket headers | PH/EN mode (MODE=GND), **VDD and SLEEP on harness +3V3** (the carrier's onboard nFAULT pull-up then sits at 3.3 V for the ESP32, and an unplugged MON harness puts the driver to sleep → coast; ISSUES.md I1), SR=GND, DIAG set by R5 9.1 kΩ 1%, ITRIP/VM unconnected; 1 kΩ series + 100 kΩ pulldown on EN (R1/R2) and PH (R3/R4) so a disconnected FPGA means zero drive |
 | Current telemetry + hardware threshold | U3 **HiLetgo INA226 breakout module** on a 1×8 header — pin order 1 VCC, 2 GND, 3 SDA, 4 SCL, 5 ALE, 6 VBUS, 7 IN−, 8 IN+ per [how2electronics INA226 guide](https://how2electronics.com/how-to-use-ina226-dc-current-sensor-with-arduino/) — plus R12 **5 mΩ 3 W bare-metal-element shunt** (e.g., Vishay LVR03) in the 12 V feed; IN+/IN− Kelvin-sense R12 directly through the header (IN+ → VIN_RAW source side, IN− → BUS12 load side) | **Remove the module's onboard 0.1 Ω shunt** (it would parallel R12, skewing readings ~5 % and bleeding motor current through the module); set each board's address on the module's A0/A1 solder pads; **remove the module's I2C pull-ups** (the monitor board provides discrete 4.7 kΩ pull-ups for the whole bus). ALERT wire-ORs onto the shared monitor line. Confirm pin order against the received batch before layout |
 | IPROPI | R10/R11 100 kΩ 1% halver + C6 10 nF at IPROPI_F, routed to the monitor ADC | Coarse per-motor telemetry; carrier IPROPI resistor sets scaling |
 | DRVOFF fail-safe | R6 10 kΩ pull-up to local 5 V (default coast); Q1 2N3904 (TO-92) pulls DRVOFF low to permit drive (R7 4.7 kΩ base, R8 100 kΩ base–emitter) | Q1's emitter returns through the series STOP chain — opening STOP removes the pull-low path on every board regardless of controller state |

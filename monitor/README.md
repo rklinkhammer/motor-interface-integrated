@@ -82,7 +82,7 @@ console UART (GPIO43/44) are all left unconnected. Radios stay disabled.
 | Regulator | U2 Pololu D24V5F5 VBAT→5 V into the DevKit 5V pin; DevKit's onboard regulator makes +3V3 (U1 pin 1 is the 3V3 source for this board and the MON harnesses) | C1/C2 at VBAT, C3/C4 at +5V, C5 at +3V3 |
 | Per-pack dividers | R1 1 MΩ/R2 165 kΩ (full stack), R3 750 kΩ/R4 300 kΩ (midpoint), 1 %; R5/R6 10 kΩ series into the ADC pins; C6/C7 100 n at the pins; D1/D2 1N4148 clamps to +3V3 | ≈2.4 V max at ADC; one-point calibration at install (DMOTOR_CONTROL §3) |
 | Battery current | U3 HiLetgo INA226 module (1×8 header, onboard shunt removed, I2C pull-ups removed); VBUS→VBAT direct; IN+/IN− via **J2 Kelvin-sense header to an off-board shunt in the battery positive lead** | Full battery current never crosses the monitor PCB |
-| I2C bus | Discrete R7/R8 4.7 kΩ pull-ups here; **remove the pull-ups from ALL INA226 modules** (five devices share the bus) | Addresses set per module A0/A1 pads |
+| I2C bus | Discrete R7/R8 4.7 kΩ pull-ups here; **remove the pull-ups from ALL INA226 modules** (five devices share the bus) | Addresses per module A0/A1 pads — assignment table in ISSUES.md I2 (battery module needs A1=VS) |
 | MON harnesses | J3–J6, 1×10 headers matching motor-board J4 pin-for-pin: +3V3, GND, SDA, SCL, ALERT, NFAULTn, PERMITn, IPROPIn, STOP×2 | STOP chain daisy-chains: J9 switch → MON0.9 … MON3.10 → STOP_SENSE |
 | Zynq | J7 1×6: GND, HB, HALT_OUT(FPGA), TX, RX, GND — all 3.3 V, 100 Ω series on each signal | HB is the only protective signal toward the Zynq; UART is advisory |
 | Operator | J8 ARM (momentary NO to GND), J9 STOP (NC switch in series with the chain) | Opening STOP anywhere coasts all boards passively |

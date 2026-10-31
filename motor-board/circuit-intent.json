@@ -8,7 +8,7 @@
   "2": "GND"
  },
  "C3": {
-  "1": "+5V",
+  "1": "+3V3",
   "2": "GND"
  },
  "C4": {
@@ -140,9 +140,9 @@
   "OUT1": "OUT1",
   "OUT2": "OUT2",
   "PH": "DIR_DRV",
-  "SLEEP": "+5V",
+  "SLEEP": "+3V3",
   "SR": "GND",
-  "VDD": "+5V",
+  "VDD": "+3V3",
   "VIN": "BUS12",
   "VM": null
  },
