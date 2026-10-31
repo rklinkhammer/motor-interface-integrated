@@ -69,10 +69,9 @@ kicad-cli pcb drc --refill-zones --save-board --format json -o drc.json motor-bo
 This is an engineering prototype route, not a fabrication release:
 fab-specific stackup/drill review and current/thermal validation remain.
 
-- **Board: 3.5 × 3 inch (88.9 × 76.2 mm)** — grown lengthwise (user-approved
-  2026-10-30) from the 3 × 3 revision; the original 2 × 3 request was
-  infeasible (~94 % flat-THT density, and the 21 × 34 mm carrier courtyard
-  excludes parts beneath it). Shrink is re-evaluated after routing.
+- **Board: 4 × 3 inch (101.6 × 76.2 mm)** — grown again 2026-10-31 (user-approved)
+  to match the monitor outline so the V-cut panel stays a uniform grid; the
+  original 2 × 3 request was infeasible (~94 % flat-THT density).
 - Constraint compliance: **motor terminal block J2 on the left** (J1 12 V
   below it), **monitor header J4 (1×10), FPGA header J3 and spare jumpers
   JP1 (2×4) / JP2 (1×4) on the right**, **U3 INA226 module horizontal** along

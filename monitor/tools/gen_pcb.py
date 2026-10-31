@@ -17,24 +17,24 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYS_FP = "/usr/share/kicad/footprints"
 PRJ_FP = os.path.join(HERE, "..", "libraries")
 
-# Board outline (mm): 88.9 x 76.2 (3.5 x 3 inch, grown lengthwise), margin 20.
+# Board outline (mm): 101.6 x 76.2 (4 x 3 inch), margin 20.
 X0, Y0 = 20.0, 20.0
-X1, Y1 = X0 + 88.9, Y0 + 76.2
+X1, Y1 = X0 + 101.6, Y0 + 76.2
 
 # ref -> (x, y, rot)
 PLACE = {
     # MON harness headers: two per side
     "J3": (24.5, 32.0, 0),    # MON0 left-top
     "J4": (24.5, 62.0, 0),    # MON1 left-bottom
-    "J5": (104.4, 32.0, 0),   # MON2 right-top
-    "J6": (104.4, 62.0, 0),   # MON3 right-bottom
+    "J5": (117.1, 32.0, 0),   # MON2 right-top
+    "J6": (117.1, 62.0, 0),   # MON3 right-bottom
     # ESP32-S3-DevKitC-1 horizontal, center (pin rows at y=53 and y=30.1)
     "U1": (38.5, 53.0, 90),
     # top strip: ADC filters and clamps near GPIO1/2 (row 2)
-    "C6": (42.0, 23.5, 0),
-    "C7": (50.0, 23.5, 0),
-    "D1": (58.0, 23.5, 0),
-    "D2": (70.0, 23.5, 0),
+    "C6": (41.0, 23.5, 0),
+    "C7": (48.5, 23.5, 0),
+    "D1": (30.5, 23.5, 0),
+    "D2": (56.0, 23.5, 0),
     # left-bottom: pull-up / series resistor field (vertical axials)
     "R7": (29.5, 67.0, 90),
     "R8": (37.0, 67.0, 90),
@@ -43,41 +43,43 @@ PLACE = {
     "R11": (37.0, 80.5, 90),
     "R12": (45.0, 80.2, 90),
     "R13": (62.5, 67.0, 90),
-    "R14": (99.8, 81.5, 90),
+    "R14": (105.5, 81.5, 90),
     "C5": (48.5, 59.0, 0),
     # battery entry, regulator, bulk
     "U2": (48.5, 65.0, 0),
-    "J1": (41.5, 88.0, 180),
-    "C1": (50.5, 85.5, 0),
-    "C2": (56.5, 85.5, 0),
+    "J1": (39.0, 88.0, 180),
+    "J10": (45.5, 91.0, 0),
+    "J11": (60.0, 91.0, 0),
+    "C1": (54.6, 84.4, 90),
+    "C2": (44.5, 84.3, 0),
     # Zynq / operator controls along the bottom edge
-    "J7": (60.0, 93.0, 270),
-    "J8": (68.0, 92.0, 90),
-    "J9": (76.0, 92.0, 90),
+    "J7": (84.0, 93.0, 270),
+    "J8": (92.0, 92.0, 90),
+    "J9": (100.0, 92.0, 90),
     # battery INA226 module + sense, +5V/+3V3 bypass row
-    "C8": (66.5, 66.0, 0),
-    "C4": (74.5, 66.0, 0),
-    "C3": (84.0, 66.0, 0),
+    "C8": (66.8, 66.0, 0),
+    "C4": (74.6, 66.0, 0),
+    "C3": (83.5, 65.5, 0),
     "U3": (67.0, 72.0, 90),
     "J2": (90.0, 72.0, 0),
     # divider field and remaining series resistors
     "R1": (65.0, 80.0, 0),
     "R5": (79.0, 80.0, 0),
-    "R3": (65.0, 86.5, 0),
-    "R6": (79.0, 86.5, 0),
-    "R2": (94.5, 67.7, 90),
-    "R4": (94.5, 81.2, 90),
-    "R15": (84.0, 92.8, 0),
-    "R16": (81.0, 23.5, 0),
-    "R17": (99.8, 67.0, 90),
+    "R3": (69.5, 86.5, 0),
+    "R6": (83.5, 86.5, 0),
+    "R2": (100.0, 67.7, 90),
+    "R4": (100.0, 81.2, 90),
+    "R15": (79.5, 23.5, 0),
+    "R16": (66.5, 23.5, 0),
+    "R17": (105.5, 67.0, 90),
 }
 
 # mounting holes (not in the netlist)
 HOLES = {
     "H1": (24.5, 24.5),
-    "H2": (104.4, 24.5),
+    "H2": (117.1, 24.5),
     "H3": (24.5, 91.7),
-    "H4": (104.4, 91.7),
+    "H4": (117.1, 91.7),
 }
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3"
 

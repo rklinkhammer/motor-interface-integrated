@@ -185,9 +185,20 @@ def mon(n, a, b):
 
 
 COMPONENTS = [
-    ("J1", "Conn_1x03", "BATTERY: VBAT+ MID GND",
-     "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
-     40, 40, False, {"1": "VBAT", "2": "TAP_MID", "3": "GND"}),
+    # power feed from the main battery harness (regulator + bulk only);
+    # voltage SENSING comes from the packs' balance connectors (J10/J11)
+    ("J1", "Conn_1x02", "BATTERY PWR: VBAT+ GND",
+     "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+     40, 40, False, {"1": "VBAT", "2": "GND"}),
+    # pack balance plugs mate directly (JST-XH 3-pos): pack A (bottom):
+    # B- = GND, cell-mid unused, B+ = series midpoint; pack B (top):
+    # B- = midpoint, cell-mid unused, B+ = stack top (sense only)
+    ("J10", "Conn_1x03", "PACK A BALANCE: B- CELL1 B+(MID)",
+     "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+     40, 58, False, {"1": "GND", "2": ("NC",), "3": "TAP_MID"}),
+    ("J11", "Conn_1x03", "PACK B BALANCE: B-(MID) CELL3 B+(VBAT_SNS)",
+     "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+     60, 58, False, {"1": "TAP_MID", "2": ("NC",), "3": "VBAT_SNS"}),
     ("U2", "D24V5F5", "Pololu D24V5F5 #2843", "Pololu_Carriers:Pololu_D24V5F5_2843_Horizontal",
      85, 42, False, {"SHDN": ("NC",), "VIN": "VBAT", "GND": "GND", "VOUT": "+5V"}),
     ("C1", "CP", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
@@ -199,7 +210,7 @@ COMPONENTS = [
     ("C5", "C", "100n", FP["C"], 175, 38, False, {"1": "+3V3", "2": "GND"}),
 
     # per-pack dividers with ADC protection
-    ("R1", "R", "1M 1%", FP["R"], 40, 80, False, {"1": "VBAT", "2": "FULL_DIV"}),
+    ("R1", "R", "1M 1%", FP["R"], 40, 80, False, {"1": "VBAT_SNS", "2": "FULL_DIV"}),
     ("R2", "R", "165k 1%", FP["R"], 55, 80, False, {"1": "FULL_DIV", "2": "GND"}),
     ("R5", "R", "10k", FP["R"], 70, 80, False, {"1": "FULL_DIV", "2": "ADC_FULL"}),
     ("C6", "C", "100n", FP["C"], 85, 80, False, {"1": "ADC_FULL", "2": "GND"}),
@@ -219,7 +230,7 @@ COMPONENTS = [
     ("U3", "INA226_HiLetgo", "HiLetgo INA226 module (shunt removed)",
      "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
      40, 135, False, {"1": "+3V3", "2": "GND", "3": "SDA2", "4": "SCL2",
-                      "5": "ALERT", "6": "VBAT", "7": "SENSE_N", "8": "SENSE_P"}),
+                      "5": "ALERT", "6": "VBAT_SNS", "7": "SENSE_N", "8": "SENSE_P"}),
     ("C8", "C", "100n", FP["C"], 62, 128, False, {"1": "+3V3", "2": "GND"}),
     ("J2", "Conn_1x02", "SHUNT SENSE to off-board battery shunt", FP["H02"],
      62, 142, False, {"1": "SENSE_P", "2": "SENSE_N"}),
@@ -263,7 +274,7 @@ COMPONENTS = [
 FLAG_STATIONS = {"VBAT": (220, 40), "GND": (235, 40)}
 
 TEXTS = [
-    ("BATTERY INPUT / REGULATOR / BYPASS (VBAT = 4S, 12.0-16.8V)", 30, 28),
+    ("BATTERY PWR + BALANCE-CONNECTOR SENSE (VBAT = 4S, 12.0-16.8V)", 30, 28),
     ("PER-PACK DIVIDERS + ADC PROTECTION (calibrate at install)", 30, 68),
     ("PULL-UPS (remove I2C pull-ups from ALL INA226 modules; SDA2/SCL2 = local battery bus)", 115, 68),
     ("ZYNQ / HB / UART SERIES", 115, 94),

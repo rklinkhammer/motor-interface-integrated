@@ -16,9 +16,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYS_FP = "/usr/share/kicad/footprints"
 PRJ_FP = os.path.join(HERE, "..", "libraries")
 
-# Board outline (mm): 88.9 x 76.2 (3.5 x 3 inch, grown lengthwise), margin 20.
+# Board outline (mm): 101.6 x 76.2 (4 x 3 inch), margin 20.
 X0, Y0 = 20.0, 20.0
-X1, Y1 = X0 + 88.9, Y0 + 76.2
+X1, Y1 = X0 + 101.6, Y0 + 76.2
 
 # ref -> (x, y, rot)
 PLACE = {
@@ -35,8 +35,8 @@ PLACE = {
     "U3": (63.0, 23.0, 90),
     "C4": (53.5, 23.0, 0),
     # right edge: monitor header (top), FPGA header (below)
-    "J4": (104.7, 32.0, 0),
-    "J3": (104.7, 60.5, 0),
+    "J4": (117.4, 32.0, 0),
+    "J3": (117.4, 60.5, 0),
     # signal resistor rows (PWM/DIR/pulldowns, NFAULT, DIAG)
     "R1": (74.0, 28.0, 0),
     "R2": (74.0, 33.2, 0),
@@ -60,16 +60,16 @@ PLACE = {
     "U4": (68.0, 74.5, 0),
     "C5": (60.0, 76.5, 0),
     # spare jumper headers, right side
-    "JP1": (96.5, 80.0, 0),
-    "JP2": (90.5, 80.0, 0),
+    "JP1": (109.2, 80.0, 0),
+    "JP2": (103.2, 80.0, 0),
 }
 
 # mounting holes (not in the netlist)
 HOLES = {
     "H1": (24.5, 24.5),
-    "H2": (104.4, 24.5),
+    "H2": (117.1, 24.5),
     "H3": (24.5, 91.7),
-    "H4": (104.4, 91.7),
+    "H4": (117.1, 91.7),
 }
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3"
 
