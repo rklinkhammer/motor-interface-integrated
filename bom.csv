@@ -15,6 +15,7 @@ Qty (vehicle set),Value,Footprint,References (per board),Notes
 4,5m 3W (LVR03),Resistor_THT:R_Bare_Metal_Element_L12.4mm_W4.8mm_P11.40mm,motor-board: R12,motor-board refs x4 boards
 4,9.1k 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,motor-board: R5,motor-board refs x4 boards
 4,CD4050BE,Package_DIP:DIP-16_W7.62mm,motor-board: U4,motor-board refs x4 boards
+4,"DNP (ITRIP level, D03b)",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,motor-board: R13,motor-board refs x4 boards
 4,FPGA: 3V3 PWM DIR QA QB GND,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,motor-board: J3,motor-board refs x4 boards
 4,HiLetgo INA226 module (shunt removed),Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,motor-board: U3,motor-board refs x4 boards
 4,MON: 3V3 GND SDA SCL ALERT nFAULT PERMIT IPROPI STOP STOP,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,motor-board: J4,motor-board refs x4 boards
@@ -30,6 +31,7 @@ Qty (vehicle set),Value,Footprint,References (per board),Notes
 1,"ARM button (momentary NO, to GND)",Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,monitor: J8,
 1,BATTERY PWR: VBAT+ GND,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",monitor: J1,
 1,ESP32-S3-DevKitC-1 (radios disabled),Motor_Interface:ESP32-S3-DevKitC-1_HeaderRows,monitor: U1,
+1,EXPANSION: spare GPIOs + GND (see README for pin cautions),Connector_PinHeader_2.54mm:PinHeader_2x07_P2.54mm_Vertical,monitor: J2,
 1,MON0: 3V3 GND SDA SCL ALERT nF0 PERMIT0 IPROPI0 STOP STOP,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,monitor: J3,
 1,MON1,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,monitor: J4,
 1,MON2,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,monitor: J5,

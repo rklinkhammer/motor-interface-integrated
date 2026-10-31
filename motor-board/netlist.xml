@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/rklinkhammer/workspace/motor-interface-integrated/motor-board/motor-board.kicad_sch</source>
-    <date>2026-10-30T23:51:04</date>
+    <date>2026-10-31T08:04:21</date>
     <tool>Eeschema 10.0.8-10.0.8~ubuntu26.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -36,7 +36,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>80f8ca1e-b086-443d-bba0-72152681bf77</tstamps>
+      <tstamps>f4095b1d-732a-4966-a699-c0a78a4c1a1f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -58,7 +58,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2dc040fd-31f4-4ab0-85d6-b3da8e9b04e4</tstamps>
+      <tstamps>b76df501-2a6d-4ac1-9678-d10a2141f0cb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -80,7 +80,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f5130fd1-eb2c-4187-ae1f-894eb08a6fd9</tstamps>
+      <tstamps>77fb9e1e-8488-418c-b5fb-2dea7653efd9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -102,7 +102,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>185cf458-5d18-470e-adf3-f353c60799eb</tstamps>
+      <tstamps>3b1c893a-a9f7-4e8c-8c8f-5ebd8a39a054</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -124,7 +124,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>aca9f50d-7e5c-42aa-b7ef-0b7e7b547337</tstamps>
+      <tstamps>0d9ad7ba-3ba7-4677-b402-4ec12bf60697</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -146,7 +146,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>520afd39-dc08-41a4-bd73-28194bc6d8d4</tstamps>
+      <tstamps>ae2ef683-22fa-4a06-9293-5b6ea7f210f0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -168,7 +168,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2de95442-6286-4a0c-8403-e83d74ec518b</tstamps>
+      <tstamps>bc32e43c-5887-48bc-8684-2ff1c5f5f5bb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -190,7 +190,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a1ec2992-1507-4b2c-b50c-3dfd68a4cc45</tstamps>
+      <tstamps>82f0495d-39fb-4e04-bcf9-976d7128f1ff</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -212,7 +212,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>610ff4c2-5aac-473d-a6fd-7bc7eff08f71</tstamps>
+      <tstamps>4ab1e61d-2469-4dfb-8400-06961b2bcbb7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -238,7 +238,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>924bad20-e8ce-48bf-9937-dd9ef0dcd625</tstamps>
+      <tstamps>b5242a55-3903-469d-859d-634f2aadcb8b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -264,7 +264,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d9e183ba-65c9-4028-80f6-62ced828d03f</tstamps>
+      <tstamps>4d8f8329-6c0b-48dc-8541-ce6f0c075319</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -294,7 +294,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7a9a7b73-0653-4b60-a6e4-bf4f8550b00b</tstamps>
+      <tstamps>362bd3fd-5a16-4ea7-9387-4de8a02400b9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -322,7 +322,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d8e2c35f-754c-4bd1-a7cb-b1ac937d3eef</tstamps>
+      <tstamps>31ea2f38-59e2-4b3b-bb45-8f8c2c0c1cf5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -346,7 +346,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0923da0c-487e-44e5-8606-7365baf15fa7</tstamps>
+      <tstamps>070cdc9b-7325-4040-8148-9ebde8f06970</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -369,7 +369,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b87a9cc7-f8f8-4b64-8568-04f3382c1065</tstamps>
+      <tstamps>033b9aa0-c220-4709-9819-c54404ccb3f1</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -391,7 +391,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ccb21ee2-222f-477a-ab1f-9711f77cd384</tstamps>
+      <tstamps>ad0b40b4-9f0e-4446-b8ad-58851ef3c9b9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -413,7 +413,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>89507330-cb2f-4301-94d1-31c940f193cf</tstamps>
+      <tstamps>d0a23674-1f3b-4db5-aa50-f0a648da0e42</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -435,7 +435,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3ce2602b-d1b1-4470-84e3-17f6aeda7ebd</tstamps>
+      <tstamps>ea496f44-31eb-4da4-8c48-11154236e4c3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -457,7 +457,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e74f7d74-a1a0-416c-a47e-e80b3ce7663b</tstamps>
+      <tstamps>d6bf34df-3bfe-4ad1-9a64-8684f825d4b7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -479,7 +479,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>34259bd3-3d71-4ad9-b814-5b0e9a7e91ed</tstamps>
+      <tstamps>8d752a36-7a09-4397-833b-2d64ec23d77b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -501,7 +501,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bfe29a71-b248-45ec-bdc0-cd4544318ef2</tstamps>
+      <tstamps>2623a35f-7e7f-48b1-a363-cf69604f97d0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -523,7 +523,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ee1f62bf-c1f4-4d23-a958-9ddbf3683290</tstamps>
+      <tstamps>c1c0a89e-7dad-4fe7-899b-ca9b22ccebc3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -545,7 +545,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d832fca6-64c9-433b-8bcb-d79966c11841</tstamps>
+      <tstamps>d63ebb64-2083-4b7e-9e0d-e1d82fc92321</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -567,7 +567,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>450724a1-df6b-4f32-811e-308cd372b0f7</tstamps>
+      <tstamps>37361877-db90-4c2f-811e-66eadae1e3e5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -589,7 +589,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0c9794b7-b870-4785-b0ec-b7565262959f</tstamps>
+      <tstamps>74e587b4-f1a7-46f9-b585-b077b517931d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -611,7 +611,29 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cc41d245-1639-4ef3-916c-7ed5132e66aa</tstamps>
+      <tstamps>4868a586-6f2b-4867-95ff-2390cc405a0d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>DNP (ITRIP level, D03b)</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1be4dc8f-6c89-4f9a-b54a-044ccc2638d5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -633,7 +655,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4c9543fd-7ad0-47e9-8a7c-daba235edfd0</tstamps>
+      <tstamps>84a9a029-2c8d-4b6f-82b0-58c0e88f0811</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -669,7 +691,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dee3a3dc-a7f0-4144-b7f1-bbe79126f231</tstamps>
+      <tstamps>f9aa175a-21b5-4d47-a412-4eaa6ef80e97</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -693,7 +715,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2ee3122a-8f2c-41ce-9180-11f89927fa6b</tstamps>
+      <tstamps>bd097082-19c1-40f6-a4f2-d024f332377a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -721,7 +743,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>14e48377-6ca7-4909-ada6-2f5fb946d76b</tstamps>
+      <tstamps>376fae8a-12a1-47f5-9d43-7e479fc14d87</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -980,7 +1002,7 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="+3V3" class="Default">
+    <net code="1" name="+3V3" class="Supply,Default">
       <node ref="C3" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="C4" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="J4" pin="1" pinfunction="1_1" pintype="passive"/>
@@ -989,7 +1011,7 @@
       <node ref="U1" pin="VDD" pinfunction="VDD_VDD" pintype="power_in"/>
       <node ref="U3" pin="1" pinfunction="VCC_1" pintype="power_in"/>
     </net>
-    <net code="2" name="+5V" class="Default">
+    <net code="2" name="+5V" class="Supply,Default">
       <node ref="C7" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="J2" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="R6" pin="1" pinfunction="~_1" pintype="passive"/>
@@ -1027,105 +1049,109 @@
       <node ref="R10" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R11" pin="1" pinfunction="~_1" pintype="passive"/>
     </net>
-    <net code="10" name="/NFAULT" class="Default">
+    <net code="10" name="/ITRIP" class="Default">
+      <node ref="R13" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="ITRIP" pinfunction="ITRIP_ITRIP" pintype="passive"/>
+    </net>
+    <net code="11" name="/NFAULT" class="Default">
       <node ref="J4" pin="6" pinfunction="6_6" pintype="passive"/>
       <node ref="R9" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="U1" pin="FAULT" pinfunction="FAULT_FAULT" pintype="open_collector"/>
     </net>
-    <net code="11" name="/OUT1" class="Default">
+    <net code="12" name="/OUT1" class="Power,Default">
       <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="OUT1" pinfunction="OUT1_OUT1" pintype="passive"/>
     </net>
-    <net code="12" name="/OUT2" class="Default">
+    <net code="13" name="/OUT2" class="Power,Default">
       <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="OUT2" pinfunction="OUT2_OUT2" pintype="passive"/>
     </net>
-    <net code="13" name="/PERMIT" class="Default">
+    <net code="14" name="/PERMIT" class="Default">
       <node ref="J4" pin="7" pinfunction="7_7" pintype="passive"/>
       <node ref="R7" pin="1" pinfunction="~_1" pintype="passive"/>
     </net>
-    <net code="14" name="/PWM" class="Default">
+    <net code="15" name="/PWM" class="Default">
       <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R1" pin="1" pinfunction="~_1" pintype="passive"/>
     </net>
-    <net code="15" name="/PWM_DRV" class="Default">
+    <net code="16" name="/PWM_DRV" class="Default">
       <node ref="R1" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R2" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="U1" pin="EN" pinfunction="EN_EN" pintype="passive"/>
     </net>
-    <net code="16" name="/Q1_B" class="Default">
+    <net code="17" name="/Q1_B" class="Default">
       <node ref="Q1" pin="2" pinfunction="B_2" pintype="input"/>
       <node ref="R7" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R8" pin="1" pinfunction="~_1" pintype="passive"/>
     </net>
-    <net code="17" name="/QA_3V3" class="Default">
+    <net code="18" name="/QA_3V3" class="Default">
       <node ref="J3" pin="4" pinfunction="4_4" pintype="passive"/>
       <node ref="U4" pin="2" pinfunction="1Y_2" pintype="output"/>
     </net>
-    <net code="18" name="/QA_5" class="Default">
+    <net code="19" name="/QA_5" class="Default">
       <node ref="J2" pin="5" pinfunction="5_5" pintype="passive"/>
       <node ref="U4" pin="3" pinfunction="1A_3" pintype="input"/>
     </net>
-    <net code="19" name="/QB_3V3" class="Default">
+    <net code="20" name="/QB_3V3" class="Default">
       <node ref="J3" pin="5" pinfunction="5_5" pintype="passive"/>
       <node ref="U4" pin="4" pinfunction="2Y_4" pintype="output"/>
     </net>
-    <net code="20" name="/QB_5" class="Default">
+    <net code="21" name="/QB_5" class="Default">
       <node ref="J2" pin="6" pinfunction="6_6" pintype="passive"/>
       <node ref="U4" pin="5" pinfunction="2A_5" pintype="input"/>
     </net>
-    <net code="21" name="/SCL" class="Default">
+    <net code="22" name="/SCL" class="Default">
       <node ref="J4" pin="4" pinfunction="4_4" pintype="passive"/>
       <node ref="U3" pin="4" pinfunction="SCL_4" pintype="input"/>
     </net>
-    <net code="22" name="/SDA" class="Default">
+    <net code="23" name="/SDA" class="Default">
       <node ref="J4" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="U3" pin="3" pinfunction="SDA_3" pintype="bidirectional"/>
     </net>
-    <net code="23" name="/SP1_IN" class="Default">
+    <net code="24" name="/SP1_IN" class="Default">
       <node ref="JP1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U4" pin="7" pinfunction="3A_7" pintype="input"/>
     </net>
-    <net code="24" name="/SP1_OUT" class="Default">
+    <net code="25" name="/SP1_OUT" class="Default">
       <node ref="JP2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U4" pin="6" pinfunction="3Y_6" pintype="output"/>
     </net>
-    <net code="25" name="/SP2_IN" class="Default">
+    <net code="26" name="/SP2_IN" class="Default">
       <node ref="JP1" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="U4" pin="9" pinfunction="4A_9" pintype="input"/>
     </net>
-    <net code="26" name="/SP2_OUT" class="Default">
+    <net code="27" name="/SP2_OUT" class="Default">
       <node ref="JP2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U4" pin="10" pinfunction="4Y_10" pintype="output"/>
     </net>
-    <net code="27" name="/SP3_IN" class="Default">
+    <net code="28" name="/SP3_IN" class="Default">
       <node ref="JP1" pin="5" pinfunction="5_5" pintype="passive"/>
       <node ref="U4" pin="11" pinfunction="5A_11" pintype="input"/>
     </net>
-    <net code="28" name="/SP3_OUT" class="Default">
+    <net code="29" name="/SP3_OUT" class="Default">
       <node ref="JP2" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="U4" pin="12" pinfunction="5Y_12" pintype="output"/>
     </net>
-    <net code="29" name="/SP4_IN" class="Default">
+    <net code="30" name="/SP4_IN" class="Default">
       <node ref="JP1" pin="7" pinfunction="7_7" pintype="passive"/>
       <node ref="U4" pin="14" pinfunction="6A_14" pintype="input"/>
     </net>
-    <net code="30" name="/SP4_OUT" class="Default">
+    <net code="31" name="/SP4_OUT" class="Default">
       <node ref="JP2" pin="4" pinfunction="4_4" pintype="passive"/>
       <node ref="U4" pin="15" pinfunction="6Y_15" pintype="output"/>
     </net>
-    <net code="31" name="/STOP_CHAIN" class="Default">
+    <net code="32" name="/STOP_CHAIN" class="Default">
       <node ref="J4" pin="10" pinfunction="10_10" pintype="passive"/>
       <node ref="J4" pin="9" pinfunction="9_9" pintype="passive"/>
       <node ref="Q1" pin="1" pinfunction="E_1" pintype="passive"/>
       <node ref="R8" pin="2" pinfunction="~_2" pintype="passive"/>
     </net>
-    <net code="32" name="/VIN_RAW" class="Default">
+    <net code="33" name="/VIN_RAW" class="Power,Default">
       <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R12" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="U3" pin="8" pinfunction="IN+_8" pintype="passive"/>
     </net>
-    <net code="33" name="BUS12" class="Default">
+    <net code="34" name="BUS12" class="Power,Default">
       <node ref="C1" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="C2" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="R12" pin="2" pinfunction="~_2" pintype="passive"/>
@@ -1134,12 +1160,12 @@
       <node ref="U3" pin="6" pinfunction="VBUS_6" pintype="passive"/>
       <node ref="U3" pin="7" pinfunction="IN-_7" pintype="passive"/>
     </net>
-    <net code="34" name="FPGA_3V3" class="Default">
+    <net code="35" name="FPGA_3V3" class="Supply,Default">
       <node ref="C5" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U4" pin="1" pinfunction="VDD_1" pintype="power_in"/>
     </net>
-    <net code="35" name="GND" class="Default">
+    <net code="36" name="GND" class="Gnd,Default">
       <node ref="C1" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="C2" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="C3" pin="2" pinfunction="~_2" pintype="passive"/>
@@ -1156,6 +1182,7 @@
       <node ref="JP1" pin="6" pinfunction="6_6" pintype="passive"/>
       <node ref="JP1" pin="8" pinfunction="8_8" pintype="passive"/>
       <node ref="R11" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R13" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R2" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R4" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R5" pin="2" pinfunction="~_2" pintype="passive"/>
@@ -1165,9 +1192,6 @@
       <node ref="U2" pin="GND" pinfunction="GND_GND" pintype="passive"/>
       <node ref="U3" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="U4" pin="8" pinfunction="VSS_8" pintype="power_in"/>
-    </net>
-    <net code="36" name="unconnected-(U1-PadITRIP)" class="Default">
-      <node ref="U1" pin="ITRIP" pinfunction="ITRIP_ITRIP" pintype="passive+no_connect"/>
     </net>
     <net code="37" name="unconnected-(U1-PadVM)" class="Default">
       <node ref="U1" pin="VM" pinfunction="VM_VM" pintype="passive+no_connect"/>

@@ -52,6 +52,8 @@ PLACE = {
     # IPROPI divider/filter band below the carrier
     "R10": (47.0, 69.0, 0),
     "R11": (61.0, 69.0, 0),
+    # ITRIP level resistor (DNP until D03b) right of the carrier's ITRIP pad
+    "R13": (88.0, 38.4, 0),
     "C6": (75.5, 69.0, 0),
     # bottom: shunt in the 12 V path, regulator (C7 at VOUT), CD4050 (C5 at VDD)
     "R12": (39.5, 90.0, 90),

@@ -94,6 +94,15 @@ for n in (2, 3, 6, 10):
         pins=box_pins(left=[(str(i + 1), str(i + 1), ((n - 1) * 1.27) - i * 2.54, "passive")
                             for i in range(n)], right=[]))
 
+sym("Conn_2x07", 5.08, 8.89)
+SYMS["Conn_2x07"] = dict(
+    ref="J", w=5.08, h=8.89,
+    pins=box_pins(
+        left=[(str(2 * i + 1), str(2 * i + 1), 7.62 - i * 2.54, "passive")
+              for i in range(7)],
+        right=[(str(2 * i + 2), str(2 * i + 2), 7.62 - i * 2.54, "passive")
+               for i in range(7)]))
+
 for nm in ("R", "C", "CP"):
     SYMS[nm] = dict(ref=nm[0], w=1.016 if nm == "R" else 1.27, h=2.54,
                     pins=[("1", "~", 0.0, 3.81, 270, "passive"),
@@ -161,20 +170,22 @@ FP = {
 }
 
 ESP_MAP = {
+    # every unused GPIO is brought out on the J2 expansion header; only RST
+    # (pin 3) stays unconnected
     "1": "+3V3", "2": "+3V3", "3": ("NC",),
     "4": "IPROPI0", "5": "IPROPI1", "6": "IPROPI2", "7": "IPROPI3",
     "8": "SDA", "9": "SCL", "10": "TXD", "11": "RXD",
-    "12": "PERMIT0", "13": ("NC",), "14": ("NC",),
+    "12": "PERMIT0", "13": "GPIO3", "14": "GPIO46",
     "15": "PERMIT1", "16": "PERMIT2", "17": "PERMIT3",
     "18": "NFAULT0", "19": "NFAULT1", "20": "NFAULT2",
     "21": "+5V", "22": "GND", "23": "GND",
-    "24": ("NC",), "25": ("NC",),
+    "24": "GPIO43", "25": "GPIO44",
     "26": "ADC_FULL", "27": "ADC_MID",
     "28": "NFAULT3", "29": "ARM", "30": "STOP_SENSE",
     "31": "HALT_IN", "32": "HB",
-    "33": ("NC",), "34": ("NC",), "35": ("NC",), "36": ("NC",),
-    "37": ("NC",), "38": ("NC",), "39": "ALERT", "40": ("NC",),
-    "41": ("NC",), "42": ("NC",), "43": "GND", "44": "GND",
+    "33": "GPIO37", "34": "GPIO36", "35": "GPIO35", "36": "GPIO0",
+    "37": "GPIO45", "38": "GPIO48", "39": "ALERT", "40": "GPIO21",
+    "41": "GPIO20", "42": "GPIO19", "43": "GND", "44": "GND",
 }
 
 
@@ -257,6 +268,17 @@ COMPONENTS = [
      40, 210, False, {"1": "ARM", "2": "GND"}),
     ("J9", "Conn_1x02", "STOP switch (NC, in series with chain)", FP["H02"],
      40, 228, False, {"1": "STOP_SW", "2": "GND"}),
+
+    # spare-GPIO expansion header: every unused DevKitC GPIO plus a ground.
+    # Leave straps (GPIO0/3/45/46) undriven at boot; GPIO35-37 are unusable
+    # on octal-PSRAM (R8) modules; GPIO19/20 are USB D-/D+; GPIO43/44 are
+    # the console UART.
+    ("J2", "Conn_2x07", "EXPANSION: spare GPIOs + GND (see README for pin cautions)",
+     "Connector_PinHeader_2.54mm:PinHeader_2x07_P2.54mm_Vertical",
+     240, 170, False, {"1": "GPIO0", "2": "GPIO3", "3": "GPIO45", "4": "GPIO46",
+                       "5": "GPIO35", "6": "GPIO36", "7": "GPIO37", "8": "GPIO43",
+                       "9": "GPIO44", "10": "GPIO19", "11": "GPIO20",
+                       "12": "GPIO21", "13": "GPIO48", "14": "GND"}),
 ]
 
 FLAG_STATIONS = {"VBAT": (220, 40), "GND": (235, 40)}
@@ -267,9 +289,10 @@ TEXTS = [
     ("PULL-UPS (remove I2C pull-ups from ALL INA226 modules)", 115, 68),
     ("ZYNQ / HB / UART SERIES", 115, 94),
     ("BATTERY CURRENT IS DEDUCED FROM THE FOUR MOTOR INA226s", 30, 120),
-    ("ESP32-S3-DevKitC-1 (strap/PSRAM/USB pins unused)", 60, 132),
+    ("ESP32-S3-DevKitC-1 (spare GPIOs on J2)", 60, 132),
     ("MON HARNESS 0-3 (STOP chain: J9 -> MON0 -> ... -> MON3 -> sense)", 150, 120),
     ("OPERATOR CONTROLS", 30, 176),
+    ("SPARE-GPIO EXPANSION (straps/PSRAM/USB/console: see README)", 215, 150),
 ]
 
 

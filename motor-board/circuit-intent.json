@@ -96,6 +96,10 @@
   "1": "VIN_RAW",
   "2": "BUS12"
  },
+ "R13": {
+  "1": "ITRIP",
+  "2": "GND"
+ },
  "R2": {
   "1": "PWM_DRV",
   "2": "GND"
@@ -135,7 +139,7 @@
   "FAULT": "NFAULT",
   "GND": "GND",
   "IPROPI": "IPROPI",
-  "ITRIP": null,
+  "ITRIP": "ITRIP",
   "MODE": "GND",
   "OUT1": "OUT1",
   "OUT2": "OUT2",

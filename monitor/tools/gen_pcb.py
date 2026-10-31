@@ -67,6 +67,8 @@ PLACE = {
     "R2": (100.0, 67.7, 90),
     "R4": (100.0, 81.2, 90),
     "R15": (79.5, 23.5, 0),
+    # spare-GPIO expansion header, right-center field
+    "J2": (103.0, 30.0, 0),
 }
 
 # mounting holes (not in the netlist)

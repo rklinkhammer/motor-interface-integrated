@@ -27,9 +27,8 @@ and BOM rebuilt (panel DRC 0/0).
 ## I2 — INA226 addressing — CLOSED (battery module removed 2026-10-31)
 
 The battery INA226 was removed entirely: per-pack voltage comes from the
-balance-connector dividers, and total battery current is deduced from the
-sum of the four motor-board INA226 feeds plus the monitor's small known
-draw. One I2C bus remains, with A0 straps only:
+balance-connector dividers, and total battery current is **estimated** from
+the four motor-board INA226 feeds. One I2C bus remains, with A0 straps only:
 
 | Device | Bus | A1 | A0 | Address |
 |---|---|---|---|---|
@@ -38,9 +37,25 @@ draw. One I2C bus remains, with A0 straps only:
 | Motor 2 | I2C0 (harness) | GND | SDA | 0x42 |
 | Motor 3 | I2C0 (harness) | GND | SCL | 0x43 |
 
-Trade-off accepted: no independent digital stack-voltage cross-check (ADC
-calibration is validated manually at install) and coulomb counting is an
-estimate rather than a measurement.
+**The estimate is a power conversion, not a current sum (corrected
+2026-10-31):** the motor-board INA226s measure on the regulated 12 V side,
+downstream of the battery→12 V regulator. Firmware must convert through it:
+
+```
+I_battery ≈ (12 V × ΣI_motor-feed) / (V_battery × η_regulator) + I_other
+```
+
+where `η_regulator` is the 12 V regulator's efficiency at the operating
+point and `I_other` covers the monitor module and any other loads fed
+directly from the battery (including the regulator's own idle draw).
+`V_battery` is live from the ADC dividers; η and I_other must be
+characterized or approximated in firmware.
+
+Trade-offs accepted: no independent digital stack-voltage cross-check (ADC
+calibration is validated manually at install), and coulomb counting is an
+estimate whose accuracy is bounded by the η/I_other model — pack protection
+should therefore lean on the per-pack **voltage** thresholds, not the
+integrated current.
 
 ## I3 — I2C bus across four 0.5 m harnesses — MITIGATED, still GATED (low)
 
@@ -91,19 +106,27 @@ NFAULT/IPROPI readings rather than interpreting them.
 - ESP32-S3-DevKitC-1 socket-row spacing (22.86 mm assumed) and USB-end
   overhang against the physical module.
 - HiLetgo INA226 header pin order against the received batch; remove onboard
-  shunts and I2C pull-ups on all five modules.
+  shunts and I2C pull-ups on all four modules.
 - Fab V-cut copper setback: boards use 0.5 mm copper-to-edge; confirm it
   meets the fab's V-cut requirement (commonly 0.4–0.5 mm; more for 2 oz).
 - **Copper weight: order the panel with 2 oz outer copper** for the motor
   boards' 2 mm current paths. The board files still carry KiCad's nominal
   1 oz stackup — copper weight is an ordering parameter, not encoded in the
   gerbers; record it on the fab order.
-- **D03b (dmotor) is a release gate:** the carrier's ITRIP pin is
-  unconnected on the motor board and the carrier's default current limit is
-  ≈10 A versus the documented 2.3–2.6 A motor stall figures. The carrier's
-  current-limit components must be selected/qualified (and the coast truth
-  table measured) before powered motor use — this remains the primary fast
-  current protection in the architecture.
+- **D03b (dmotor) is a release gate — hardware provision added
+  2026-10-31:** the motor board now routes the carrier's ITRIP pin to
+  **R13 (ITRIP → GND, shipped DNP)**. DNP leaves the carrier default: a 3 V
+  trip at the 300 mV/A IPROPI sense, ≈10 A — far above the documented
+  2.3–2.6 A motor stall figures. Closing D03b = selecting the ITRIP level
+  resistor (target trip ≈3 A), populating R13 on all boards, and measuring
+  the coast/chop truth table before powered motor use — this is the primary
+  fast current protection in the architecture. Cautions: the DRV8263H-Q1
+  ITRIP pin is a **5-level** input; **never fit 0 Ω** (ITRIP tied directly
+  to GND *disables* current regulation per the Pololu docs — only the ≥28 A
+  OCP remains). The exact level-resistor table is in the full DRV8263H-Q1
+  datasheet (TI currently publishes only a 10-page abridged PDF; get the
+  full document via TI or ask Pololu — they also offer factory-configured
+  ITRIP as a carrier customization).
 - **Promotional pricing restored (2026-10-31):** removing the battery
   INA226 let both boards shrink to **99.06 × 76.2 mm** (under the common
   100 × 100 mm promo limit), so each design can also be ordered separately
@@ -125,16 +148,19 @@ NFAULT/IPROPI readings rather than interpreting them.
 ## I8 — Pin the exact ESP32-S3-DevKitC-1 revision — GATED (low)
 
 The DevKitC-1's addressable RGB LED data input shares **GPIO48 on the
-original revision** and **GPIO38 on v1.1**. After the battery-INA226 removal
-GPIO48 is unused, so only v1.1 shares a signal: GPIO38 = HB drives the LED's
-DIN. Electrically this is a benign high-impedance load (the LED
-may flicker meaninglessly), but it must be treated as a validated shared
-function, not ignored: **specify the exact module and board revision in the
-order** (either revision is now workable — on v1.1 HB's 100 Hz square wave on the
-LED input is harmless, arguably a liveness indicator; on the original
-revision the LED pin is unused), confirm the revision on receipt, and
-optionally remove the LED. Do not treat DevKitC variants as interchangeable;
-also confirm the module's PSRAM variant leaves GPIO35–37 unused as assumed.
+original revision** and **GPIO38 on v1.1**. GPIO38 = HB; GPIO48 is now a
+spare brought out on the **J2 expansion header** (2026-10-31). So each
+revision has exactly one shared signal: on v1.1 HB drives the LED's DIN
+(benign — a 100 Hz square wave on a high-impedance input, arguably a
+liveness indicator); on the original revision the LED loads the J2 GPIO48
+expansion pin (fine for logic use; account for it if GPIO48 is ever used
+for analog or timing-critical work). It must be treated as a validated
+shared function, not ignored: **specify the exact module and board revision
+in the order** (either revision remains workable), confirm the revision on
+receipt, and optionally remove the LED. Do not treat DevKitC variants as
+interchangeable; also confirm the module's PSRAM variant leaves GPIO35–37
+free as assumed — on octal-PSRAM (R8) modules those pins are consumed by
+PSRAM and the corresponding J2 expansion pins must not be used.
 
 ## Non-issues reviewed and closed
 

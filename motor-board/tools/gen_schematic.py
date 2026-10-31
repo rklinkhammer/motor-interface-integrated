@@ -208,7 +208,7 @@ COMPONENTS = [
      # driver to sleep (coast)
      70, 195, False, {"VIN": "BUS12", "GND": "GND", "VDD": "+3V3", "SLEEP": "+3V3",
                       "DRVOFF": "DRVOFF", "EN": "PWM_DRV", "PH": "DIR_DRV", "MODE": "GND",
-                      "SR": "GND", "DIAG": "DIAG_SET", "ITRIP": ("NC",), "IPROPI": "IPROPI",
+                      "SR": "GND", "DIAG": "DIAG_SET", "ITRIP": "ITRIP", "IPROPI": "IPROPI",
                       "FAULT": "NFAULT", "VM": ("NC",), "OUT1": "OUT1", "OUT2": "OUT2"}),
     ("R1", "R", "1k", FP["R"], 125, 180, False, {"1": "PWM", "2": "PWM_DRV"}),
     ("R2", "R", "100k", FP["R"], 140, 180, False, {"1": "PWM_DRV", "2": "GND"}),
@@ -220,6 +220,13 @@ COMPONENTS = [
     ("R11", "R", "100k 1%", FP["R"], 140, 210, False, {"1": "IPROPI_F", "2": "GND"}),
     ("C6", "C", "10n", FP["C"], 155, 210, False, {"1": "IPROPI_F", "2": "GND"}),
     ("R9", "R", "10k", FP["R"], 170, 210, False, {"1": "+3V3", "2": "NFAULT"}),
+    # ITRIP current-regulation level select (DRV8263H 5-level pin): DNP =
+    # carrier default 3 V trip (~10 A @ 300 mV/A). Populate the datasheet
+    # level resistor chosen at D03b qualification (target ~3 A for the
+    # 2.3-2.6 A stall motors). NEVER fit 0R: ITRIP tied directly to GND
+    # DISABLES current regulation (Pololu #5238 docs).
+    ("R13", "R", "DNP (ITRIP level, D03b)", FP["R"], 185, 210, False,
+     {"1": "ITRIP", "2": "GND"}),
 
     ("Q1", "2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline",
      235, 195, False, {"2": "Q1_B", "1": "STOP_CHAIN", "3": "DRVOFF"}),
