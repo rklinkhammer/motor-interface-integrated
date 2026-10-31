@@ -16,9 +16,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYS_FP = "/usr/share/kicad/footprints"
 PRJ_FP = os.path.join(HERE, "..", "libraries")
 
-# Board outline (mm): 99.06 x 76.2 (3.9 x 3 inch, fits 100x100 promo), margin 20.
+# Board outline (mm): 86.36 x 76.2 (3.4 x 3 inch, fits 100x100 promo), margin 20.
 X0, Y0 = 20.0, 20.0
-X1, Y1 = X0 + 99.06, Y0 + 76.2
+X1, Y1 = X0 + 86.36, Y0 + 76.2
 
 # ref -> (x, y, rot)
 PLACE = {
@@ -35,8 +35,8 @@ PLACE = {
     "U3": (63.0, 23.0, 90),
     "C4": (53.5, 23.0, 0),
     # right edge: monitor header (top), FPGA header (below)
-    "J4": (114.86, 32.0, 0),
-    "J3": (114.86, 60.5, 0),
+    "J4": (102.16, 32.0, 0),
+    "J3": (102.16, 60.5, 0),
     # signal resistor rows (PWM/DIR/pulldowns, NFAULT, DIAG)
     "R1": (74.0, 28.0, 0),
     "R2": (74.0, 33.2, 0),
@@ -47,8 +47,8 @@ PLACE = {
     # permit cluster right-center
     "Q1": (76.0, 60.5, 0),
     "R6": (88.0, 64.0, 90),
-    "R7": (93.5, 64.0, 90),
-    "R8": (99.0, 64.0, 90),
+    "R7": (93.4, 64.0, 90),
+    "R8": (84.0, 74.3, 0),
     # IPROPI divider/filter band below the carrier
     "R10": (47.0, 69.0, 0),
     "R11": (61.0, 69.0, 0),
@@ -56,8 +56,8 @@ PLACE = {
     # R13 floor (DNP), TP1/TP2 measurement loops
     "RV1": (93.5, 33.0, 0),
     "R13": (88.0, 43.0, 0),
-    "TP1": (100.0, 33.0, 0),
-    "TP2": (103.0, 43.0, 0),
+    "TP1": (90.0, 25.5, 0),
+    "TP2": (95.0, 48.8, 0),
     "C6": (75.5, 69.0, 0),
     # bottom: shunt in the 12 V path, regulator (C7 at VOUT), CD4050 (C5 at VDD)
     "R12": (39.5, 90.0, 90),
@@ -66,16 +66,16 @@ PLACE = {
     "U4": (68.0, 74.5, 0),
     "C5": (60.0, 76.5, 0),
     # spare jumper headers, right side
-    "JP1": (106.66, 80.0, 0),
-    "JP2": (100.66, 80.0, 0),
+    "JP1": (90.5, 80.0, 0),
+    "JP2": (84.5, 80.0, 0),
 }
 
 # mounting holes (not in the netlist)
 HOLES = {
     "H1": (24.5, 24.5),
-    "H2": (114.56, 24.5),
+    "H2": (101.86, 24.5),
     "H3": (24.5, 91.7),
-    "H4": (114.56, 91.7),
+    "H4": (101.86, 91.7),
 }
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3"
 

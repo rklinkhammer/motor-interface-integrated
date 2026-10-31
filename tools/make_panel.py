@@ -18,7 +18,7 @@ MOTOR = os.path.join(HERE, "motor-board", "motor-board.kicad_pcb")
 MONITOR = os.path.join(HERE, "monitor", "monitor-board.kicad_pcb")
 OUT = os.path.join(HERE, "panel", "dmotor-panel.kicad_pcb")
 
-W, H = 99.06, 76.2       # both board outlines
+W, H = 86.36, 76.2       # both board outlines
 X0, Y0 = 50.0, 50.0      # panel grid origin
 FRAME = 5.0              # rail width
 

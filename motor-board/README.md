@@ -69,7 +69,7 @@ kicad-cli pcb drc --refill-zones --save-board --format json -o drc.json motor-bo
 This is an engineering prototype route, not a fabrication release:
 fab-specific stackup/drill review and current/thermal validation remain.
 
-- **Board: 3.9 × 3 inch (99.06 × 76.2 mm)** — matches the monitor outline so
+- **Board: 3.4 × 3 inch (86.36 × 76.2 mm)** — matches the monitor outline so
   the V-cut panel stays a uniform grid, and fits the common 100 × 100 mm
   promotional pricing size (the original 2 × 3 request was infeasible at
   ~94 % flat-THT density).

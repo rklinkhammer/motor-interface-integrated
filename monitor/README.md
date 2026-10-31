@@ -28,7 +28,7 @@ No PCB exists yet.
 **[monitor-board.kicad_pcb](monitor-board.kicad_pcb) is fully routed and
 clean: 0 unconnected items, 0 DRC violations of any severity** (KiCad 10.0.8).
 [Top](exports/monitor-board-top.svg) · [Bottom](exports/monitor-board-bottom.svg)
-previews. **3.9 × 3 inch (99.06 × 76.2 mm — fits 100 × 100 promo pricing)**, 2 copper
+previews. **3.4 × 3 inch (86.36 × 76.2 mm — fits 100 × 100 promo pricing)**, 2 copper
 layers, GND pours both sides.
 
 - **Motor connections two per side** (user constraint 2026-10-30): MON0/MON1

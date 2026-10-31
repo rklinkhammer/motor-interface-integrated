@@ -148,9 +148,10 @@ NFAULT/IPROPI readings rather than interpreting them.
   10-page abridged PDF; get the full document via TI or ask Pololu — they
   also offer factory-configured ITRIP as a carrier customization).
 - **Promotional pricing restored (2026-10-31):** removing the battery
-  INA226 let both boards shrink to **99.06 × 76.2 mm** (under the common
+  INA226 let both boards shrink, and a 2026-10-31 compaction pass took both
+  to **86.36 × 76.2 mm (3.4 × 3 in)** (well under the common
   100 × 100 mm promo limit), so each design can also be ordered separately
-  at promo pricing; the uniform V-cut panel is 208.2 × 238.7 mm.
+  at promo pricing; the uniform V-cut panel is 182.8 × 238.7 mm.
 
 ## I7 — Companion work not in this repo — OPEN (dmotor side)
 
