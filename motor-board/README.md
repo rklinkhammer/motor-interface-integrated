@@ -136,7 +136,10 @@ the archived design's 2 mm minimum width rule at layout.
 
 1. Monitor harness disconnected, unpowered or controller in reset →
    DRVOFF high → coast. No firmware involvement.
-2. STOP loop open anywhere → DRVOFF pull-low path broken → coast.
+2. STOP chain open between this board and the switch (including the switch
+   itself) → DRVOFF pull-low return broken → coast. A break on the other
+   side of this board leaves it grounded; such boards are stopped by the
+   monitor firmware via STOP_SENSE (see ISSUES.md I4).
 3. Carrier ITRIP current-limit components are selected per dmotor D03b;
    they are the primary microsecond-scale current protection, not the
    INA226 or firmware.

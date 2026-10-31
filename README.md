@@ -53,16 +53,18 @@ are preserved on the panel. Gerbers + drill:
 [panel/dmotor-panel-gerbers.zip](panel/dmotor-panel-gerbers.zip);
 preview: [panel/dmotor-panel-top.svg](panel/dmotor-panel-top.svg).
 
-`tools/gen_bom.py` writes [bom.csv](bom.csv): 38 line items, 157 placed
+`tools/gen_bom.py` writes [bom.csv](bom.csv): 40 line items, 161 placed
 components per vehicle set, plus the off-board/plug-in items (Pololu
 carriers, HiLetgo INA226 modules, ESP32-S3-DevKitC-1, battery shunt,
 ARM/STOP switches, sockets/shunts).
 
 **This is a prototype panel, not a released fabrication package.** Before
-ordering: verify the ESP32-S3-DevKitC-1 socket-row spacing and the HiLetgo
-module pin order against physical parts, confirm the fab's stackup/drill and
-V-cut capabilities, and review the 2 oz/1 oz copper decision for the motor
-boards' current paths. The user-edited F.Fab label removals (2026-10-30) were
+ordering: verify the ESP32-S3-DevKitC-1 socket-row spacing/revision and the
+HiLetgo module pin order against physical parts, confirm the fab's
+stackup/drill and V-cut capabilities, and **order 2 oz outer copper** (the
+files carry KiCad's nominal 1 oz stackup; copper weight is an ordering
+parameter). Note each board now exceeds the common 100 × 100 mm promotional
+pricing size (ISSUES.md I6). The user-edited F.Fab label removals (2026-10-30) were
 reviewed: both boards remain ERC/DRC-clean with netlist parity verified.
 
 ## Status

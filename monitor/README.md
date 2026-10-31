@@ -66,7 +66,7 @@ console UART (GPIO43/44) are all left unconnected. Radios stay disabled.
 | IPROPI0–3 | 4, 5, 6, 7 | ADC1 | filtered dividers on the motor boards |
 | VBAT full / mid | 1, 2 | ADC1 | via dividers below |
 | SDA / SCL (I2C0, harness) | 15 / 16 | I2C | four motor-board INA226s only; 4.7 kΩ pull-ups R7/R8 |
-| SDA2 / SCL2 (I2C1, local) | 21 / 48 | I2C | battery INA226 only; 4.7 kΩ pull-ups R16/R17 |
+| SDA2 / SCL2 (I2C1, local) | 21 / 48 | I2C | battery INA226 only; 4.7 kΩ pull-ups R16/R17; GPIO48 is the RGB-LED DIN on original-rev DevKitC-1 (ISSUES.md I8) |
 | UART TX / RX | 17 / 18 | out/in | 100 Ω series, to Zynq PL (advisory) |
 | PERMIT0–3 | 8, 9, 10, 11 | out | hi-Z at reset → motor boards coast |
 | NFAULT0–3 | 12, 13, 14, 42 | in, IRQ | pulled up on motor boards |
@@ -74,7 +74,7 @@ console UART (GPIO43/44) are all left unconnected. Radios stay disabled.
 | ARM | 41 | in | button to GND, R11 10 kΩ pull-up |
 | STOP_SENSE | 40 | in | chain return, R10 10 kΩ pull-up |
 | HALT_IN (FPGA HALT_OUT) | 39 | in, IRQ | 100 Ω series |
-| HB | 38 | out | hardware-timer square wave, 100 Ω series |
+| HB | 38 | out | hardware-timer square wave, 100 Ω series; GPIO38 is the RGB-LED DIN on DevKitC-1 **v1.1** — benign shared load (ISSUES.md I8) |
 
 ## Blocks (as implemented)
 
@@ -88,7 +88,7 @@ console UART (GPIO43/44) are all left unconnected. Radios stay disabled.
 | I2C buses | **Two buses:** harness bus (I2C0) with R7/R8 carries only the four motor-board modules; local bus (I2C1) with R16/R17 carries the battery module. **Remove the pull-ups from ALL INA226 modules** | Motor modules: A0 = GND/VS/SDA/SCL per board (0x40–0x43, A1=GND); battery module: default 0x40, no straps (own bus) |
 | MON harnesses | J3–J6, 1×10 headers matching motor-board J4 pin-for-pin: +3V3, GND, SDA, SCL, ALERT, NFAULTn, PERMITn, IPROPIn, STOP×2 | STOP chain daisy-chains: J9 switch → MON0.9 … MON3.10 → STOP_SENSE |
 | Zynq | J7 1×6: GND, HB, HALT_OUT(FPGA), TX, RX, GND — all 3.3 V, 100 Ω series on each signal | HB is the only protective signal toward the Zynq; UART is advisory |
-| Operator | J8 ARM (momentary NO to GND), J9 STOP (NC switch in series with the chain) | Opening STOP anywhere coasts all boards passively |
+| Operator | J8 ARM (momentary NO to GND), J9 STOP (NC switch in series with the chain) | Opening the **switch** coasts all boards passively (whole chain loses ground); a mid-chain break passively coasts only boards beyond it — firmware drops the rest via STOP_SENSE (ISSUES.md I4) |
 
 ## Fail-safe notes
 
