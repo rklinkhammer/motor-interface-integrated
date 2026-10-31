@@ -1,0 +1,9 @@
+*.kicad_prl
+*.lck
+*-backups/
+_autosave-*
+__pycache__/
+panel/gerbers/
+archive/
+candidates/
+quotes/

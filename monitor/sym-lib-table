@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MonitorBoard")(type "KiCad")(uri "${KIPRJMOD}/MonitorBoard.kicad_sym")(options "")(descr "Monitor-board embedded symbols"))
+)

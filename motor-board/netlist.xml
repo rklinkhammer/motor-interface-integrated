@@ -1,0 +1,1185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/rklinkhammer/workspace/motor-interface-integrated/motor-board/motor-board.kicad_sch</source>
+    <date>2026-10-30T23:31:16</date>
+    <tool>Eeschema 10.0.8-10.0.8~ubuntu26.04.1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>DMOTOR per-motor driver board</title>
+        <company/>
+        <rev>A</rev>
+        <date>2026-10-30</date>
+        <source>motor-board.kicad_sch</source>
+        <comment number="1" value="One DRV8263H carrier per board; protection policy in central monitor"/>
+        <comment number="2" value="See dmotor/DMOTOR_CONTROL.md and motor-board/README.md"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100u 25V</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="CP" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9b6120ca-a99a-4bb6-b30d-c0507c80e539</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="C" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bcd2daeb-95de-46c0-9761-baa97ae73a15</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100n</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="C" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>be837278-9fd3-403b-b805-7274fd6e3783</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100n</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="C" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b14b39a-35fa-4083-9341-c0a9daad98ea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100n</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="C" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>603630bd-b057-4d9d-bde6-27145cedbac9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>10n</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="C" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eed0aa69-fa2e-419e-b0e7-7bfa1f3d5d46</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>10u 25V</value>
+      <footprint>Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="CP" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2d1adf6f-77f0-4ecb-af7b-83f4aeeba87d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>12V IN (regulated)</value>
+      <footprint>Motor_Interface:Phoenix_1714971_MKDS5_2_9.52</footprint>
+      <fields>
+        <field name="Footprint">Motor_Interface:Phoenix_1714971_MKDS5_2_9.52</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="Conn_1x02" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>032bc9c0-0a43-4350-ad8f-461f65196463</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>MOTOR: M+ M- 5V GND QA QB</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="Conn_1x06" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>62104c9b-dc70-4ab3-ab20-00456655dbf9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>FPGA: 3V3 PWM DIR QA QB GND</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="Conn_1x06" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3fd165a3-ac2e-4051-9437-4eb047692d73</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>MON: 3V3 GND SDA SCL ALERT nFAULT PERMIT IPROPI STOP STOP</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="Conn_1x10" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>91d81fca-bcb7-40f0-a1b3-b443a8f7305e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP1">
+      <value>SPARE IN 1-4 / GND (shunt each unused column)</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="Conn_2x04" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5ef68748-8301-48a9-8440-47456ccd919f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP2">
+      <value>SPARE OUT 1-4</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="Conn_1x04" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a1d02c1-13de-4f21-8d18-79cc3b1a3d5e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>2N3904</value>
+      <footprint>Package_TO_SOT_THT:TO-92_Inline</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_THT:TO-92_Inline</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="2N3904" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13d105c5-dcd2-48bd-8aa5-9f2e9dc79773</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>1k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>be4975d5-4840-41b5-9886-74dd5de089f8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>100k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>781227af-8a24-4ffc-a60c-6a6967502054</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>1k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76f609fe-22e3-44db-9191-a74ce6f5eee2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>100k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d2f3af53-03a6-42bf-b41f-a11c48733f58</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>9.1k 1%</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2fab7426-3e71-4a52-9484-787401e2f7b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d67775b3-e2f4-4678-bbbc-ea6178cb1074</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>4.7k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd7b7cce-0edf-4f0a-9373-8e320a5eebfb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>100k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b720aebf-3967-4a02-94d9-1d261027a6b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>10k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d24c306d-13f5-4614-bf41-83a17abb40dc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>100k 1%</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e939b295-32f7-4b76-9225-8274ca4c30ab</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>100k 1%</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15eab67d-eb62-499a-8ae5-e0a7ff473a53</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>5m 3W (LVR03)</value>
+      <footprint>Resistor_THT:R_Bare_Metal_Element_L12.4mm_W4.8mm_P11.40mm</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Bare_Metal_Element_L12.4mm_W4.8mm_P11.40mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="R" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>350e837e-0083-425f-9223-a831954b84df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>Pololu 5238</value>
+      <footprint>Pololu_Carriers:Pololu_DRV8263H_5238_HeaderRows</footprint>
+      <fields>
+        <field name="Footprint">Pololu_Carriers:Pololu_DRV8263H_5238_HeaderRows</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="DRV8263H_5238" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7b2964af-e79f-4e08-abd7-014da309ac8a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="VIN"/>
+            <pin num="GND"/>
+            <pin num="VDD"/>
+            <pin num="SLEEP"/>
+            <pin num="DRVOFF"/>
+            <pin num="EN"/>
+            <pin num="PH"/>
+            <pin num="MODE"/>
+            <pin num="SR"/>
+            <pin num="DIAG"/>
+            <pin num="ITRIP"/>
+            <pin num="IPROPI"/>
+            <pin num="FAULT"/>
+            <pin num="VM"/>
+            <pin num="OUT1"/>
+            <pin num="OUT2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>Pololu D24V5F5 #2843</value>
+      <footprint>Pololu_Carriers:Pololu_D24V5F5_2843_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Pololu_Carriers:Pololu_D24V5F5_2843_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="D24V5F5" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c0b026c-9845-41be-a1ee-5e4a8ef4277b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="SHDN"/>
+            <pin num="VIN"/>
+            <pin num="GND"/>
+            <pin num="VOUT"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>HiLetgo INA226 module (shunt removed)</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="INA226_HiLetgo" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fde7f0c0-e531-4783-862f-b6d57dbf837e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>CD4050BE</value>
+      <footprint>Package_DIP:DIP-16_W7.62mm</footprint>
+      <fields>
+        <field name="Footprint">Package_DIP:DIP-16_W7.62mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MotorBoard" part="CD4050B" description=""/>
+      <property name="Sheetname" value="motor-board"/>
+      <property name="Sheetfile" value="motor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb389044-84ab-475a-8345-0749bead8269</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="14"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="13"/>
+            <pin num="16"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="15"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="MotorBoard" part="2N3904">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">2N3904</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="E" type="passive"/>
+        <pin num="2" name="B" type="input"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="CD4050B">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CD4050B</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="1Y" type="output"/>
+        <pin num="3" name="1A" type="input"/>
+        <pin num="4" name="2Y" type="output"/>
+        <pin num="5" name="2A" type="input"/>
+        <pin num="6" name="3Y" type="output"/>
+        <pin num="7" name="3A" type="input"/>
+        <pin num="8" name="VSS" type="power_in"/>
+        <pin num="9" name="4A" type="input"/>
+        <pin num="10" name="4Y" type="output"/>
+        <pin num="11" name="5A" type="input"/>
+        <pin num="12" name="5Y" type="output"/>
+        <pin num="13" name="NC" type="no_connect"/>
+        <pin num="14" name="6A" type="input"/>
+        <pin num="15" name="6Y" type="output"/>
+        <pin num="16" name="NC" type="no_connect"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="CP">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="Conn_1x02">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_1x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="Conn_1x04">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_1x04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="Conn_1x06">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_1x06</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="Conn_1x10">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_1x10</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="Conn_2x04">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_2x04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="D24V5F5">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">D24V5F5</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="SHDN" name="SHDN" type="passive"/>
+        <pin num="VIN" name="VIN" type="power_in"/>
+        <pin num="VOUT" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="DRV8263H_5238">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">DRV8263H_5238</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="DIAG" name="DIAG" type="passive"/>
+        <pin num="DRVOFF" name="DRVOFF" type="passive"/>
+        <pin num="EN" name="EN" type="passive"/>
+        <pin num="FAULT" name="FAULT" type="open_collector"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="IPROPI" name="IPROPI" type="passive"/>
+        <pin num="ITRIP" name="ITRIP" type="passive"/>
+        <pin num="MODE" name="MODE" type="passive"/>
+        <pin num="OUT1" name="OUT1" type="passive"/>
+        <pin num="OUT2" name="OUT2" type="passive"/>
+        <pin num="PH" name="PH" type="passive"/>
+        <pin num="SLEEP" name="SLEEP" type="passive"/>
+        <pin num="SR" name="SR" type="passive"/>
+        <pin num="VDD" name="VDD" type="power_in"/>
+        <pin num="VIN" name="VIN" type="power_in"/>
+        <pin num="VM" name="VM" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="INA226_HiLetgo">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">INA226_HiLetgo</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="power_in"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="SDA" type="bidirectional"/>
+        <pin num="4" name="SCL" type="input"/>
+        <pin num="5" name="ALE" type="open_collector"/>
+        <pin num="6" name="VBUS" type="passive"/>
+        <pin num="7" name="IN-" type="passive"/>
+        <pin num="8" name="IN+" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MotorBoard" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="MotorBoard">
+      <uri>${KIPRJMOD}/MotorBoard.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="C4" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R9" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="VCC_1" pintype="power_in"/>
+    </net>
+    <net code="2" name="+5V" class="Default">
+      <node ref="C3" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C7" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R6" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="SLEEP" pinfunction="SLEEP_SLEEP" pintype="passive"/>
+      <node ref="U1" pin="VDD" pinfunction="VDD_VDD" pintype="power_in"/>
+      <node ref="U2" pin="VOUT" pinfunction="VOUT_VOUT" pintype="power_out"/>
+    </net>
+    <net code="3" name="/ALERT" class="Default">
+      <node ref="J4" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="ALE_5" pintype="open_collector"/>
+    </net>
+    <net code="4" name="/DIAG_SET" class="Default">
+      <node ref="R5" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="DIAG" pinfunction="DIAG_DIAG" pintype="passive"/>
+    </net>
+    <net code="5" name="/DIR" class="Default">
+      <node ref="J3" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="~_1" pintype="passive"/>
+    </net>
+    <net code="6" name="/DIR_DRV" class="Default">
+      <node ref="R3" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="PH" pinfunction="PH_PH" pintype="passive"/>
+    </net>
+    <net code="7" name="/DRVOFF" class="Default">
+      <node ref="Q1" pin="3" pinfunction="C_3" pintype="passive"/>
+      <node ref="R6" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="U1" pin="DRVOFF" pinfunction="DRVOFF_DRVOFF" pintype="passive"/>
+    </net>
+    <net code="8" name="/IPROPI" class="Default">
+      <node ref="R10" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="IPROPI" pinfunction="IPROPI_IPROPI" pintype="passive"/>
+    </net>
+    <net code="9" name="/IPROPI_F" class="Default">
+      <node ref="C6" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="J4" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="R10" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R11" pin="1" pinfunction="~_1" pintype="passive"/>
+    </net>
+    <net code="10" name="/NFAULT" class="Default">
+      <node ref="J4" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="R9" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="U1" pin="FAULT" pinfunction="FAULT_FAULT" pintype="open_collector"/>
+    </net>
+    <net code="11" name="/OUT1" class="Default">
+      <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="OUT1" pinfunction="OUT1_OUT1" pintype="passive"/>
+    </net>
+    <net code="12" name="/OUT2" class="Default">
+      <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="OUT2" pinfunction="OUT2_OUT2" pintype="passive"/>
+    </net>
+    <net code="13" name="/PERMIT" class="Default">
+      <node ref="J4" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="R7" pin="1" pinfunction="~_1" pintype="passive"/>
+    </net>
+    <net code="14" name="/PWM" class="Default">
+      <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="~_1" pintype="passive"/>
+    </net>
+    <net code="15" name="/PWM_DRV" class="Default">
+      <node ref="R1" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="EN" pinfunction="EN_EN" pintype="passive"/>
+    </net>
+    <net code="16" name="/Q1_B" class="Default">
+      <node ref="Q1" pin="2" pinfunction="B_2" pintype="input"/>
+      <node ref="R7" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R8" pin="1" pinfunction="~_1" pintype="passive"/>
+    </net>
+    <net code="17" name="/QA_3V3" class="Default">
+      <node ref="J3" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="1Y_2" pintype="output"/>
+    </net>
+    <net code="18" name="/QA_5" class="Default">
+      <node ref="J2" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="1A_3" pintype="input"/>
+    </net>
+    <net code="19" name="/QB_3V3" class="Default">
+      <node ref="J3" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="2Y_4" pintype="output"/>
+    </net>
+    <net code="20" name="/QB_5" class="Default">
+      <node ref="J2" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="2A_5" pintype="input"/>
+    </net>
+    <net code="21" name="/SCL" class="Default">
+      <node ref="J4" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="SCL_4" pintype="input"/>
+    </net>
+    <net code="22" name="/SDA" class="Default">
+      <node ref="J4" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="SDA_3" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="/SP1_IN" class="Default">
+      <node ref="JP1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="7" pinfunction="3A_7" pintype="input"/>
+    </net>
+    <net code="24" name="/SP1_OUT" class="Default">
+      <node ref="JP2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="3Y_6" pintype="output"/>
+    </net>
+    <net code="25" name="/SP2_IN" class="Default">
+      <node ref="JP1" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="U4" pin="9" pinfunction="4A_9" pintype="input"/>
+    </net>
+    <net code="26" name="/SP2_OUT" class="Default">
+      <node ref="JP2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U4" pin="10" pinfunction="4Y_10" pintype="output"/>
+    </net>
+    <net code="27" name="/SP3_IN" class="Default">
+      <node ref="JP1" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="U4" pin="11" pinfunction="5A_11" pintype="input"/>
+    </net>
+    <net code="28" name="/SP3_OUT" class="Default">
+      <node ref="JP2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="U4" pin="12" pinfunction="5Y_12" pintype="output"/>
+    </net>
+    <net code="29" name="/SP4_IN" class="Default">
+      <node ref="JP1" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="U4" pin="14" pinfunction="6A_14" pintype="input"/>
+    </net>
+    <net code="30" name="/SP4_OUT" class="Default">
+      <node ref="JP2" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="U4" pin="15" pinfunction="6Y_15" pintype="output"/>
+    </net>
+    <net code="31" name="/STOP_CHAIN" class="Default">
+      <node ref="J4" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J4" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="Q1" pin="1" pinfunction="E_1" pintype="passive"/>
+      <node ref="R8" pin="2" pinfunction="~_2" pintype="passive"/>
+    </net>
+    <net code="32" name="/VIN_RAW" class="Default">
+      <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R12" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="IN+_8" pintype="passive"/>
+    </net>
+    <net code="33" name="BUS12" class="Default">
+      <node ref="C1" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="R12" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="U1" pin="VIN" pinfunction="VIN_VIN" pintype="power_in"/>
+      <node ref="U2" pin="VIN" pinfunction="VIN_VIN" pintype="power_in"/>
+      <node ref="U3" pin="6" pinfunction="VBUS_6" pintype="passive"/>
+      <node ref="U3" pin="7" pinfunction="IN-_7" pintype="passive"/>
+    </net>
+    <net code="34" name="FPGA_3V3" class="Default">
+      <node ref="C5" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="VDD_1" pintype="power_in"/>
+    </net>
+    <net code="35" name="GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C6" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C7" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J2" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J3" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="JP1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="JP1" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="JP1" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="JP1" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="R11" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R4" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R5" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="U1" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U1" pin="MODE" pinfunction="MODE_MODE" pintype="passive"/>
+      <node ref="U1" pin="SR" pinfunction="SR_SR" pintype="passive"/>
+      <node ref="U2" pin="GND" pinfunction="GND_GND" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U4" pin="8" pinfunction="VSS_8" pintype="power_in"/>
+    </net>
+    <net code="36" name="unconnected-(U1-PadITRIP)" class="Default">
+      <node ref="U1" pin="ITRIP" pinfunction="ITRIP_ITRIP" pintype="passive+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U1-PadVM)" class="Default">
+      <node ref="U1" pin="VM" pinfunction="VM_VM" pintype="passive+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U2-PadSHDN)" class="Default">
+      <node ref="U2" pin="SHDN" pinfunction="SHDN_SHDN" pintype="passive+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U4-NC-Pad13)" class="Default">
+      <node ref="U4" pin="13" pinfunction="NC_13" pintype="no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U4-NC-Pad16)" class="Default">
+      <node ref="U4" pin="16" pinfunction="NC_16" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>

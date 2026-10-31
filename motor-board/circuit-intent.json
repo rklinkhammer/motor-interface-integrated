@@ -1,0 +1,183 @@
+{
+ "C1": {
+  "1": "BUS12",
+  "2": "GND"
+ },
+ "C2": {
+  "1": "BUS12",
+  "2": "GND"
+ },
+ "C3": {
+  "1": "+5V",
+  "2": "GND"
+ },
+ "C4": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C5": {
+  "1": "FPGA_3V3",
+  "2": "GND"
+ },
+ "C6": {
+  "1": "IPROPI_F",
+  "2": "GND"
+ },
+ "C7": {
+  "1": "+5V",
+  "2": "GND"
+ },
+ "J1": {
+  "1": "VIN_RAW",
+  "2": "GND"
+ },
+ "J2": {
+  "1": "OUT1",
+  "2": "OUT2",
+  "3": "+5V",
+  "4": "GND",
+  "5": "QA_5",
+  "6": "QB_5"
+ },
+ "J3": {
+  "1": "FPGA_3V3",
+  "2": "PWM",
+  "3": "DIR",
+  "4": "QA_3V3",
+  "5": "QB_3V3",
+  "6": "GND"
+ },
+ "J4": {
+  "1": "+3V3",
+  "10": "STOP_CHAIN",
+  "2": "GND",
+  "3": "SDA",
+  "4": "SCL",
+  "5": "ALERT",
+  "6": "NFAULT",
+  "7": "PERMIT",
+  "8": "IPROPI_F",
+  "9": "STOP_CHAIN"
+ },
+ "JP1": {
+  "1": "SP1_IN",
+  "2": "GND",
+  "3": "SP2_IN",
+  "4": "GND",
+  "5": "SP3_IN",
+  "6": "GND",
+  "7": "SP4_IN",
+  "8": "GND"
+ },
+ "JP2": {
+  "1": "SP1_OUT",
+  "2": "SP2_OUT",
+  "3": "SP3_OUT",
+  "4": "SP4_OUT"
+ },
+ "Q1": {
+  "1": "STOP_CHAIN",
+  "2": "Q1_B",
+  "3": "DRVOFF"
+ },
+ "R1": {
+  "1": "PWM",
+  "2": "PWM_DRV"
+ },
+ "R10": {
+  "1": "IPROPI",
+  "2": "IPROPI_F"
+ },
+ "R11": {
+  "1": "IPROPI_F",
+  "2": "GND"
+ },
+ "R12": {
+  "1": "VIN_RAW",
+  "2": "BUS12"
+ },
+ "R2": {
+  "1": "PWM_DRV",
+  "2": "GND"
+ },
+ "R3": {
+  "1": "DIR",
+  "2": "DIR_DRV"
+ },
+ "R4": {
+  "1": "DIR_DRV",
+  "2": "GND"
+ },
+ "R5": {
+  "1": "DIAG_SET",
+  "2": "GND"
+ },
+ "R6": {
+  "1": "+5V",
+  "2": "DRVOFF"
+ },
+ "R7": {
+  "1": "PERMIT",
+  "2": "Q1_B"
+ },
+ "R8": {
+  "1": "Q1_B",
+  "2": "STOP_CHAIN"
+ },
+ "R9": {
+  "1": "+3V3",
+  "2": "NFAULT"
+ },
+ "U1": {
+  "DIAG": "DIAG_SET",
+  "DRVOFF": "DRVOFF",
+  "EN": "PWM_DRV",
+  "FAULT": "NFAULT",
+  "GND": "GND",
+  "IPROPI": "IPROPI",
+  "ITRIP": null,
+  "MODE": "GND",
+  "OUT1": "OUT1",
+  "OUT2": "OUT2",
+  "PH": "DIR_DRV",
+  "SLEEP": "+5V",
+  "SR": "GND",
+  "VDD": "+5V",
+  "VIN": "BUS12",
+  "VM": null
+ },
+ "U2": {
+  "GND": "GND",
+  "SHDN": null,
+  "VIN": "BUS12",
+  "VOUT": "+5V"
+ },
+ "U3": {
+  "1": "+3V3",
+  "2": "GND",
+  "3": "SDA",
+  "4": "SCL",
+  "5": "ALERT",
+  "6": "BUS12",
+  "7": "BUS12",
+  "8": "VIN_RAW"
+ },
+ "U4": {
+  "1": "FPGA_3V3",
+  "10": "SP2_OUT",
+  "11": "SP3_IN",
+  "12": "SP3_OUT",
+  "13": null,
+  "14": "SP4_IN",
+  "15": "SP4_OUT",
+  "16": null,
+  "2": "QA_3V3",
+  "3": "QA_5",
+  "4": "QB_3V3",
+  "5": "QB_5",
+  "6": "SP1_OUT",
+  "7": "SP1_IN",
+  "8": "GND",
+  "9": "SP2_IN"
+ }
+}
