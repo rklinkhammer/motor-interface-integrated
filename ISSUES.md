@@ -171,10 +171,14 @@ NFAULT/IPROPI readings rather than interpreting them.
   points across the network. As shipped (R13 DNP) the chain is open and the
   carrier default applies: a 3 V trip at the 300 mV/A IPROPI sense, ≈10 A —
   far above the documented 2.3–2.6 A motor stall figures. Closing D03b =
-  per-board calibration: fit R13 (wire link, or a floor value that keeps
-  the total above the disable band once the level table is known), trim RV1
-  into the ≈3 A level band while measuring at TP1/TP2, and measure the
-  coast/chop truth table before powered motor use — this is the primary
+  per-board calibration: fit **R13 = 6.8 kΩ 1 % (specified 2026-11-01)** —
+  the floor guarantees never-disable under any plausible level table (the
+  disable band is GND-tied, ≤10–20 Ω) and 6.8 k + RV1's 0–100 k reaches the
+  lowest useful ITRIP level under both candidate ladders (8.2 k family
+  nominal or 16 k Pololu-scaled) — then trim RV1 into the lowest level band
+  (≈3.9 A if the family V_ITRIP ladder transfers) while measuring at
+  TP1/TP2 or observing chop onset with bounded injected current, and
+  measure the coast/chop truth table before powered motor use — this is the primary
   fast current protection in the architecture. Cautions: the DRV8263H-Q1
   ITRIP pin is a **5-level** input that senses resistance to GND — the
   trimmer selects among discrete bands, it is NOT a continuous current

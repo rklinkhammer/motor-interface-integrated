@@ -142,8 +142,10 @@ the archived design's 2 mm minimum width rule at layout.
    itself) → DRVOFF pull-low return broken → coast. A break on the other
    side of this board leaves it grounded; such boards are stopped by the
    monitor firmware via STOP_SENSE (see ISSUES.md I4).
-3. The ITRIP network is calibrated per dmotor D03b: fit R13 (floor/link,
-   shipped DNP) and trim RV1 into the ≈3 A level band (DRV8263H 5-level
-   pin — discrete bands, not continuous; target chosen for the 2.3–2.6 A
-   stall motors) measuring at TP1/TP2; it is the primary microsecond-scale
-   current protection, not the INA226 or firmware.
+3. The ITRIP network is calibrated per dmotor D03b: fit **R13 = 6.8 kΩ 1 %**
+   (shipped DNP; value specified 2026-11-01 — never-disable floor that still
+   reaches the lowest level band under either candidate level ladder) and
+   trim RV1 into the lowest level band (≈3.9 A if the family V_ITRIP ladder
+   transfers; discrete bands, not continuous; target chosen for the
+   2.3–2.6 A stall motors) measuring at TP1/TP2; it is the primary
+   microsecond-scale current protection, not the INA226 or firmware.

@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/rklinkhammer/workspace/motor-interface-integrated/motor-board/motor-board.kicad_sch</source>
-    <date>2026-10-31T23:27:11</date>
+    <date>2026-11-01T07:49:19</date>
     <tool>Eeschema 10.0.8-10.0.8~ubuntu26.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -36,7 +36,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b004622d-6260-46b5-9e85-6756e108fd79</tstamps>
+      <tstamps>17c21504-3fb4-4e15-91b9-dab35b2244b9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -58,7 +58,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2b11602a-cdaf-4425-9778-0359ec690a47</tstamps>
+      <tstamps>4c073314-d0c1-406e-8d9b-8e699f97e017</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -80,7 +80,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d20175dd-299d-4f61-b9fa-6ead2708b5a3</tstamps>
+      <tstamps>c2f19bf1-df49-4f04-bc2e-b8ab6f038569</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -102,7 +102,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>57437fe8-7c39-4817-9b54-6635ad32bf9d</tstamps>
+      <tstamps>7c47f3dc-fa86-4a90-b8f2-e72d29b7080a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -124,7 +124,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ad1f5a1b-9618-40e9-b066-7a14352b132d</tstamps>
+      <tstamps>c0336685-561a-4a18-a713-5fdd00e20043</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -146,7 +146,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1db14e9b-8d61-43f7-9ddd-4f05367acfd7</tstamps>
+      <tstamps>33fcf475-f67e-4c6d-8594-8f0b1aaf88d5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -168,7 +168,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e16c79b0-70b7-479e-b17b-0f4525997db5</tstamps>
+      <tstamps>3358c8fc-2fc6-458a-8689-1bcc257c5172</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -190,7 +190,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>13bb4a1b-277e-4b6e-87b5-d6258c1c1f21</tstamps>
+      <tstamps>6944a686-8cd8-450b-b162-c68b63d30fd8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -212,7 +212,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0ac07f58-ebf4-4556-bf86-d312c43d1f48</tstamps>
+      <tstamps>0ac15c22-9a85-48dd-89d4-140755e6aa81</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -234,7 +234,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a58e4d03-b443-47c9-a836-63096f5f865d</tstamps>
+      <tstamps>17286c95-8bb7-4333-b657-b899dc1ab91b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -260,7 +260,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e4f1fe40-26e5-4e92-88d1-e96b010c6ab1</tstamps>
+      <tstamps>264005e9-274c-4368-a211-9289d5ecff77</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -286,7 +286,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9b267846-491b-4a81-a332-052f5bb801fa</tstamps>
+      <tstamps>50497269-e85a-48ca-aee3-ceffe79a2bbb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -316,7 +316,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>082ee3c2-404d-42ee-a4aa-4af8c5006532</tstamps>
+      <tstamps>0f2d2f89-9512-4f00-8226-5e3ae63c0810</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -344,7 +344,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5c08e57e-e506-47ca-8842-c5a92f202174</tstamps>
+      <tstamps>bcff1cb8-f339-47cb-b198-bd03e820b179</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -368,7 +368,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8c936816-fc7a-459d-94ad-f3b2891ae8ce</tstamps>
+      <tstamps>7c1a59d9-06fd-4070-9bc6-5a670ceb73ef</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -391,7 +391,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>34736b72-2d31-4b23-82c9-f788df06cb0c</tstamps>
+      <tstamps>c514e546-cd1c-4e15-baab-8d628fa69dc7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -413,7 +413,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7ec0e9a3-2a66-4e44-bb40-755783684a09</tstamps>
+      <tstamps>65d59053-b23e-4ebf-9edf-f5303d283feb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -435,7 +435,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6973b54b-bb09-4031-b455-df6233a281c9</tstamps>
+      <tstamps>74bb8548-26c3-4c52-b5b3-b1baeb38b305</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -457,7 +457,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6e348c79-97c6-4954-b5aa-171ff6dd3955</tstamps>
+      <tstamps>e3891e84-977a-4dad-9821-f24445494cf4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -479,7 +479,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4ada65be-eae5-465b-b008-a38911a5e184</tstamps>
+      <tstamps>9cf7c385-3361-4136-a66c-071f53692438</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -501,7 +501,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fcac3563-0478-4294-8880-cf528c3dfb7a</tstamps>
+      <tstamps>3a4eda96-9880-4d39-b1fb-1a8d78fc323d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -523,7 +523,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9a5b0f3d-2d4d-4846-864f-5227c7febf6f</tstamps>
+      <tstamps>0bafb0fc-fcba-4d68-ad91-8e3ecbaceee1</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -545,7 +545,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7b99ce14-dcee-4b3c-a308-849699a8f186</tstamps>
+      <tstamps>f8ab7c0d-056e-49ef-9197-ef5ca08000d8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -567,7 +567,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ed68d8e2-0df6-4216-a274-a3af59978a74</tstamps>
+      <tstamps>9d5fb8c2-eb97-4c94-a7ff-92420c18b029</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -589,7 +589,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a923b65a-d97f-410d-8f7f-a625df86ac6e</tstamps>
+      <tstamps>9a746102-afa7-48ab-8f1b-383e8f70f5c8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -611,7 +611,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>356d0f40-7b22-4f79-8ccd-2729d5b26bb8</tstamps>
+      <tstamps>244ab833-ed8b-46fe-a45d-cf46c7ee03d8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -633,7 +633,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b069cfcf-e685-4964-bbba-7a1968cb9219</tstamps>
+      <tstamps>270f25dd-0904-4bf8-8f5a-387792d69b84</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -646,7 +646,7 @@
       </units>
     </comp>
     <comp ref="R13">
-      <value>DNP (ITRIP floor, D03b)</value>
+      <value>DNP: 6.8k 1% at D03b</value>
       <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
       <fields>
         <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
@@ -657,7 +657,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7dbb8baa-4f3c-41a8-a3d5-2ced6ea6525b</tstamps>
+      <tstamps>f2706bfd-e878-492a-99e4-2438a93f73cc</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -679,7 +679,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>20265c1a-968b-49ad-9a4f-9f9e87771215</tstamps>
+      <tstamps>9c823cbc-664f-4395-b4e1-6e3acdc43aea</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -702,7 +702,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f61e3556-47ff-4476-b898-46118e857e23</tstamps>
+      <tstamps>f847467b-c3bb-412d-ba46-f8f2205e169b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -723,7 +723,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>18d5f734-b511-40cf-8758-83198412b5e3</tstamps>
+      <tstamps>10df3f99-85ec-46f3-b65a-43908d014fbe</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -744,7 +744,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>94f75cba-262e-4b1e-ab26-84fe5029c377</tstamps>
+      <tstamps>2704e379-ffa3-4ba6-b603-c9186a24a9e6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -780,7 +780,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fe0e3a2d-63d4-4e11-b41a-7f730d08ada7</tstamps>
+      <tstamps>d6681536-4d00-4cb8-bf57-5563f3aed00c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -803,7 +803,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dc2439d1-1308-46d7-80ec-ef37f5f00e8c</tstamps>
+      <tstamps>b061fb99-4fe9-4184-a21f-e15dce082ba0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -831,7 +831,7 @@
       <property name="Sheetname" value="motor-board"/>
       <property name="Sheetfile" value="motor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cb978818-ba79-4aa2-871c-c658d6a50c29</tstamps>
+      <tstamps>0914fea8-ce4b-42bc-969a-ddb16bb77c4d</tstamps>
       <units>
         <unit name="A">
           <pins>

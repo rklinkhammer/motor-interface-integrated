@@ -261,7 +261,13 @@ COMPONENTS = [
     ("RV1", "RV", "100k 25-turn 3296W",
      "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
      185, 210, False, {"1": "ITRIP", "2": "ITRIP_SET", "3": "ITRIP_SET"}),
-    ("R13", "R", "DNP (ITRIP floor, D03b)", FP["R"], 200, 210, False,
+    # floor value specified 2026-11-01: 6.8k 1% guarantees never-disable
+    # (disable band is ~GND-tied, <=10-20R) and 6.8k + RV1 0-100k reaches
+    # the lowest useful ITRIP level under both candidate level ladders
+    # (8.2k family nominal or 16k Pololu-scaled). Still fitted at D03b, not
+    # at build: with the trimmer at an arbitrary position a populated chain
+    # would select a random level.
+    ("R13", "R", "DNP: 6.8k 1% at D03b", FP["R"], 200, 210, False,
      {"1": "ITRIP_SET", "2": "GND"}),
     ("TP1", "TP", "ITRIP", "TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm",
      215, 210, False, {"1": "ITRIP"}),
