@@ -197,12 +197,13 @@ FP = {
 COMPONENTS = [
     ("J1", "Conn_1x02", "12V IN (regulated)", "Motor_Interface:Phoenix_1714971_MKDS5_2_9.52",
      40, 45, False, {"1": "VIN_RAW", "2": "GND"}),
-    # 4-terminal Kelvin shunt in the 12 V feed (Ohmite 13FPR005E, active
-    # part; replaced the EOL LVR03 2026-10-31). Current path 1->4, dedicated
-    # sense leads 2 (+, VIN_RAW side) / 3 (-, BUS12 side) go straight to the
-    # INA226 inputs, so lead/trace resistance is out of the measurement.
-    ("R12", "SHUNT4", "5m 3W Ohmite 13FPR005E",
-     "Motor_Interface:Ohmite_13FPR_4Terminal_Horizontal",
+    # Kelvin-sensed shunt in the 12 V feed: Ohmite 13FR005E, 2-terminal,
+    # active (the 4-terminal 13FPR was discontinued June 2025; LVR03 is EOL).
+    # The footprint mounts it at the datasheet measuring span M=33.3mm, so
+    # pad-to-pad resistance equals the calibrated 5m 1%; pads 2/3 are
+    # co-located net-tie sense taps feeding SNS_HI/SNS_LO to the INA226.
+    ("R12", "SHUNT4", "5m 3W Ohmite 13FR005E",
+     "Motor_Interface:Ohmite_13F_KelvinPads_P33.30mm",
      75, 45, False, {"1": "VIN_RAW", "2": "SNS_HI", "3": "SNS_LO", "4": "BUS12"}),
     ("C1", "CP", "100u 25V", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
      95, 45, False, {"1": "BUS12", "2": "GND"}),
@@ -216,8 +217,8 @@ COMPONENTS = [
     # HiLetgo INA226 module on a 1x8 header, pin order per
     # https://how2electronics.com/how-to-use-ina226-dc-current-sensor-with-arduino/
     # (1 VCC, 2 GND, 3 SDA, 4 SCL, 5 ALE, 6 VBUS, 7 IN-, 8 IN+).
-    # Onboard 0.1R shunt REMOVED; IN+/IN- are the 13FPR005E's dedicated
-    # Kelvin sense leads (SNS_HI/SNS_LO); VBUS reads the bus at the sense-low
+    # Onboard 0.1R shunt REMOVED; IN+/IN- are Kelvin pad taps at the
+    # 13FR005E's pads (SNS_HI/SNS_LO); VBUS reads the bus at the sense-low
     # node (negligible VBUS bias current -> no IR error).
     # Address set on the module's A0/A1 pads; I2C pull-ups on one module only.
     ("U3", "INA226_HiLetgo", "HiLetgo INA226 module (shunt removed)",

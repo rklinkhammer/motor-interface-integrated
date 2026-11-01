@@ -39,12 +39,12 @@ PREROUTES = [
                             (34.17, 37.08), (26.5, 37.08)]),
     # 12 V input from J1 down to the shunt current-in pad (R12.1)
     ("/VIN_RAW", "F.Cu", 2.0, [(29.5, 68.0), (34.5, 73.0), (34.5, 87.0),
-                               (32.5, 89.0), (32.5, 90.5)]),
+                               (31.0, 90.5)]),
     # BUS12 trunk from the shunt current-out pad (R12.4): B.Cu (under the
     # bare element body = other side, and entering/leaving through THT pads
     # so no vias are needed in the 10 A path) across to C1, then the
     # existing F.Cu runs to C2 and the carrier VIN pads
-    ("BUS12", "B.Cu", 2.0, [(64.25, 90.5), (64.25, 88.0), (44.0, 88.0),
+    ("BUS12", "B.Cu", 2.0, [(64.30, 90.5), (64.30, 88.0), (44.0, 88.0),
                             (39.5, 83.5), (39.5, 74.5), (38.5, 73.5),
                             (38.5, 71.3)]),
     ("BUS12", "B.Cu", 2.0, [(49.81, 88.0), (49.81, 80.43)]),

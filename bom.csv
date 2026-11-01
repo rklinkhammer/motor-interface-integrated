@@ -13,7 +13,7 @@ Qty (vehicle set),Value,Footprint,References (per board),Notes
 4,10n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,motor-board: C6,motor-board refs x4 boards
 4,12V IN (regulated),Motor_Interface:Phoenix_1714971_MKDS5_2_9.52,motor-board: J1,motor-board refs x4 boards
 4,2N3904,Package_TO_SOT_THT:TO-92_Inline,motor-board: Q1,motor-board refs x4 boards
-4,5m 3W Ohmite 13FPR005E,Motor_Interface:Ohmite_13FPR_4Terminal_Horizontal,motor-board: R12,motor-board refs x4 boards
+4,5m 3W Ohmite 13FR005E,Motor_Interface:Ohmite_13F_KelvinPads_P33.30mm,motor-board: R12,motor-board refs x4 boards
 4,9.1k 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,motor-board: R5,motor-board refs x4 boards
 4,CD4050BE,Package_DIP:DIP-16_W7.62mm,motor-board: U4,motor-board refs x4 boards
 4,"DNP (ITRIP floor, D03b)",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,motor-board: R13,motor-board refs x4 boards
