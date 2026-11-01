@@ -16,9 +16,11 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYS_FP = "/usr/share/kicad/footprints"
 PRJ_FP = os.path.join(HERE, "..", "libraries")
 
-# Board outline (mm): 86.36 x 76.2 (3.4 x 3 inch, fits 100x100 promo), margin 20.
+# Board outline (mm): 99.06 x 76.2 (3.9 x 3 inch, fits 100x100 promo), margin 20.
+# Regrown 2026-11-01: the monitor gained the watchdog/HALT permit gate and
+# both boards stay the same size for the uniform V-cut panel.
 X0, Y0 = 20.0, 20.0
-X1, Y1 = X0 + 86.36, Y0 + 76.2
+X1, Y1 = X0 + 99.06, Y0 + 76.2
 
 # ref -> (x, y, rot)
 PLACE = {
@@ -29,14 +31,15 @@ PLACE = {
     # rotated 180 deg: power column (VIN/OUT1/OUT2/GND) faces J2 directly
     "U1": (59.6, 62.0, 180),
     "C2": (35.65, 52.0, 90),   # 100n at VIN pads, in the J2/carrier gap
-    "C1": (38.5, 71.3, 0),     # bulk below the VIN corner
+    "C1": (39.2, 72.5, 0),
+    "D1": (45.0, 84.0, 0),     # bulk below the VIN corner
     "C3": (64.5, 56.0, 90),    # 100n at VDD pad (now right side)
     # U3 horizontal along the top; C4 (+3V3) beside its VCC pin 1
     "U3": (63.0, 23.0, 90),
     "C4": (53.5, 23.0, 0),
     # right edge: monitor header (top), FPGA header (below)
-    "J4": (102.16, 32.0, 0),
-    "J3": (102.16, 60.5, 0),
+    "J4": (114.86, 32.0, 0),
+    "J3": (114.86, 60.5, 0),
     # signal resistor rows (PWM/DIR/pulldowns, NFAULT, DIAG)
     "R1": (74.0, 28.0, 0),
     "R2": (74.0, 33.2, 0),
@@ -62,9 +65,9 @@ PLACE = {
     # bottom: 4-terminal shunt horizontal along the bottom edge, regulator
     # above it (C7 at VOUT), CD4050 (C5 at VDD)
     "R12": (31.0, 90.5, 0),
-    "U2": (47.8, 78.0, 0),
-    "C8": (39.5, 83.0, 0),
-    "C7": (59.5, 83.2, 0),
+    "U2": (101.0, 70.0, 0),
+    "C8": (99.0, 62.0, 0),
+    "C7": (109.0, 78.5, 0),
     "U4": (68.0, 74.5, 0),
     "C5": (60.0, 76.5, 0),
     # spare jumper headers, right side
@@ -75,9 +78,9 @@ PLACE = {
 # mounting holes (not in the netlist)
 HOLES = {
     "H1": (24.5, 24.5),
-    "H2": (101.86, 24.5),
+    "H2": (114.56, 24.5),
     "H3": (24.5, 91.7),
-    "H4": (101.86, 91.7),
+    "H4": (114.56, 91.7),
 }
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3"
 
@@ -248,12 +251,18 @@ def main():
     outline = ('(gr_rect (start %.2f %.2f) (end %.2f %.2f)'
                ' (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (uuid "%s"))'
                % (X0, Y0, X1, Y1, u()))
-    title = ('(gr_text "DMOTOR motor-board rev A" (at %.2f %.2f 0) (layer "B.SilkS")'
+    title = ('(gr_text "DMOTOR motor-board rev A" (at %.2f %.2f 90) (layer "B.SilkS")'
              ' (uuid "%s") (effects (font (size 1.2 1.2) (thickness 0.25)) (justify mirror)))'
-             % (X0 + 14.5, Y1 - 10.7, u()))
+             % (X0 + 88.5, Y0 + 38.0, u()))
     pcb = ('(kicad_pcb (version 20260206) (generator "gen_pcb") (generator_version "10.0")'
            ' (general (thickness 1.6) (legacy_teardrops no)) (paper "A4") %s'
-           ' (setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no)'
+           ' (setup (stackup (layer "F.SilkS" (type "Top Silk Screen")) (layer "F.Paste" (type "Top Solder Paste"))'
+           ' (layer "F.Mask" (type "Top Solder Mask") (thickness 0.01)) (layer "F.Cu" (type "copper") (thickness 0.07))'
+           ' (layer "dielectric 1" (type "core") (thickness 1.46) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))'
+           ' (layer "B.Cu" (type "copper") (thickness 0.07)) (layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))'
+           ' (layer "B.Paste" (type "Bottom Solder Paste")) (layer "B.SilkS" (type "Bottom Silk Screen"))'
+           ' (copper_finish "None") (dielectric_constraints no))'
+           ' (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no)'
            ' (tenting front back))'
            ' %s %s %s %s)' % (LAYERS, netdecl, "".join(placed), outline, title))
     with open(os.path.join(HERE, "motor-board.kicad_pcb"), "w") as f:

@@ -18,7 +18,7 @@ MOTOR = os.path.join(HERE, "motor-board", "motor-board.kicad_pcb")
 MONITOR = os.path.join(HERE, "monitor", "monitor-board.kicad_pcb")
 OUT = os.path.join(HERE, "panel", "dmotor-panel.kicad_pcb")
 
-W, H = 86.36, 76.2       # both board outlines
+W, H = 99.06, 76.2       # both board outlines
 X0, Y0 = 50.0, 50.0      # panel grid origin
 FRAME = 5.0              # rail width
 
@@ -48,6 +48,23 @@ def main():
     for j in range(4):               # horizontal cuts
         panel.addVCutH(panelize.fromMm(Y0 + j * H))
     panel.save()
+    # kikit writes its own setup; copy the 2 oz stackup from the source board
+    src = open(os.path.join(HERE, "motor-board", "motor-board.kicad_pcb")).read()
+    i = src.find("(stackup")
+    if i >= 0:
+        depth = 0
+        for j in range(i, len(src)):
+            if src[j] == "(":
+                depth += 1
+            elif src[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+        stack = src[i:j + 1]
+        ptxt = open(OUT).read()
+        if "(stackup" not in ptxt:
+            ptxt = ptxt.replace("(setup", "(setup " + stack + " ", 1)
+            open(OUT, "w").write(ptxt)
     with open(os.path.join(HERE, "panel", "fp-lib-table"), "w") as f:
         f.write('(fp_lib_table\n  (version 7)\n'
                 '  (lib (name "Pololu_Carriers")(type "KiCad")(uri "${KIPRJMOD}/../libraries/Pololu_Carriers.pretty")(options "")(descr ""))\n'

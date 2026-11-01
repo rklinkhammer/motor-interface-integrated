@@ -17,17 +17,18 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYS_FP = "/usr/share/kicad/footprints"
 PRJ_FP = os.path.join(HERE, "..", "libraries")
 
-# Board outline (mm): 86.36 x 76.2 (3.4 x 3 inch, fits 100x100 promo), margin 20.
+# Board outline (mm): 99.06 x 76.2 (3.9 x 3 inch, fits 100x100 promo), margin 20.
+# Regrown 2026-11-01 to host the watchdog / HALT permit gate block.
 X0, Y0 = 20.0, 20.0
-X1, Y1 = X0 + 86.36, Y0 + 76.2
+X1, Y1 = X0 + 99.06, Y0 + 76.2
 
 # ref -> (x, y, rot)
 PLACE = {
     # MON harness headers: two per side
     "J3": (24.5, 32.0, 0),    # MON0 left-top
     "J4": (24.5, 62.0, 0),    # MON1 left-bottom
-    "J5": (101.86, 32.0, 0),   # MON2 right-top
-    "J6": (101.86, 62.0, 0),   # MON3 right-bottom
+    "J5": (114.56, 32.0, 0),   # MON2 right-top
+    "J6": (114.56, 62.0, 0),   # MON3 right-bottom
     # ESP32-S3-DevKitC-1 horizontal, center (pin rows at y=53 and y=30.1)
     "U1": (38.5, 53.0, 90),
     # top strip: ADC filters and clamps near GPIO1/2 (row 2)
@@ -46,7 +47,7 @@ PLACE = {
     "R14": (96.0, 68.5, 90),
     "C5": (48.5, 59.0, 0),
     # battery entry, regulator, bulk
-    "U2": (51.2, 70.9, 0),
+    "U2": (51.5, 76.1, 0),
     "J1": (39.0, 88.0, 180),
     "J10": (45.5, 91.0, 0),
     "J11": (60.0, 91.0, 0),
@@ -69,14 +70,24 @@ PLACE = {
     "R15": (66.5, 23.5, 0),
     # spare-GPIO expansion header, right-center field
     "J2": (80.5, 24.9, 90),
+    # watchdog / HALT permit gate block, reclaimed right column
+    "U3": (101.5, 25.0, 0),
+    "U5": (102.5, 41.5, 0),
+    "D3": (100.0, 62.0, 0),
+    "Q2": (101.5, 69.0, 0),
+    "R16": (102.0, 84.5, 90),
+    "R17": (107.8, 84.5, 90),
+    "R18": (99.5, 91.5, 0),
+    "C8": (66.5, 59.5, 0),
+    "C9": (81.5, 73.5, 0),
 }
 
 # mounting holes (not in the netlist)
 HOLES = {
     "H1": (24.5, 24.5),
-    "H2": (101.86, 24.5),
+    "H2": (114.56, 24.5),
     "H3": (24.5, 91.7),
-    "H4": (101.86, 91.7),
+    "H4": (114.56, 91.7),
 }
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3"
 
@@ -252,7 +263,13 @@ def main():
              % (X0 + 40.0, Y0 + 20.0, u()))
     pcb = ('(kicad_pcb (version 20260206) (generator "gen_pcb") (generator_version "10.0")'
            ' (general (thickness 1.6) (legacy_teardrops no)) (paper "A4") %s'
-           ' (setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no)'
+           ' (setup (stackup (layer "F.SilkS" (type "Top Silk Screen")) (layer "F.Paste" (type "Top Solder Paste"))'
+           ' (layer "F.Mask" (type "Top Solder Mask") (thickness 0.01)) (layer "F.Cu" (type "copper") (thickness 0.07))'
+           ' (layer "dielectric 1" (type "core") (thickness 1.46) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))'
+           ' (layer "B.Cu" (type "copper") (thickness 0.07)) (layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))'
+           ' (layer "B.Paste" (type "Bottom Solder Paste")) (layer "B.SilkS" (type "Bottom Silk Screen"))'
+           ' (copper_finish "None") (dielectric_constraints no))'
+           ' (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no)'
            ' (tenting front back))'
            ' %s %s %s %s)' % (LAYERS, netdecl, "".join(placed), outline, title))
     with open(os.path.join(HERE, "monitor-board.kicad_pcb"), "w") as f:

@@ -25,7 +25,7 @@ JAR = os.path.expanduser(
     "jar/freerouting-2.5.0.jar")
 EDGE_INSET = 0.65
 POWER_NETS = ("/VIN_RAW", "BUS12", "/OUT1", "/OUT2")
-X0, Y0, X1, Y1 = 20.0, 20.0, 106.36, 96.2
+X0, Y0, X1, Y1 = 20.0, 20.0, 119.06, 96.2
 
 # Hand-routed power paths (locked before autorouting), all 2.0 mm current
 # paths. The INA226 sense lines (SNS_HI/SNS_LO) are ordinary signal nets from
@@ -45,10 +45,12 @@ PREROUTES = [
     # so no vias are needed in the 10 A path) across to C1, then the
     # existing F.Cu runs to C2 and the carrier VIN pads
     ("BUS12", "B.Cu", 2.0, [(64.30, 90.5), (64.30, 88.0), (44.0, 88.0),
-                            (39.5, 83.5), (39.5, 74.5), (38.5, 73.5),
-                            (38.5, 71.3)]),
-    ("BUS12", "B.Cu", 2.0, [(47.8, 88.0), (47.8, 78.0)]),
-    ("BUS12", "F.Cu", 2.0, [(38.5, 71.3), (38.2, 71.0), (38.2, 52.0),
+                            (39.5, 83.5), (39.5, 72.8), (39.2, 72.5)]),
+    ("BUS12", "B.Cu", 2.0, [(64.30, 90.5), (65.5, 92.0), (65.5, 94.5),
+                            (99.0, 94.5), (101.0, 92.5), (101.0, 70.0)]),
+    ("BUS12", "B.Cu", 2.0, [(101.0, 70.0), (101.0, 64.0), (99.0, 62.0)]),
+    ("BUS12", "B.Cu", 2.0, [(45.0, 88.0), (45.0, 84.0)]),
+    ("BUS12", "F.Cu", 2.0, [(39.2, 72.5), (38.2, 71.5), (38.2, 52.0),
                             (35.65, 52.0)]),
     ("BUS12", "F.Cu", 2.0, [(38.2, 54.5), (40.55, 53.11), (40.55, 50.57)]),
 ]

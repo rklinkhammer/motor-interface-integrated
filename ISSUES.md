@@ -134,11 +134,14 @@ NFAULT/IPROPI readings rather than interpreting them.
 - **Carrier bulk capacitance (added 2026-11-01, from the carrier
   schematic):** the carrier has only ≈8.9 µF of onboard ceramics plus an
   unpopulated THT bulk position, and Pololu recommends ≥ a few hundred µF
-  across VM for most applications. The motor board fits C1 = 100 µF on a
-  short 2 mm path from a regulated 12 V feed — likely adequate, but
-  **evaluate 220–330 µF at C1 (same CP_Radial_D8.0mm footprint class) or
-  populate the carrier's own bulk holes during bring-up** if motor
-  transients show on BUS12.
+  across VM for most applications. **2026-11-01: C1 upsized to 220 µF on a
+  D10/P5 footprint (accepts 220–470 µF for characterization), and a DNP
+  TVS footprint (D1, P6KE16A class) was added across BUS12.** Remaining
+  gates: choose final capacitance/clamp from measured startup, reversal,
+  braking and STOP transients, and **verify the vehicle 12 V regulator's
+  behavior when PH/EN drive/brake returns energy to the supply** (a
+  non-sinking regulator pumps BUS12 up; the TVS is not automatically an
+  adequate sink for sustained returned energy).
 - **R5 (DIAG) must stay 9.1 kΩ 1 % — 10 k substitution analyzed and
   REJECTED (2026-10-31):** DIAG is a multi-level config pin latched at
   power-up; the resistance selects a discrete detection *window* with
@@ -210,10 +213,13 @@ NFAULT/IPROPI readings rather than interpreting them.
   10-page abridged PDF; get the full document via TI or ask Pololu — they
   also offer factory-configured ITRIP as a carrier customization).
 - **Promotional pricing restored (2026-10-31):** removing the battery
-  INA226 let both boards shrink, and a 2026-10-31 compaction pass took both
-  to **86.36 × 76.2 mm (3.4 × 3 in)** (well under the common
+  INA226 let both boards shrink to 86.36 mm; **2026-11-01 both returned to
+  99.06 × 76.2 mm (3.9 × 3 in)** to host the watchdog/HALT permit gate and
+  the larger bulk/TVS provision (still under the common
   100 × 100 mm promo limit), so each design can also be ordered separately
-  at promo pricing; the uniform V-cut panel is 182.8 × 238.7 mm.
+  at promo pricing; the uniform V-cut panel is 208.2 × 238.7 mm. The 2 oz
+  copper intent is now encoded in the board and panel stackups (0.07 mm),
+  not just as an ordering note.
 
 ## I7 — Companion work not in this repo — OPEN (dmotor side)
 
@@ -244,6 +250,34 @@ receipt, and optionally remove the LED. Do not treat DevKitC variants as
 interchangeable; also confirm the module's PSRAM variant leaves GPIO35–37
 free as assumed — on octal-PSRAM (R8) modules those pins are consumed by
 PSRAM and the corresponding J2 expansion pins must not be used.
+
+## I9 — Balance-lead parallel current paths — CLOSED (fixed 2026-11-01)
+
+External review found that landing both midpoint pins (J10.3 pack-A B+ and
+J11.1 pack-B B−) on TAP_MID, and landing J10.1 (pack-A B−) on GND,
+duplicated the high-current pack-series and main-negative connections
+through the balance wires and monitor copper: if a main connection opened
+under load, motor current would route through 24 AWG balance leads — a
+fire risk. **Fixed: exactly one conductor lands per balance plug**
+(J10.3 = TAP_MID, J11.3 = VBAT_SNS; all other balance pins NC). No
+protection parts needed — there is no longer any alternate path. The
+divider ground reference is now the main harness (J1), so pack readings
+under-estimate slightly under load (fail-safe direction) and are exact at
+rest, where the install calibration is done.
+
+## I10 — Watchdog + HALT permit gate — ADDED (2026-11-01)
+
+Hardware added per review so fault shutdown no longer depends on a healthy
+monitor application: the four PERMIT lines pass through U5 (74HC08) AND
+gates enabled by ENABLE = (watchdog OK) AND (FPGA HALT not asserted).
+U3 (MAX705) watchdog input is fed by HB; **firmware must toggle HB only
+after a completed monitoring cycle with fresh ADC and I2C data** — a hung
+application stops HB, ~WDO times out (~1.6 s) and pulls ENABLE low via D3,
+dropping all permits without firmware help. Q2 lets the FPGA force coast
+directly through HALT (R16/R17). The path is inhibit-only: unpowered or
+absent gate, watchdog or FPGA yields coast through the motor boards' base
+pull-downs, and the STOP chain is untouched. The same HB feeds the Zynq
+liveness qualifier (I7) — one health signal, two consumers.
 
 ## Non-issues reviewed and closed
 

@@ -77,6 +77,32 @@ SYMS["VREG78"] = dict(
                   right=[("3", "OUT", 1.27, "power_out")],
                   bottom=[("2", "GND", 0.0, "passive")]))
 
+sym("MAX705", 12.7, 11.43)
+SYMS["MAX705"] = dict(
+    ref="U", w=12.7, h=11.43,
+    pins=box_pins(
+        left=[("1", "~MR", 8.89, "input"), ("2", "VCC", 3.81, "power_in"),
+              ("3", "GND", -1.27, "passive"), ("4", "PFI", -6.35, "input")],
+        right=[("8", "~RST", 8.89, "output"), ("7", "~WDO", 3.81, "output"),
+               ("6", "WDI", -1.27, "input"), ("5", "~PFO", -6.35, "output")]))
+
+sym("HC08", 12.7, 19.05)
+SYMS["HC08"] = dict(
+    ref="U", w=12.7, h=19.05,
+    pins=box_pins(
+        left=[("1", "1A", 16.51, "input"), ("2", "1B", 13.97, "input"),
+              ("4", "2A", 11.43, "input"), ("5", "2B", 8.89, "input"),
+              ("10", "3A", 6.35, "input"), ("9", "3B", 3.81, "input"),
+              ("12", "4A", 1.27, "input"), ("13", "4B", -1.27, "input"),
+              ("14", "VCC", -6.35, "power_in"), ("7", "GND", -8.89, "passive")],
+        right=[("3", "1Y", 15.24, "output"), ("6", "2Y", 10.16, "output"),
+               ("8", "3Y", 5.08, "output"), ("11", "4Y", 0.0, "output")]))
+
+SYMS["2N3904"] = dict(ref="Q", w=2.54, h=5.08,
+                      pins=[("2", "B", -5.08, 0.0, 0, "input"),
+                            ("1", "E", 2.54, -5.08, 90, "passive"),
+                            ("3", "C", 2.54, 5.08, 270, "open_collector")])
+
 sym("INA226_HiLetgo", 10.16, 11.43)
 SYMS["INA226_HiLetgo"] = dict(
     ref="U", w=10.16, h=11.43,
@@ -175,8 +201,8 @@ ESP_MAP = {
     "1": "+3V3", "2": "+3V3", "3": ("NC",),
     "4": "IPROPI0", "5": "IPROPI1", "6": "IPROPI2", "7": "IPROPI3",
     "8": "SDA", "9": "SCL", "10": "TXD", "11": "RXD",
-    "12": "PERMIT0", "13": "GPIO3", "14": "GPIO46",
-    "15": "PERMIT1", "16": "PERMIT2", "17": "PERMIT3",
+    "12": "PERMIT0_CPU", "13": "GPIO3", "14": "GPIO46",
+    "15": "PERMIT1_CPU", "16": "PERMIT2_CPU", "17": "PERMIT3_CPU",
     "18": "NFAULT0", "19": "NFAULT1", "20": "NFAULT2",
     "21": "+5V", "22": "GND", "23": "GND",
     "24": "GPIO43", "25": "GPIO44",
@@ -204,12 +230,19 @@ COMPONENTS = [
     # pack balance plugs mate directly (JST-XH 3-pos): pack A (bottom):
     # B- = GND, cell-mid unused, B+ = series midpoint; pack B (top):
     # B- = midpoint, cell-mid unused, B+ = stack top (sense only)
-    ("J10", "Conn_1x03", "PACK A BALANCE: B- CELL1 B+(MID)",
+    # SAFETY (2026-11-01 review): exactly ONE conductor lands per balance
+    # plug. Landing both midpoint pins (J10.3 + J11.1) or the balance B-
+    # (J10.1, duplicating main GND) would create parallel paths around the
+    # high-current pack interconnects: if a main connection opened under
+    # load, motor current would route through the balance wires. Divider
+    # ground reference is the main harness (J1) - readings under-estimate
+    # slightly under load (fail-safe direction), exact at rest/calibration.
+    ("J10", "Conn_1x03", "PACK A BALANCE: B-(NC) CELL1(NC) B+(MID)",
      "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-     40, 58, False, {"1": "GND", "2": ("NC",), "3": "TAP_MID"}),
-    ("J11", "Conn_1x03", "PACK B BALANCE: B-(MID) CELL3 B+(VBAT_SNS)",
+     40, 58, False, {"1": ("NC",), "2": ("NC",), "3": "TAP_MID"}),
+    ("J11", "Conn_1x03", "PACK B BALANCE: B-(NC) CELL3(NC) B+(VBAT_SNS)",
      "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-     60, 58, False, {"1": "TAP_MID", "2": ("NC",), "3": "VBAT_SNS"}),
+     60, 58, False, {"1": ("NC",), "2": ("NC",), "3": "VBAT_SNS"}),
     # RECOM R-78E5.0-0.5 SIP-3 switcher (replaced the Pololu D24V5F5 module
     # 2026-10-31 on cost; 7-28 V in covers the 4S 16.8 V peak). Multi-source:
     # Traco TSR 1-2450 / CUI VXO7805 share the 78xx SIP-3 pinout+footprint.
@@ -273,6 +306,34 @@ COMPONENTS = [
     ("J9", "Conn_1x02", "STOP switch (NC, in series with chain)", FP["H02"],
      40, 228, False, {"1": "STOP_SW", "2": "GND"}),
 
+    # Watchdog + HALT permit gate (2026-11-01 review): PERMITs pass through
+    # U5 AND gates enabled by ENABLE = (watchdog OK) AND (FPGA HALT not
+    # asserted). U3 WDI is fed by HB, which firmware MUST toggle only after
+    # a completed monitoring cycle (fresh ADC + I2C data) - a hung
+    # application stops HB, the watchdog times out (~1.6 s), ~WDO pulls
+    # ENABLE low through D3 and all permits drop without firmware help.
+    # Q2 lets the FPGA force coast directly via HALT. Inhibit-only: an
+    # unpowered/absent gate or FPGA yields coast via the motor boards'
+    # base pull-downs; the STOP chain is untouched.
+    ("U3", "MAX705", "MAX705CPA+", "Package_DIP:DIP-8_W7.62mm",
+     240, 40, False, {"1": "+3V3", "2": "+3V3", "3": "GND", "4": "GND",
+                      "5": ("NC",), "6": "HB", "7": "WDOG", "8": ("NC",)}),
+    ("U5", "HC08", "SN74HC08N", "Package_DIP:DIP-14_W7.62mm",
+     240, 90, False, {"1": "PERMIT0_CPU", "2": "ENABLE", "3": "PERMIT0",
+                      "4": "PERMIT1_CPU", "5": "ENABLE", "6": "PERMIT1",
+                      "10": "PERMIT2_CPU", "9": "ENABLE", "8": "PERMIT2",
+                      "12": "PERMIT3_CPU", "13": "ENABLE", "11": "PERMIT3",
+                      "14": "+3V3", "7": "GND"}),
+    ("Q2", "2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline",
+     240, 135, False, {"2": "Q2_B", "1": "GND", "3": "ENABLE"}),
+    ("R16", "R", "10k", FP["R"], 262, 135, False, {"1": "HALT_IN", "2": "Q2_B"}),
+    ("R17", "R", "100k", FP["R"], 277, 135, False, {"1": "Q2_B", "2": "GND"}),
+    ("R18", "R", "10k", FP["R"], 277, 90, False, {"1": "+3V3", "2": "ENABLE"}),
+    ("D3", "D", "1N4148", "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+     262, 40, False, {"1": "WDOG", "2": "ENABLE"}),
+    ("C8", "C", "100n", FP["C"], 292, 40, False, {"1": "+3V3", "2": "GND"}),
+    ("C9", "C", "100n", FP["C"], 292, 90, False, {"1": "+3V3", "2": "GND"}),
+
     # spare-GPIO expansion header: every unused DevKitC GPIO plus a ground.
     # Leave straps (GPIO0/3/45/46) undriven at boot; GPIO35-37 are unusable
     # on octal-PSRAM (R8) modules; GPIO19/20 are USB D-/D+; GPIO43/44 are
@@ -296,6 +357,7 @@ TEXTS = [
     ("ESP32-S3-DevKitC-1 (spare GPIOs on J2)", 60, 132),
     ("MON HARNESS 0-3 (STOP chain: J9 -> MON0 -> ... -> MON3 -> sense)", 150, 120),
     ("OPERATOR CONTROLS", 30, 176),
+    ("WATCHDOG + HALT PERMIT GATE (inhibit-only)", 225, 28),
     ("SPARE-GPIO EXPANSION (straps/PSRAM/USB/console: see README)", 215, 150),
 ]
 

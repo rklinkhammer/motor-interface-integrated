@@ -121,6 +121,10 @@ SYMS["2N3904"] = dict(ref="Q", w=2.54, h=5.08,
                             ("1", "E", 2.54, -5.08, 90, "passive"),
                             ("3", "C", 2.54, 5.08, 270, "passive")])
 
+SYMS["D"] = dict(ref="D", w=1.27, h=2.54,
+                 pins=[("1", "K", 0.0, 3.81, 270, "passive"),
+                       ("2", "A", 0.0, -3.81, 90, "passive")])
+
 # 3-terminal trimmer (1 = top, 2 = wiper out the right side, 3 = bottom)
 SYMS["RV"] = dict(ref="RV", w=1.016, h=2.54,
                   pins=[("1", "1", 0.0, 3.81, 270, "passive"),
@@ -205,15 +209,23 @@ COMPONENTS = [
     ("R12", "SHUNT4", "5m 3W Ohmite 13FR005E",
      "Motor_Interface:Ohmite_13F_KelvinPads_P33.30mm",
      75, 45, False, {"1": "VIN_RAW", "2": "SNS_HI", "3": "SNS_LO", "4": "BUS12"}),
-    ("C1", "CP", "100u 25V", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+    # bulk upsized 2026-11-01 (review item: carrier has ~8.9uF onboard, bulk
+    # position NP; Pololu recommends >= a few hundred uF). D10/P5 footprint
+    # accepts 220-470uF for transient characterization (ISSUES.md I6).
+    ("C1", "CP", "220u 25V", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
      95, 45, False, {"1": "BUS12", "2": "GND"}),
+    # optional TVS across BUS12, fitted per transient characterization (also
+    # covers regen pump-up if the vehicle 12 V regulator cannot sink)
+    ("D1", "D", "DNP: P6KE16A TVS (char.)",
+     "Diode_THT:D_DO-15_P10.16mm_Horizontal",
+     125, 45, False, {"1": "BUS12", "2": "GND"}),
     ("C2", "C", "100n", FP["C"], 110, 45, False, {"1": "BUS12", "2": "GND"}),
     # L7805CV linear (replaced the Pololu D24V5F5 module 2026-10-31 on
     # cost): 12 V -> 5 V at the encoder-only load (<=100 mA gate, ISSUES.md
     # I6) dissipates <=0.7 W free-standing TO-220, no heatsink, no EMI
     ("U2", "VREG78", "L7805CV", "Package_TO_SOT_THT:TO-220-3_Vertical",
      155, 47, False, {"1": "BUS12", "2": "GND", "3": "+5V"}),
-    ("C8", "C", "100n", FP["C"], 140, 45, False, {"1": "BUS12", "2": "GND"}),
+    ("C8", "C", "330n", FP["C"], 140, 45, False, {"1": "BUS12", "2": "GND"}),  # L7805 input bypass per ST app guidance
     ("C7", "CP", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
      185, 45, False, {"1": "+5V", "2": "GND"}),
     ("C3", "C", "100n", FP["C"], 200, 45, False, {"1": "+3V3", "2": "GND"}),
