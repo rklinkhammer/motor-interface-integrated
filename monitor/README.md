@@ -65,6 +65,12 @@ PSRAM on octal-PSRAM (R8) modules, GPIO19/20 are USB D−/D+, GPIO43/44 are the
 console UART, and GPIO48 drives the RGB LED on original-revision DevKitC-1
 boards (ISSUES.md I8).
 
+Controller fallback (analyzed 2026-10-31, design unchanged): a **Teensy 3.2**
+is a validated drop-in replacement — all 23 required module pins fit its
+outer DIP rows with one spare and better ADCs (full analysis in
+dmotor/DMOTOR_CONTROL.md §4). A HUZZAH32 Feather falls 2 pins short and a
+Feather M0 only fits by cannibalizing its WINC1500; both rejected.
+
 | Function | GPIO | Dir | Notes |
 |---|---|---|---|
 | IPROPI0–3 | 4, 5, 6, 7 | ADC1 | filtered dividers on the motor boards |

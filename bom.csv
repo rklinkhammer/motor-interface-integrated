@@ -43,7 +43,7 @@ Qty (vehicle set),Value,Footprint,References (per board),Notes
 1,PACK B BALANCE: B-(MID) CELL3 B+(VBAT_SNS),Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,monitor: J11,
 1,"STOP switch (NC, in series with chain)",Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,monitor: J9,
 1,ZYNQ: GND HB HALT TX RX GND,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,monitor: J7,
-
+,,,,
 ,OFF-BOARD / PLUG-IN ITEMS,,,
 4,Pololu DRV8263H carrier #5238,,,plugs into motor-board U1 sockets
 5,Pololu D24V5F5 regulator #2843,,,plugs into U2 sockets (4x motor + 1x monitor)
