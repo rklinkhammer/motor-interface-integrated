@@ -210,19 +210,27 @@ NFAULT/IPROPI readings rather than interpreting them.
   **3.75–3.82 V worst case** (1N4148 Vf 0.38–0.45 V at µA/cold + rail at
   +2 %) against a VDD+0.3 ≈ 3.67 V limit; the simulated 3.596 V was
   nominal luck, not margin. **Fix: mid divider → 1 M/220 k (ratio 0.180)**
-  so the bounding fault reads 3.03 V — inside the ADC range with the clamp
+  so the bounding fault reads ≈3.03 V (≈3.08 V at worst-direction 1 %
+  tolerances) — below the pin-protection limit with the clamp
   NON-conducting (sim: 4 nA leakage), eliminating all reliance on diode Vf
-  worst-casing. The full channel is inherently fault-tolerant (16.8 V is
+  worst-casing. Note 3.03 V exceeds the S3's ~2.9 V effective measurement
+  range: **firmware treats any mid-channel reading above the plausible
+  window as an over-range fault code** (FIRMWARE.md §5), which is the
+  desired reaction to a miswired plug — not an accurate measurement. The full channel is inherently fault-tolerant (16.8 V is
   its normal input). D1/D2 demote to backup clamps for transients and
-  double-faults. Remaining open residuals: (a) **reversed balance plug**
-  drives the ADC node negative (≈−1.5 V open-circuit at the new ratio,
-  ≈6 µA injection through ≥190 kΩ into the pin's lower clamp — below
-  damage thresholds but outside the −0.3 V spec; optional mitigation is a
-  1N4148 to GND per channel, nA leakage ≈ mV error, decide before rev B);
-  (b) **supply-off back-feed**: monitor unpowered with packs plugged
-  back-feeds the dead 3V3 net through the clamps, now ≈6 µA (mid) + 9 µA
-  (full) — the rail floats near the diode knee, below any POR, no
-  latch-up risk at µA; recorded as acceptable.
+  double-faults. Remaining OPEN qualification items (calculated, NOT verified —
+  the simulations do not cover these conditions): (a) **reversed balance
+  plug** drives the ADC node negative (≈−1.5 V open-circuit at the new
+  ratio; calculated injection ≈6 µA through ≥190 kΩ into the pin's lower
+  clamp — outside the −0.3 V spec; the ESP32-S3 documents no injection
+  limit, so µA-scale is an engineering judgment to be bench-verified;
+  optional mitigation is a 1N4148 to GND per channel, nA leakage ≈ mV
+  error — decide before rev B); (b) **supply-off back-feed**: monitor
+  unpowered with packs plugged back-feeds the unloaded 3V3 net through the
+  clamps (calculated ≈6 µA mid + 9 µA full). The final rail voltage
+  depends on real load and leakage paths and an unloaded rail can
+  accumulate charge — **measure the floating rail voltage and verify
+  clean power-up from this state at bring-up** before closing.
 - **Copper weight: order the panel with 2 oz outer copper** for the motor
   boards' 2 mm current paths. The board files still carry KiCad's nominal
   1 oz stackup — copper weight is an ordering parameter, not encoded in the

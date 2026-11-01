@@ -103,6 +103,12 @@ States: `BOOT → SAFE → ARM_PENDING → ARMED → FAULT(latched)`
 
 - `BOOT`: configure pins (permits low first), I2C scan vs. expected mask,
   load NVS calibration, self-test (divider plausibility at rest).
+- **ADC plausibility windows:** each battery channel has a plausible range
+  (mid ≈ 0.9–1.7 V, full ≈ 1.3–2.5 V at the pins). Readings above the
+  window — e.g. the ≈3.0 V produced by a miswired balance plug, which is
+  beyond the S3's ~2.9 V effective measurement range — are treated as an
+  **over-range fault code** (latched, blocks arming), never as a voltage
+  measurement.
 - `SAFE`: permits low, telemetry running. Entry state after any stop.
 - `ARM_PENDING → ARMED`: ARM button edge accepted only if STOP_SENSE solid
   low for N=10 consecutive cycles, no faults, packs in range, imbalance

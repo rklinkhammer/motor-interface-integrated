@@ -40,15 +40,19 @@ So the bring-up rise-time measurement decides: ≲250 pF total keeps R7/R8 =
 
 ## adc_frontend.cir — divider/clamp verification (monitor)
 
-Midpoint channel (750 k/300 k, 10 k series, 100 n, 1N4148 clamp), with a
-non-ideal 3V3 rail (10 Ω) and **worst-case acquisition** (the 10 pF sample
-cap discharged to 0 V between samples, modeling a channel switch): settles
-to 2.395 V (−0.2 %, within the 0.5 % criterion), droop 0.24 mV, rail
-unmoved by the 1.8 µA clamp current during a 14 V fault. The clamped pin
-sits at **3.596 V vs the 3.6 V absolute max — NOT comfortable margin**:
-this stays an open evaluation item (supply-off behavior, diode variation,
-possibly a dedicated clamp arrangement) in ISSUES I6; the series 10 k
-bounds any pin-injection current to µA either way.
+Midpoint channel re-ratioed 2026-11-01 to **1 M/220 k** after worst-case
+analysis condemned the old 750 k/300 k circuit (bounding 16.8 V fault →
+clamp conduction → pin 3.75–3.82 V worst case vs ~3.67 V limit). With a
+non-ideal 3V3 rail (10 Ω) and worst-case acquisition (10 pF sample cap
+discharged between samples): settles to 1.513 V (−0.2 %), droop 0.15 mV,
+and the bounding 16.8 V fault reads **3.015 V with 4.3 nA clamp leakage**
+(ideal 3.030 V; ≈3.079 V at worst-direction 1 % tolerances). Note the
+fault voltage is below the pin-protection limit but **above the S3's
+~2.9 V effective measurement range — firmware must treat it as an
+over-range fault code, not an accurate reading** (FIRMWARE.md §5); normal
+readings (≤2.38 V) stay in range. Power-off back-feed and reversed-plug
+negative injection are NOT covered by this deck — they remain open
+qualification items (ISSUES I6).
 
 ## bus12_transient.cir — ISSUES I6 (bulk/TVS/regen gate)
 

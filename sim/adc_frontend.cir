@@ -1,5 +1,7 @@
-* Battery-divider ADC front end (monitor): midpoint channel R3 750k / R4
-* 300k, R6 10k series, C7 100n at the pin, 1N4148 clamp to +3V3.
+* Battery-divider ADC front end (monitor): midpoint channel R3 1M / R4
+* 220k (re-ratioed 2026-11-01), R6 10k series, C7 100n, 1N4148 backup
+* clamp to +3V3. The bounding 16.8 V fault must stay below the pin limit
+* with the clamp non-conducting; it reads as an ADC over-range fault.
 * Questions: settling after pack connect, S/H droop at 1 kSPS with the
 * ESP32-S3 ~10 pF sample cap, and clamp behavior on overvoltage fault.
 .model D1N4148 D(IS=4.352n RS=.6458 BV=110 IBV=.1m CJO=4p M=.3333 N=1.906 TT=20n)
