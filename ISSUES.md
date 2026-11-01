@@ -24,6 +24,18 @@ VDD and SLEEP moved to +3V3 (C3 bypass follows); motor board regenerated,
 rerouted, silkscreened (ERC 0, parity OK, DRC 0/0) and the panel, gerbers
 and BOM rebuilt (panel DRC 0/0).
 
+**2026-11-01 — verified against the published carrier schematic**
+([Pololu 0J13947](https://a.pololu-files.com/picture/0J13947.1200.png)):
+nFAULT has a populated onboard 10 kΩ pull-up to VDD (this issue's premise);
+the nSLEEP pull-up position is unpopulated (NP), so the harness +3V3 is
+nSLEEP's only driver — unplugged harness → internal pulldown → sleep/coast
+as assumed; and DRVOFF has **no onboard pull at all**, so the motor board's
+R6 (10 k → +5 V) is the sole coast-default pull-up. Also confirmed: the
+DIAG/SR/ITRIP/MODE/nFAULT pulldown positions on the carrier are unpopulated
+(these are Pololu's factory-customization spots), IPROPI carries a
+populated onboard 1.5 kΩ (→ 300 mV/A), and VIN→VM passes through an
+AP74502HQ load switch (reverse-polarity/UVLO protection).
+
 ## I2 — INA226 addressing — CLOSED (battery module removed 2026-10-31)
 
 The battery INA226 was removed entirely: per-pack voltage comes from the
@@ -119,6 +131,14 @@ NFAULT/IPROPI readings rather than interpreting them.
   overhang against the physical module.
 - HiLetgo INA226 header pin order against the received batch; remove onboard
   shunts and I2C pull-ups on all four modules.
+- **Carrier bulk capacitance (added 2026-11-01, from the carrier
+  schematic):** the carrier has only ≈8.9 µF of onboard ceramics plus an
+  unpopulated THT bulk position, and Pololu recommends ≥ a few hundred µF
+  across VM for most applications. The motor board fits C1 = 100 µF on a
+  short 2 mm path from a regulated 12 V feed — likely adequate, but
+  **evaluate 220–330 µF at C1 (same CP_Radial_D8.0mm footprint class) or
+  populate the carrier's own bulk holes during bring-up** if motor
+  transients show on BUS12.
 - **R5 (DIAG) must stay 9.1 kΩ 1 % — 10 k substitution analyzed and
   REJECTED (2026-10-31):** DIAG is a multi-level config pin latched at
   power-up; the resistance selects a discrete detection *window* with
@@ -236,3 +256,10 @@ PSRAM and the corresponding J2 expansion pins must not be used.
   1N4148s with the ESP unpowered — harmless.
 - **PERMIT at boot:** S3 GPIOs are high-impedance at reset; the motor
   boards' 100 kΩ base pull-downs hold Q1 off → coast.
+- **IPROPI divider loading (verified 2026-11-01):** the motor board's
+  R10+R11 (200 kΩ) parallels the carrier's onboard 1.5 kΩ IPROPI resistor →
+  −0.74 % sensitivity shift (1.489 k effective). Negligible and absorbed by
+  the install calibration.
+- **Carrier output LEDs:** red/green indicators across OUT1/OUT2 via 33 kΩ
+  (per the carrier schematic) — a benign ~0.4 mA load; explains LED
+  activity during coast/drive tests.
