@@ -53,10 +53,15 @@ are preserved on the panel. Gerbers + drill:
 [panel/dmotor-panel-gerbers.zip](panel/dmotor-panel-gerbers.zip);
 preview: [panel/dmotor-panel-top.svg](panel/dmotor-panel-top.svg).
 
-`tools/gen_bom.py` writes [bom.csv](bom.csv): 44 line items, 173 placed
+`tools/gen_bom.py` writes [bom.csv](bom.csv): 45 line items, 177 placed
 components per vehicle set, plus the off-board/plug-in items (Pololu
-carriers, HiLetgo INA226 modules, ESP32-S3-DevKitC-1, battery shunt,
-ARM/STOP switches, sockets/shunts).
+carriers, HiLetgo INA226 modules, ESP32-S3-DevKitC-1, ARM/STOP switches,
+sockets/shunts). Each line carries a **rating** (resistor wattage — all
+axials dissipate <3 mW, so 1/4 W DIN0207 metal film is ample; the
+deliberate exceptions are the 3 W shunt and 0.5 W trimmer — plus cap
+voltages and connector current ratings), **candidate manufacturers**, and a
+**purchase link** (DigiKey keyword searches, Pololu/Amazon where
+appropriate).
 
 **This is a prototype panel, not a released fabrication package.** Before
 ordering: verify the ESP32-S3-DevKitC-1 socket-row spacing/revision and the
