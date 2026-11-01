@@ -77,13 +77,17 @@ SYMS["VREG78"] = dict(
                   right=[("3", "OUT", 1.27, "power_out")],
                   bottom=[("2", "GND", 0.0, "passive")]))
 
-sym("MAX705", 12.7, 11.43)
-SYMS["MAX705"] = dict(
+# MAX705/706-family supervisor, DIP-8. PINOUT CORRECTED 2026-11-01 after
+# review: pin 7 = ~RESET, pin 8 = ~WDO (the first cut had them swapped,
+# which would have left the watchdog output unconnected). VERIFY pinout,
+# lifecycle and WDI threshold against the received part (ISSUES.md I10).
+sym("MAX706", 12.7, 11.43)
+SYMS["MAX706"] = dict(
     ref="U", w=12.7, h=11.43,
     pins=box_pins(
         left=[("1", "~MR", 8.89, "input"), ("2", "VCC", 3.81, "power_in"),
               ("3", "GND", -1.27, "passive"), ("4", "PFI", -6.35, "input")],
-        right=[("8", "~RST", 8.89, "output"), ("7", "~WDO", 3.81, "output"),
+        right=[("7", "~RST", 8.89, "output"), ("8", "~WDO", 3.81, "output"),
                ("6", "WDI", -1.27, "input"), ("5", "~PFO", -6.35, "output")]))
 
 sym("HC08", 12.7, 19.05)
@@ -97,6 +101,15 @@ SYMS["HC08"] = dict(
               ("14", "VCC", -6.35, "power_in"), ("7", "GND", -8.89, "passive")],
         right=[("3", "1Y", 15.24, "output"), ("6", "2Y", 10.16, "output"),
                ("8", "3Y", 5.08, "output"), ("11", "4Y", 0.0, "output")]))
+
+sym("RN_SIP5", 7.62, 7.62)
+SYMS["RN_SIP5"] = dict(
+    ref="RN", w=7.62, h=7.62,
+    pins=box_pins(
+        left=[("1", "COM", 5.08, "passive"), ("2", "R1", 2.54, "passive"),
+              ("3", "R2", 0.0, "passive"), ("4", "R3", -2.54, "passive"),
+              ("5", "R4", -5.08, "passive")],
+        right=[]))
 
 SYMS["2N3904"] = dict(ref="Q", w=2.54, h=5.08,
                       pins=[("2", "B", -5.08, 0.0, 0, "input"),
@@ -276,7 +289,7 @@ COMPONENTS = [
     ("R7", "R", "4.7k", FP["R"], 120, 80, False, {"1": "+3V3", "2": "SDA"}),
     ("R8", "R", "4.7k", FP["R"], 135, 80, False, {"1": "+3V3", "2": "SCL"}),
     ("R9", "R", "10k", FP["R"], 150, 80, False, {"1": "+3V3", "2": "ALERT"}),
-    ("R10", "R", "10k", FP["R"], 165, 80, False, {"1": "+3V3", "2": "STOP_SENSE"}),
+    ("R10", "R", "3.3k", FP["R"], 165, 80, False, {"1": "+3V3", "2": "STOP_SENSE"}),  # 3.3k (was 10k): keeps the open chain >=2.9 V with all permits low loading it (sim/stop_chain.cir)
     ("R11", "R", "10k", FP["R"], 180, 80, False, {"1": "+3V3", "2": "ARM"}),
 
     ("R12", "R", "100", FP["R"], 120, 102, False, {"1": "HB", "2": "HB_OUT"}),
@@ -315,9 +328,13 @@ COMPONENTS = [
     # Q2 lets the FPGA force coast directly via HALT. Inhibit-only: an
     # unpowered/absent gate or FPGA yields coast via the motor boards'
     # base pull-downs; the STOP chain is untouched.
-    ("U3", "MAX705", "MAX705CPA+", "Package_DIP:DIP-8_W7.62mm",
+    # MAX706R: 2.63 V reset threshold (3.3 V system - the original MAX705
+    # choice had a 4.65 V threshold and would have held RESET asserted and
+    # the watchdog cleared forever at 3.3 V). Watchdog timeout 1.6 s typ,
+    # 2.25 s MAX (document worst case). Alternate: ADM706RANZ.
+    ("U3", "MAX706", "MAX706RCPA+", "Package_DIP:DIP-8_W7.62mm",
      240, 40, False, {"1": "+3V3", "2": "+3V3", "3": "GND", "4": "GND",
-                      "5": ("NC",), "6": "HB", "7": "WDOG", "8": ("NC",)}),
+                      "5": ("NC",), "6": "HB", "7": ("NC",), "8": "WDOG"}),
     ("U5", "HC08", "SN74HC08N", "Package_DIP:DIP-14_W7.62mm",
      240, 90, False, {"1": "PERMIT0_CPU", "2": "ENABLE", "3": "PERMIT0",
                       "4": "PERMIT1_CPU", "5": "ENABLE", "6": "PERMIT1",
@@ -328,9 +345,18 @@ COMPONENTS = [
      240, 135, False, {"2": "Q2_B", "1": "GND", "3": "ENABLE"}),
     ("R16", "R", "10k", FP["R"], 262, 135, False, {"1": "HALT_IN", "2": "Q2_B"}),
     ("R17", "R", "100k", FP["R"], 277, 135, False, {"1": "Q2_B", "2": "GND"}),
-    ("R18", "R", "10k", FP["R"], 277, 90, False, {"1": "+3V3", "2": "ENABLE"}),
-    ("D3", "D", "1N4148", "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
-     262, 40, False, {"1": "WDOG", "2": "ENABLE"}),
+    # ENABLE is default-LOW (R19 pulldown): only a healthy watchdog drives
+    # it high through series R18; Q2 (HALT) can always sink it. An absent/
+    # unpowered supervisor therefore yields coast. Note the narrower HALT
+    # guarantee: an ASSERTED HALT inhibits; an absent FPGA does not inhibit
+    # (but cannot drive PWM either) - documented in ISSUES.md I10.
+    ("R18", "R", "10k", FP["R"], 277, 90, False, {"1": "WDOG", "2": "ENABLE"}),
+    ("R19", "R", "100k", FP["R"], 292, 135, False, {"1": "ENABLE", "2": "GND"}),
+    # defined states for the HC08 inputs while the ESP32 is in reset/hi-Z
+    ("RN1", "RN_SIP5", "4x100k bussed (4605X-101-104LF)",
+     "Resistor_THT:R_Array_SIP5",
+     210, 90, False, {"1": "GND", "2": "PERMIT0_CPU", "3": "PERMIT1_CPU",
+                      "4": "PERMIT2_CPU", "5": "PERMIT3_CPU"}),
     ("C8", "C", "100n", FP["C"], 292, 40, False, {"1": "+3V3", "2": "GND"}),
     ("C9", "C", "100n", FP["C"], 292, 90, False, {"1": "+3V3", "2": "GND"}),
 

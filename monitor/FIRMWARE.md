@@ -41,7 +41,7 @@ dmotor/DMOTOR_CONTROL.md §6.
 | Task | Prio | Period | Duty |
 |---|---|---|---|
 | `safety_cycle` | highest app | **10 ms** | the ONLY place that reads sensors, runs the state machine, writes permits, and toggles HB |
-| `fault_isr` → queue | ISR | event | NFAULTn / ALERT / STOP / HALT edges: **drop all permits in the ISR itself** (direct GPIO register write), then post the event; `safety_cycle` confirms and latches first cause |
+| `fault_isr` → latch+queue | ISR | event | NFAULTn / ALERT / STOP / HALT edges: **set the sticky inhibit latch AND drop all permits in the ISR itself** (direct register writes), then post a diagnostic event. The queue carries diagnostics only — overflow can never lose the inhibit, because the latch is the fault memory |
 | `telemetry` | low | 50–100 ms | UART frames; never blocks `safety_cycle` |
 | `console` | lowest | — | debug CLI on the DevKit USB port; fault injection only in debug builds |
 
@@ -52,12 +52,25 @@ enabled. Brownout/reset ⇒ GPIOs revert to hi-Z ⇒ coast (hardware).
 ## 4. HB / watchdog gating (the central rule)
 
 HB is toggled at the END of a `safety_cycle` iteration **only if all of
-the following completed in this cycle**:
+the following held in this cycle**:
 
 1. all 6 ADC channels read and plausible (clamps/range checks),
-2. all expected INA226s answered (bus mask, §7) with fresh conversions,
+2. every expected INA226 has data **no older than 25 ms** (freshness by
+   conversion-ready flag/sequence counter — see below),
 3. the state machine executed and permit outputs were written,
 4. no watchdog-relevant error was raised.
+
+**INA226 timing (corrected 2026-11-01):** a 16-average/1.1 ms configuration
+updates only every ~35 ms and can never be "fresh each 10 ms cycle".
+Instead the INA226s run **continuous mode, 588 µs conversion × 4 averages
+(shunt+bus ≈ 4.7 ms refresh)**; `safety_cycle` reads the latest result
+asynchronously and enforces the 25 ms age limit. Every I2C transaction has
+a **2 ms timeout**; a NACK/timeout or an age-limit miss on the same sensor
+for **3 consecutive cycles** is a latched fault. HB therefore gates on
+*bounded staleness*, not an impossible per-cycle conversion. Watchdog
+hardware is a MAX706R (reset threshold 2.63 V for the 3.3 V rail; timeout
+1.6 s typical, **2.25 s worst case** — the guaranteed shutdown bound);
+verify WDI V_IH against the ESP32 output on part receipt (ISSUES I10).
 
 10 ms cycle ⇒ 50 Hz HB square wave when healthy. A hung/looping/starved
 application stops HB ⇒ MAX705 drops the hardware permit gate in ≤1.6 s and
@@ -75,7 +88,19 @@ States: `BOOT → SAFE → ARM_PENDING → ARMED → FAULT(latched)`
   low for N=10 consecutive cycles, no faults, packs in range, imbalance
   < 0.3 V. Permits raised per-channel (population mask).
 - `FAULT`: permits low, **first cause latched** with timestamp + snapshot
-  (ring buffer, persisted to NVS). Exit only by STOP-cycle + fresh ARM.
+  (ring buffer; NVS persistence is **deferred to the telemetry task**, never
+  in the safety path). Exit only by STOP-cycle + fresh ARM.
+- **Atomicity rule (2026-11-01):** the sticky inhibit latch set by ISRs is
+  checked **atomically inside the final permit-write critical section** —
+  a `safety_cycle` iteration that computed an enable mask before an ISR
+  fired can never re-assert permits afterwards.
+- **Level checks, not edges:** arming re-reads all fault inputs as levels
+  (catches faults already active at boot); a disappearing hardware inhibit
+  (watchdog recovery, HALT release) never auto-restarts motion — always
+  back through `SAFE` + deliberate ARM.
+- **FPGA handshake:** HALT assertion is acknowledged over UART (state +
+  first cause); rearm after HALT requires HALT released, Zynq ack, and a
+  fresh ARM press.
 - STOP rule: any STOP_SENSE sample ≠ solid low ⇒ immediate `SAFE`/`FAULT`
   (cannot distinguish switch from broken chain — both treated as STOP,
   ISSUES.md I4). Release requires N consecutive solid-low cycles + ARM.
@@ -94,7 +119,11 @@ I2C timeout/NACK, ADC implausibility, UART loss (advisory log only).
 - Battery current estimate = power conversion through the regulator
   (I_batt ≈ 12 V·ΣI_feed/(V_batt·η) + others) — coulomb count is an
   estimate; protection rests on per-pack voltage thresholds.
-- Stall policy = encoder feedback (via Zynq UART, advisory) + time/current.
+- Stall policy (contradiction resolved 2026-11-01): **primary stall
+  detection is local** — IPROPI/INA thresholds persisting over a time
+  window. Encoder data arriving over UART only *enriches* the policy
+  (earlier detection); its absence degrades detection latency but never
+  disables protection, keeping UART genuinely advisory.
 
 ## 7. Configuration and calibration (NVS)
 

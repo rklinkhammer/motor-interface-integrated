@@ -5,7 +5,9 @@
 .model D1N4148 D(IS=4.352n RS=.6458 BV=110 IBV=.1m CJO=4p M=.3333 N=1.906 TT=20n)
 .model SWS SW(RON=1k ROFF=1e12 VT=0.5 VH=0.1)
 
-V3V3 vdd 0 DC 3.3
+V3V3 rail 0 DC 3.3
+Rrail rail vdd 10
+Crail vdd 0 1u
 * pack A top: connect at t=0 to 8.4 V; overvoltage fault to 14 V at 60 ms
 Vbat tap 0 PWL(0 0 10u 8.4 200m 8.4 200.01m 14 300m 14)
 R3 tap  div 750k
@@ -15,10 +17,14 @@ C7 adc  0   100n
 * clamp: anode at the ADC pin, cathode to +3V3
 Dcl adc vdd D1N4148
 
-* ESP32 S/H: 10 pF sampled for 1 us every 1 ms starting at 20 ms
+* ESP32 S/H: 10 pF sampled for 1 us every 1 ms starting at 20 ms.
+* Worst-case acquisition: the cap is DISCHARGED to 0 V between samples
+* (models switching from a grounded ADC channel).
 Csh sh 0 10p
 Ssh adc sh smp 0 SWS
 Vsmp smp 0 PULSE(0 1 20m 10n 10n 1u 1m)
+Sdis sh 0 dis 0 SWS
+Vdis dis 0 PULSE(0 1 20.5m 10n 10n 1u 1m)
 
 .tran 5u 300m
 .control
@@ -33,10 +39,12 @@ let droop = v_pre - v_post
 * clamp during the 14 V fault (divider alone would give 4.0 V)
 meas tran v_fault FIND v(adc) AT=295m
 meas tran i_clamp FIND i(v3v3) AT=295m
+meas tran v_rail_bump MAX v(vdd) FROM=200m TO=300m
 echo RESULT v_settled $&v_settled V (expect 2.400)
 echo RESULT t_settle_0p1pct $&t_01pct s
 echo RESULT sample_droop $&droop V
 echo RESULT v_fault_clamped $&v_fault V
 echo RESULT clamp_current_into_rail $&i_clamp A
+echo RESULT rail_v_during_fault $&v_rail_bump V
 .endc
 .end

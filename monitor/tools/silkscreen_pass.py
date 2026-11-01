@@ -63,7 +63,10 @@ def main():
     for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
         ref = fp.GetReference()
         t = fp.Reference()
-        if ref.startswith("H"):
+        # refs with no collision-free silk home (boxed in by the module
+        # outline); position is on F.Fab for assembly
+        HIDE = ("R2",)
+        if ref.startswith("H") or ref in HIDE:
             t.SetVisible(False)
             continue
         t.SetTextSize(pcbnew.VECTOR2I(mm(SIZE), mm(SIZE)))

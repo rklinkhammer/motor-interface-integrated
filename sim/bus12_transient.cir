@@ -4,7 +4,9 @@
 * Board: C1 bulk (220u then 470u, ESR 0.25), 430n ceramics, TVS P6KE16A
 * (diode model, BV ~16.3 V). Load: 2 A motor draw; REGEN event: braking
 * returns a net 3 A into the bus for 20 ms starting at t=30 ms.
-* Pass question: does the bus stay below the carrier max (65 V) and how
+* Pass question: does the bus stay below the LOWEST attached rating -
+* C1 is a 25 V electrolytic (use 22.5 V = 0.9x as the limit; the carrier
+* is 65 V, ceramics 50 V, L7805 35 V, INA226 36 V) - and how
 * much energy must the TVS absorb (is a TVS alone adequate? expect NO for
 * sustained regen - this deck quantifies the review warning).
 .options savecurrents
@@ -16,9 +18,8 @@ Rsrc src a 0.05
 Dreg a   b DPWR
 Lharn b  bus 2u
 
-C1  bus 0 220u
-Rc1e bus c1x 0.25
-C1b c1x 0 1u
+Rc1 bus c1m 0.25
+C1  c1m 0 220u
 Ccer bus 0 430n
 Dtvs 0 bus TVS
 

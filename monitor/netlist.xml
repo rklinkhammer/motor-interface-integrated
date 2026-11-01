@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/rklinkhammer/workspace/motor-interface-integrated/monitor/monitor-board.kicad_sch</source>
-    <date>2026-11-01T10:55:19</date>
+    <date>2026-11-01T11:31:41</date>
     <tool>Eeschema 10.0.8-10.0.8~ubuntu26.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -36,7 +36,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5e299543-8fcd-447f-a197-582bf331f846</tstamps>
+      <tstamps>40db6c79-0133-4b22-b54c-0fb785c149b5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -58,7 +58,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f7246fcb-3a92-4384-8d99-f944bdd42501</tstamps>
+      <tstamps>d1e2f23f-e02a-4d78-943e-d64fcc6d2397</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -80,7 +80,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>732cbebc-1904-4c53-82be-8f6c1b0973d4</tstamps>
+      <tstamps>eb0ab2a5-b4a3-4261-a17e-72303624072c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -102,7 +102,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a0d83ee0-230a-42c6-a052-a84c0e419730</tstamps>
+      <tstamps>9cbfcdf9-61d3-4a85-a65f-0d52aa3f5dcb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -124,7 +124,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f167de98-494a-49ca-92fa-901665013aa8</tstamps>
+      <tstamps>3579b332-adea-4f11-98db-e7a3ef300d3e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -146,7 +146,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>03ef3137-bf05-4f29-8217-3d37722285f7</tstamps>
+      <tstamps>fc1c05c9-ed0b-4d46-b26b-f470c6a0d4ef</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -168,7 +168,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c0e6622e-bc5a-4cce-bcd7-bdfd383a1c3a</tstamps>
+      <tstamps>908e421b-ded8-4dd5-8722-a558965f9daf</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -190,7 +190,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3fdb768c-8a38-4ea8-9b11-8810ae8d44b5</tstamps>
+      <tstamps>b0587467-af11-477b-bf5b-ec849b0b847f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -212,7 +212,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3696efaf-baa9-4111-9d75-30aeee3039c1</tstamps>
+      <tstamps>228befee-2049-4ea9-ac54-828a7e5020a9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -234,7 +234,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>76f521ca-f4e0-47c8-b646-b9a9ca3648d2</tstamps>
+      <tstamps>a0eac8c9-ba81-4338-94fa-357be0dda0a4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -256,29 +256,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f524134e-d72e-4c5e-ad4c-517d130ddd52</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D3">
-      <value>1N4148</value>
-      <footprint>Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal</footprint>
-      <fields>
-        <field name="Footprint">Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="MonitorBoard" part="D" description=""/>
-      <property name="Sheetname" value="monitor-board"/>
-      <property name="Sheetfile" value="monitor-board.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>c0fc7ff7-afd4-4d6c-b701-c381e504badf</tstamps>
+      <tstamps>a0630fe5-e51f-45a3-a608-97d50649d251</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -300,7 +278,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3fb618a5-4f7e-4d20-a818-842219e4ea24</tstamps>
+      <tstamps>b189150b-2db8-484a-99f2-b07c7aa308db</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -322,7 +300,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d3f8b66e-c118-4a46-9097-5165d01078e0</tstamps>
+      <tstamps>9640abcc-493c-4d96-a3d7-9dd625937538</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -356,7 +334,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>88400e48-8e41-48f3-a78a-685a33c5256b</tstamps>
+      <tstamps>92863458-7cf6-4d9b-a703-9977970c962b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -386,7 +364,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4ed2bd70-8b98-4fe5-91fe-7aa00a42c883</tstamps>
+      <tstamps>03204f45-0edb-4208-a8ac-15992bfce7c7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -416,7 +394,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6a1906a0-171d-494f-b37e-941c220e3136</tstamps>
+      <tstamps>d98acfd2-f710-4554-85ec-dbf7c0c52ada</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -446,7 +424,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>16fa26e9-a2ee-4842-8d87-b327cc1fc985</tstamps>
+      <tstamps>ac99fcf7-ca19-4839-84ae-f68492ef225f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -476,7 +454,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6a2a52b2-1cf8-4e0f-92f8-e7fe76bd445a</tstamps>
+      <tstamps>37a10d8f-6b29-4225-a730-9a943aa4eac7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -502,7 +480,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5485155d-393d-4380-8bd2-7f3d91883cf9</tstamps>
+      <tstamps>924de61d-9213-4a45-9a3c-38fe826f5c0e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -524,7 +502,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c26535c2-f627-43f8-bdf9-3f6c12d45a7f</tstamps>
+      <tstamps>7e46eee0-e27e-4224-bb58-ba49931e885b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -546,7 +524,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0750c41a-d420-4d7c-b778-46d1f0aca800</tstamps>
+      <tstamps>3a3c6bdb-d811-47ff-bf80-f6bbfb9f6d5e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -569,7 +547,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9c07fc86-ed2b-47db-bd5a-bb3d8cc06a21</tstamps>
+      <tstamps>19f413d3-437f-411c-9144-0a43e7a9c03d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -592,7 +570,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3a013b74-cf09-4a0f-9a2f-c43584923f7f</tstamps>
+      <tstamps>c9671c43-7e73-48a1-9bd8-b528bd09c36f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -615,7 +593,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7e150143-c80f-4d02-a476-d881e5621a29</tstamps>
+      <tstamps>54a1ca89-8354-4ac6-87a7-08addd546c49</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -637,7 +615,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e09cfaa3-96fb-4133-afa2-493aab0d638a</tstamps>
+      <tstamps>47732d2c-049f-4df7-a2d8-bc49a6a3c3ec</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -659,7 +637,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e17f80f2-341f-40fc-9e83-ce6bf0dd9c61</tstamps>
+      <tstamps>9f946c29-7cc3-4fa0-bc89-6b6950fe8f23</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -681,7 +659,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c839724e-54bc-4171-859e-ebf5cc96c1c3</tstamps>
+      <tstamps>f419705b-8f6a-4331-ad69-cda6f6ffc218</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -703,7 +681,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>52acf4e9-1631-4111-bd75-06deada47101</tstamps>
+      <tstamps>857d1c4f-1d17-492e-a191-8d36d21861f0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -725,7 +703,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6c07aa86-43e3-46a8-92e7-b3c90fd644b2</tstamps>
+      <tstamps>05471bdb-e474-45c0-853c-00b9a7bbe9c5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -747,7 +725,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6ebc1952-5b0c-4764-a82f-609400e38d69</tstamps>
+      <tstamps>8523591a-afba-4d99-b571-cf64d910db2f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -769,7 +747,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7e4e6759-0bfe-45d8-9db3-aea8d5163022</tstamps>
+      <tstamps>319bfdef-cc2e-458f-8df6-fc85ea50001a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -791,7 +769,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d15dee40-7309-4f44-9d6b-33f722625d6b</tstamps>
+      <tstamps>b31f0d7b-385c-42fa-b3a2-b8bf4be33ed5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -802,7 +780,7 @@
       </units>
     </comp>
     <comp ref="R10">
-      <value>10k</value>
+      <value>3.3k</value>
       <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
       <fields>
         <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
@@ -813,7 +791,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cc82a9ca-983d-488c-94d1-4a7de2aa80d5</tstamps>
+      <tstamps>8fd66eff-398b-4fd8-92ff-2550bfd36b38</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -835,7 +813,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8da13102-cf53-4eff-9d0c-7d513371aba3</tstamps>
+      <tstamps>97e7b5ff-6754-40f9-bad7-2e7f15195097</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -857,7 +835,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bf6334a4-ae64-4397-a3f4-298a1abe58d3</tstamps>
+      <tstamps>808f1dfe-2946-46bb-8c8a-bd2fb5f2f8b0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -879,7 +857,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5414db52-c37f-4aa7-998f-58a5de55485b</tstamps>
+      <tstamps>7c28819f-dee5-49f9-8ac3-a17ca97b6829</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -901,7 +879,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a67bc2f9-38d2-4f66-a3db-1db59d70620d</tstamps>
+      <tstamps>dea4fc81-6463-497f-ae0a-7388a215c12b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -923,7 +901,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>88a15462-eeb4-44c7-a26c-1d5eaa0f85ac</tstamps>
+      <tstamps>99a7a512-3845-4fe9-a350-ad4c5cb23252</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -945,7 +923,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e6efaab9-dc70-4def-86a0-261bba707e55</tstamps>
+      <tstamps>1f26c75e-cbf6-43a4-8da2-ecdb094d8162</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -967,7 +945,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ed18a71f-7c44-4b77-bda1-3fc09675704b</tstamps>
+      <tstamps>2981b8b1-7133-457d-a4b3-951493cf4475</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -989,12 +967,59 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>94cfcd11-5abc-48a9-b490-72651b10c165</tstamps>
+      <tstamps>cd9c0095-5644-4312-ae12-1e0f9ac94396</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
             <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>100k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MonitorBoard" part="R" description=""/>
+      <property name="Sheetname" value="monitor-board"/>
+      <property name="Sheetfile" value="monitor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ede9701-b6c3-4ba2-9931-fab487370632</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RN1">
+      <value>4x100k bussed (4605X-101-104LF)</value>
+      <footprint>Resistor_THT:R_Array_SIP5</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Array_SIP5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="MonitorBoard" part="RN_SIP5" description=""/>
+      <property name="Sheetname" value="monitor-board"/>
+      <property name="Sheetfile" value="monitor-board.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d58aa756-7dd4-4a96-a699-338d6a176005</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
           </pins>
         </unit>
       </units>
@@ -1011,7 +1036,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3087fa0d-0f3f-4a22-855c-37cc40df9492</tstamps>
+      <tstamps>b483c08d-eba6-415e-96a6-4e561294c63e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1075,7 +1100,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fbfc0334-0f9b-42f2-9ea7-36deee79b34d</tstamps>
+      <tstamps>def65845-0724-43b6-b23f-0e526b1d97bc</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1087,18 +1112,18 @@
       </units>
     </comp>
     <comp ref="U3">
-      <value>MAX705CPA+</value>
+      <value>MAX706RCPA+</value>
       <footprint>Package_DIP:DIP-8_W7.62mm</footprint>
       <fields>
         <field name="Footprint">Package_DIP:DIP-8_W7.62mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="MonitorBoard" part="MAX705" description=""/>
+      <libsource lib="MonitorBoard" part="MAX706" description=""/>
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e4b08678-3ab1-4359-824f-6e546c801895</tstamps>
+      <tstamps>21c5f308-d75e-4ac8-817e-ac4edb2ba912</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1106,8 +1131,8 @@
             <pin num="2"/>
             <pin num="3"/>
             <pin num="4"/>
-            <pin num="8"/>
             <pin num="7"/>
+            <pin num="8"/>
             <pin num="6"/>
             <pin num="5"/>
           </pins>
@@ -1126,7 +1151,7 @@
       <property name="Sheetname" value="monitor-board"/>
       <property name="Sheetfile" value="monitor-board.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1aa84099-98a7-4ca8-9ec8-fd0f8ad6800b</tstamps>
+      <tstamps>efb6ecee-daf6-43e1-a919-9e7e1cb3092e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1373,10 +1398,10 @@
         <pin num="14" name="VCC" type="power_in"/>
       </pins>
     </libpart>
-    <libpart lib="MonitorBoard" part="MAX705">
+    <libpart lib="MonitorBoard" part="MAX706">
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">MAX705</field>
+        <field name="Value">MAX706</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -1388,8 +1413,8 @@
         <pin num="4" name="PFI" type="input"/>
         <pin num="5" name="~PFO" type="output"/>
         <pin num="6" name="WDI" type="input"/>
-        <pin num="7" name="~WDO" type="output"/>
-        <pin num="8" name="~RST" type="output"/>
+        <pin num="7" name="~RST" type="output"/>
+        <pin num="8" name="~WDO" type="output"/>
       </pins>
     </libpart>
     <libpart lib="MonitorBoard" part="R">
@@ -1403,6 +1428,22 @@
       <pins>
         <pin num="1" name="~" type="passive"/>
         <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MonitorBoard" part="RN_SIP5">
+      <fields>
+        <field name="Reference">RN</field>
+        <field name="Value">RN_SIP5</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="COM" type="passive"/>
+        <pin num="2" name="R1" type="passive"/>
+        <pin num="3" name="R2" type="passive"/>
+        <pin num="4" name="R3" type="passive"/>
+        <pin num="5" name="R4" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="MonitorBoard" part="VREG78">
@@ -1438,7 +1479,6 @@
       <node ref="J6" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R10" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="R11" pin="1" pinfunction="~_1" pintype="passive"/>
-      <node ref="R18" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="R7" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="R8" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="R9" pin="1" pinfunction="~_1" pintype="passive"/>
@@ -1480,9 +1520,9 @@
       <node ref="U1" pin="29" pinfunction="GPIO41_29" pintype="bidirectional"/>
     </net>
     <net code="7" name="/ENABLE" class="Default">
-      <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="Q2" pin="3" pinfunction="C_3" pintype="open_collector"/>
       <node ref="R18" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R19" pin="1" pinfunction="~_1" pintype="passive"/>
       <node ref="U5" pin="13" pinfunction="4B_13" pintype="input"/>
       <node ref="U5" pin="2" pinfunction="1B_2" pintype="input"/>
       <node ref="U5" pin="5" pinfunction="2B_5" pintype="input"/>
@@ -1605,6 +1645,7 @@
       <node ref="U5" pin="3" pinfunction="1Y_3" pintype="output"/>
     </net>
     <net code="36" name="/PERMIT0_CPU" class="Default">
+      <node ref="RN1" pin="2" pinfunction="R1_2" pintype="passive"/>
       <node ref="U1" pin="12" pinfunction="GPIO8_12" pintype="bidirectional"/>
       <node ref="U5" pin="1" pinfunction="1A_1" pintype="input"/>
     </net>
@@ -1613,6 +1654,7 @@
       <node ref="U5" pin="6" pinfunction="2Y_6" pintype="output"/>
     </net>
     <net code="38" name="/PERMIT1_CPU" class="Default">
+      <node ref="RN1" pin="3" pinfunction="R2_3" pintype="passive"/>
       <node ref="U1" pin="15" pinfunction="GPIO9_15" pintype="bidirectional"/>
       <node ref="U5" pin="4" pinfunction="2A_4" pintype="input"/>
     </net>
@@ -1621,6 +1663,7 @@
       <node ref="U5" pin="8" pinfunction="3Y_8" pintype="output"/>
     </net>
     <net code="40" name="/PERMIT2_CPU" class="Default">
+      <node ref="RN1" pin="4" pinfunction="R3_4" pintype="passive"/>
       <node ref="U1" pin="16" pinfunction="GPIO10_16" pintype="bidirectional"/>
       <node ref="U5" pin="10" pinfunction="3A_10" pintype="input"/>
     </net>
@@ -1629,6 +1672,7 @@
       <node ref="U5" pin="11" pinfunction="4Y_11" pintype="output"/>
     </net>
     <net code="42" name="/PERMIT3_CPU" class="Default">
+      <node ref="RN1" pin="5" pinfunction="R4_5" pintype="passive"/>
       <node ref="U1" pin="17" pinfunction="GPIO11_17" pintype="bidirectional"/>
       <node ref="U5" pin="12" pinfunction="4A_12" pintype="input"/>
     </net>
@@ -1699,8 +1743,8 @@
       <node ref="R1" pin="1" pinfunction="~_1" pintype="passive"/>
     </net>
     <net code="57" name="/WDOG" class="Default">
-      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="U3" pin="7" pinfunction="~WDO_7" pintype="output"/>
+      <node ref="R18" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="~WDO_8" pintype="output"/>
     </net>
     <net code="58" name="GND" class="Gnd,Default">
       <node ref="C1" pin="2" pinfunction="~_2" pintype="passive"/>
@@ -1724,8 +1768,10 @@
       <node ref="J9" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="Q2" pin="1" pinfunction="E_1" pintype="passive"/>
       <node ref="R17" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R19" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R2" pin="2" pinfunction="~_2" pintype="passive"/>
       <node ref="R4" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="RN1" pin="1" pinfunction="COM_1" pintype="passive"/>
       <node ref="U1" pin="22" pinfunction="GND_22" pintype="passive"/>
       <node ref="U1" pin="23" pinfunction="GND_23" pintype="passive"/>
       <node ref="U1" pin="43" pinfunction="GND_43" pintype="passive"/>
@@ -1759,8 +1805,8 @@
     <net code="65" name="unconnected-(U3-~PFO-Pad5)" class="Default">
       <node ref="U3" pin="5" pinfunction="~PFO_5" pintype="output+no_connect"/>
     </net>
-    <net code="66" name="unconnected-(U3-~RST-Pad8)" class="Default">
-      <node ref="U3" pin="8" pinfunction="~RST_8" pintype="output+no_connect"/>
+    <net code="66" name="unconnected-(U3-~RST-Pad7)" class="Default">
+      <node ref="U3" pin="7" pinfunction="~RST_7" pintype="output+no_connect"/>
     </net>
   </nets>
 </export>

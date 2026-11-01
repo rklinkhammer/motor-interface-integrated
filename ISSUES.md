@@ -112,11 +112,12 @@ channels (same mechanism as I5). Without the shunt, STOP_SENSE floats high
 and the monitor treats the system as permanently stopped — fail-safe, but
 inoperable.
 
-**Simulated 2026-11-01 (sim/stop_chain.cir):** with all permits driven and
-the switch opening (with bounce), the chain crosses V_IH within ~1 µs and
-settles at the full 3.3 V — the 2.6 V floor below is only a µs-scale
-charging transient (the open chain has no DC sink), so detection is more
-robust than this section's original margin analysis suggested.
+**Simulated 2026-11-01, revised same day (sim/stop_chain.cir):** second
+review showed the worst case is **all permits LOW** (post-stop): the four
+R7+R8 paths load the open chain to 2.388 V with the original 10 k pull-up —
+below V_IH. **Fixed: R10 pull-up → 3.3 kΩ**; the open chain now reads
+2.93 V (all-low) to 3.30 V (all-high), crossing V_IH ~1 µs after contact
+opening, across permit mixes and partial population.
 
 Transient margin: during switch bounce with permits still driven, conducting
 B–E junctions can hold the node near PERMIT−V_BE ≈ 2.6 V, only ~0.13 V above
@@ -283,15 +284,24 @@ rest, where the install calibration is done.
 
 Hardware added per review so fault shutdown no longer depends on a healthy
 monitor application: the four PERMIT lines pass through U5 (74HC08) AND
-gates enabled by ENABLE = (watchdog OK) AND (FPGA HALT not asserted).
-U3 (MAX705) watchdog input is fed by HB; **firmware must toggle HB only
-after a completed monitoring cycle with fresh ADC and I2C data** — a hung
-application stops HB, ~WDO times out (~1.6 s) and pulls ENABLE low via D3,
-dropping all permits without firmware help. Q2 lets the FPGA force coast
-directly through HALT (R16/R17). The path is inhibit-only: unpowered or
-absent gate, watchdog or FPGA yields coast through the motor boards' base
-pull-downs, and the STOP chain is untouched. The same HB feeds the Zynq
-liveness qualifier (I7) — one health signal, two consumers.
+gates. **Corrected 2026-11-01 after second review, which caught two real
+bugs:** (1) the first symbol swapped the supervisor's pins 7/8 (7 is
+~RESET, 8 is ~WDO), leaving the watchdog output unconnected; (2) the
+MAX705's 4.65 V reset threshold would have held the watchdog cleared
+forever on a 3.3 V rail. **U3 is now a MAX706R (2.63 V threshold,
+alternate ADM706RANZ); gate: verify pinout, lifecycle and WDI V_IH against
+the received part.** Timeout is 1.6 s typical, **2.25 s worst case** — the
+guaranteed bound. Topology: ENABLE is **default-low** (R19 100 k
+pulldown), driven high only by a healthy ~WDO through series R18 10 k; Q2
+(FPGA HALT, R16/R17) sinks it unconditionally; RN1 (4×100 k bussed SIP)
+holds the PERMITn_CPU gate inputs low while the ESP32 is in reset/hi-Z.
+WDI is fed by HB; **firmware must toggle HB only when all sensor data is
+within its freshness limit** (FIRMWARE.md §4). Guarantees, stated
+precisely: hung firmware, absent/unpowered supervisor, or unpowered gate
+⇒ coast; **an ASSERTED HALT inhibits motion; an absent/disconnected FPGA
+does NOT inhibit (narrower guarantee — but it cannot drive PWM either)**.
+The STOP chain is untouched. The same HB feeds the Zynq liveness
+qualifier (I7).
 
 ## Non-issues reviewed and closed
 

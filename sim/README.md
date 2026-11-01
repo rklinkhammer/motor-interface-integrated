@@ -2,7 +2,9 @@
 
 Headless ngspice decks for the design questions that can be answered by
 simulation, each mapped to an issue-register gate. Run all:
-`./run_sims.sh` (needs ngspice; validated with ngspice-45).
+`./run_sims.sh` (wraps `run_sims.py`, which parses the RESULT lines,
+asserts acceptance criteria and **exits non-zero on any failure**;
+validated with ngspice-45).
 
 What is deliberately NOT here: ITRIP/DIAG level-band behavior (internal
 comparators of a gated datasheet — bench-only, see ISSUES I6), whole-board
@@ -11,15 +13,15 @@ TI's PSpice/TINA models if that becomes necessary).
 
 ## stop_chain.cir — ISSUES I4
 
-STOP chain with all four motor boards' Q1 driven (worst case: permits high)
-and the NC switch opening with contact bounce. **Result: the chain node
-crosses the ESP32-S3 V_IH (2.475 V) within ~1 µs of contact opening and
-settles at the full 3.3 V pull-up level** — the 2.6 V (PERMIT−V_BE) floor
-from the I4 analysis is only a microsecond-scale charging transient, not a
-sustained level, because the open chain has no DC sink: the B-E junctions
-*charge* the node and then cut off. Bounce re-closures pull it back low;
-firmware latches the first non-low sample (FIRMWARE.md §5). I4's margin
-concern is therefore weaker than documented — detection is robust.
+STOP chain with the NC switch opening (with bounce), swept over permit
+states — review 2026-11-01 showed **all-permits-LOW is the worst case**
+(four R7+R8 paths load the open chain toward ground; with the original
+10 k pull-up it sat at 2.388 V, *below* V_IH 2.475 V). **Fix: R10 pull-up
+10 k → 3.3 k.** Results with 3.3 k: permits high → 3.30 V; one high →
+3.02 V; **all low → 2.93 V (≥ 2.6 V criterion, ~0.46 V above V_IH)**;
+V_IH crossed ~1 µs after contact opening. Partial population loads the
+chain less, so the 4-board all-low case bounds it. Bounce re-closures pull
+the node low again; firmware latches the first non-low sample.
 
 ## i2c_rise.cir — ISSUES I3
 
@@ -38,22 +40,26 @@ So the bring-up rise-time measurement decides: ≲250 pF total keeps R7/R8 =
 
 ## adc_frontend.cir — divider/clamp verification (monitor)
 
-Midpoint channel (750 k/300 k, 10 k series, 100 n, 1N4148 clamp): settles
-to 2.4005 V (+0.02 % vs ideal 2.400 V), 0.1 % settling in **147 ms**
-(τ ≈ 22 ms — a deliberate ~7 Hz filter; battery-rate sampling unaffected),
-ESP32 S/H droop unmeasurable (10 pF vs 100 n), and a 14 V overvoltage
-fault clamps the pin at **3.60 V with 1.8 µA** into the rail — at the S3's
-VDD+0.3 absolute-max boundary with harmless current, confirming the
-"non-issue" entry.
+Midpoint channel (750 k/300 k, 10 k series, 100 n, 1N4148 clamp), with a
+non-ideal 3V3 rail (10 Ω) and **worst-case acquisition** (the 10 pF sample
+cap discharged to 0 V between samples, modeling a channel switch): settles
+to 2.395 V (−0.2 %, within the 0.5 % criterion), droop 0.24 mV, rail
+unmoved by the 1.8 µA clamp current during a 14 V fault. The clamped pin
+sits at **3.596 V vs the 3.6 V absolute max — NOT comfortable margin**:
+this stays an open evaluation item (supply-off behavior, diode variation,
+possibly a dedicated clamp arrangement) in ISSUES I6; the series 10 k
+bounds any pin-injection current to µA either way.
 
 ## bus12_transient.cir — ISSUES I6 (bulk/TVS/regen gate)
 
-Non-sinking 12 V regulator (series diode), 2 µH harness, C1 + ceramics +
-P6KE16A TVS; braking returns a net 3 A for 20 ms. **Result: the TVS clamps
-the bus at 17.9 V (safe vs the 65 V carrier) but absorbs ~1.05 J — about
-2× a P6KE16A's single-pulse rating — and bulk capacitance barely helps
-(220 µF → 1.049 J, 470 µF → 1.022 J).** This quantifies the review
-warning: the TVS is only adequate for short spikes; sustained regen needs
-the vehicle regulator to sink current, a brake/dump resistor, or
-firmware-bounded braking. Measure the real regen profile at bring-up
-before sizing the clamp.
+Non-sinking 12 V regulator (series diode), 2 µH harness, C1 (ESR modeled
+in-branch) + ceramics + P6KE16A TVS; braking returns a net 3 A for 20 ms.
+**Pass criterion is the LOWEST attached rating — C1's 25 V electrolytic
+(limit 22.5 V), not the carrier's 65 V.** Result: clamps at 17.9 V (PASS
+vs 22.5 V) but the TVS absorbs **~1.05 J for this assumed waveform** —
+far beyond a P6KE16A's 10/1000 µs single-pulse capability (≈0.6 J class);
+actual adequacy depends on the real pulse duration, waveform, temperature
+and repetition rate, which must be measured at bring-up. Bulk capacitance
+barely changes the energy (220 µF → 1.047 J, 470 µF → 1.018 J).
+Conclusion stands: TVS for short spikes only; sustained regen needs a
+sinking regulator, a dump resistor, or firmware-bounded braking.

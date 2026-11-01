@@ -31,7 +31,9 @@ X2 p2 ch v5 board
 X3 p3 ch v5 board
 
 * monitor: 10k pull-up on STOP_SENSE (same net as chain)
-R10 vdd ch 10k
+R10 vdd ch 3.3k
+* Partial population loads the chain LESS (fewer R7/R8 paths), so the
+* 4-board all-low case below is the worst case.
 * harness capacitance, ~100 pF per run x4 + monitor
 Cch ch 0 500p
 
@@ -43,14 +45,25 @@ S1 ch 0 swc 0 SW1
 
 .tran 1u 5m
 .control
+* case 1: all permits HIGH (armed) - B-E junctions charge the node
 run
-meas tran v_bounce1 FIND v(ch) AT=1.05m
-meas tran v_final   FIND v(ch) AT=4.5m
+meas tran v_final_hi FIND v(ch) AT=4.5m
 meas tran t_rise WHEN v(ch)=2.475 RISE=1
-let pass_final = v_final > 2.475
-print pass_final
-echo RESULT v_bounce1 $&v_bounce1 V
-echo RESULT v_final $&v_final V
+echo RESULT permits_all_high v_final $&v_final_hi V
 echo RESULT t_rise_to_VIH $&t_rise s
+* case 2: ALL permits LOW (post-stop, the review's worst case):
+* four R8+R7 paths load the chain toward ground
+alter vp0 0
+alter vp1 0
+alter vp2 0
+alter vp3 0
+run
+meas tran v_final_lo FIND v(ch) AT=4.5m
+echo RESULT permits_all_low v_final $&v_final_lo V
+* case 3: one permit high, three low
+alter vp0 3.3
+run
+meas tran v_final_mix FIND v(ch) AT=4.5m
+echo RESULT permits_one_high v_final $&v_final_mix V
 .endc
 .end
