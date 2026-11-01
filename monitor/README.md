@@ -65,6 +65,11 @@ PSRAM on octal-PSRAM (R8) modules, GPIO19/20 are USB D−/D+, GPIO43/44 are the
 console UART, and GPIO48 drives the RGB LED on original-revision DevKitC-1
 boards (ISSUES.md I8).
 
+**Firmware:** not yet implemented (ISSUES.md I7); the agreed architecture
+plan is [FIRMWARE.md](FIRMWARE.md) — safety-cycle task with HB/watchdog
+gating on completed measurement cycles, ISR-level permit drop, latched
+first-cause fault state machine, host-testable core.
+
 Controller fallback (analyzed 2026-10-31, design unchanged): a **Teensy 3.2**
 is a validated drop-in replacement — all 23 required module pins fit its
 outer DIP rows with one spare and better ADCs (full analysis in
