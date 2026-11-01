@@ -119,6 +119,12 @@ NFAULT/IPROPI readings rather than interpreting them.
   overhang against the physical module.
 - HiLetgo INA226 header pin order against the received batch; remove onboard
   shunts and I2C pull-ups on all four modules.
+- **R12 shunt lead positions (added 2026-10-31):** R12 is now an Ohmite
+  13FPR005E 4-terminal Kelvin shunt (the previously specified Vishay LVR03 is
+  EOL since 2021, and the Bourns PWR4412-2S behind KiCad's stock bare-metal
+  footprint is also obsolete). The custom footprint places current leads at
+  31.75 mm and sense leads inset 3.18 mm per the Ohmite 10-series datasheet —
+  verify against the received parts before layout release.
 - Fab V-cut copper setback: boards use 0.5 mm copper-to-edge; confirm it
   meets the fab's V-cut requirement (commonly 0.4–0.5 mm; more for 2 oz).
 - **Copper weight: order the panel with 2 oz outer copper** for the motor

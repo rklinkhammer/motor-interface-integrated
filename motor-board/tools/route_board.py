@@ -27,9 +27,9 @@ EDGE_INSET = 0.65
 POWER_NETS = ("/VIN_RAW", "BUS12", "/OUT1", "/OUT2")
 X0, Y0, X1, Y1 = 20.0, 20.0, 106.36, 96.2
 
-# Hand-routed power paths (locked before autorouting). The 2.0 mm runs are the
-# current paths; the 0.8 mm runs are the INA226 Kelvin-sense spurs, kept inside
-# the SENSE_TAPS rule area that exempts them from the 2 mm DRC minimum.
+# Hand-routed power paths (locked before autorouting), all 2.0 mm current
+# paths. The INA226 sense lines (SNS_HI/SNS_LO) are ordinary signal nets from
+# the 13FPR005E's dedicated Kelvin leads and are left to the autorouter.
 # (net, layer, width, [(x, y), ...])
 PREROUTES = [
     ("/OUT1", "F.Cu", 2.0, [(40.55, 48.03), (40.55, 45.49), (38.0, 45.49),
@@ -37,31 +37,24 @@ PREROUTES = [
                             (26.5, 32.0)]),
     ("/OUT2", "B.Cu", 2.0, [(40.55, 42.95), (40.55, 40.41), (37.5, 40.41),
                             (34.17, 37.08), (26.5, 37.08)]),
-    ("BUS12", "F.Cu", 2.0, [(39.5, 78.6), (39.5, 74.5), (38.5, 73.5),
-                            (38.5, 71.3), (38.2, 71.0), (38.2, 52.0),
+    # 12 V input from J1 down to the shunt current-in pad (R12.1)
+    ("/VIN_RAW", "F.Cu", 2.0, [(29.5, 68.0), (34.5, 73.0), (34.5, 87.0),
+                               (32.5, 89.0), (32.5, 90.5)]),
+    # BUS12 trunk from the shunt current-out pad (R12.4): B.Cu (under the
+    # bare element body = other side, and entering/leaving through THT pads
+    # so no vias are needed in the 10 A path) across to C1, then the
+    # existing F.Cu runs to C2 and the carrier VIN pads
+    ("BUS12", "B.Cu", 2.0, [(64.25, 90.5), (64.25, 88.0), (44.0, 88.0),
+                            (39.5, 83.5), (39.5, 74.5), (38.5, 73.5),
+                            (38.5, 71.3)]),
+    ("BUS12", "B.Cu", 2.0, [(49.81, 88.0), (49.81, 80.43)]),
+    ("BUS12", "F.Cu", 2.0, [(38.5, 71.3), (38.2, 71.0), (38.2, 52.0),
                             (35.65, 52.0)]),
     ("BUS12", "F.Cu", 2.0, [(38.2, 54.5), (40.55, 53.11), (40.55, 50.57)]),
-    ("BUS12", "F.Cu", 2.0, [(39.5, 78.6), (39.5, 82.0), (43.5, 86.0),
-                            (43.5, 87.5), (48.0, 87.5), (49.81, 89.3),
-                            (49.81, 91.93)]),
-    ("/VIN_RAW", "F.Cu", 2.0, [(29.5, 68.0), (34.5, 73.0), (34.5, 84.0),
-                               (38.0, 87.5), (39.5, 87.5), (39.5, 90.0)]),
-    ("/VIN_RAW", "B.Cu", 2.0, [(39.5, 90.0), (44.5, 90.0)]),
-    ("/VIN_RAW", "B.Cu", 0.8, [(44.5, 90.0), (45.3, 89.2), (45.3, 22.4)]),
-    ("/VIN_RAW", "F.Cu", 0.8, [(45.3, 22.4), (46.3, 21.4), (79.78, 21.4),
-                               (80.78, 22.4), (80.78, 23.0)]),
-    ("BUS12", "B.Cu", 2.0, [(40.55, 53.11), (42.5, 53.11)]),
-    ("BUS12", "B.Cu", 0.8, [(42.5, 53.11), (43.6, 52.0), (43.6, 22.3),
-                            (44.7, 21.2), (74.6, 21.2), (75.7, 22.3),
-                            (75.7, 23.0)]),
-    ("BUS12", "F.Cu", 0.8, [(75.7, 23.0), (78.24, 23.0)]),
 ]
-# layer-transition vias for the pre-routes: (net, (x, y), diameter, drill)
-PREVIAS = [("/VIN_RAW", (45.3, 22.4), 0.8, 0.4)]
-# L-shaped region (top strip + vertical corridor) where the sense spurs are
-# allowed below 2 mm; referenced by name from motor-board.kicad_dru
-SENSE_AREA = [(42.0, 20.0), (86.0, 20.0), (86.0, 25.5), (46.2, 25.5),
-              (46.2, 91.5), (42.0, 91.5)]
+# layer-transition vias for the pre-routes: (net, (x, y), diameter, drill).
+# None needed: the power trunk changes layers only through THT pads.
+PREVIAS = []
 
 
 def mm(v):
@@ -174,25 +167,6 @@ def import_and_finish():
         z.SetThermalReliefGap(mm(0.3))
         z.SetThermalReliefSpokeWidth(mm(1.0))
         b.Add(z)
-    # named rule area referenced by the .kicad_dru sense-tap exemption
-    ra = pcbnew.ZONE(b)
-    ra.SetIsRuleArea(True)
-    ra.SetZoneName("SENSE_TAPS")
-    ls = pcbnew.LSET()
-    ls.AddLayer(pcbnew.F_Cu)
-    ls.AddLayer(pcbnew.B_Cu)
-    ra.SetLayerSet(ls)
-    for name in ("SetDoNotAllowTracks", "SetDoNotAllowVias",
-                 "SetDoNotAllowZoneFills", "SetDoNotAllowPads",
-                 "SetDoNotAllowFootprints"):
-        if hasattr(ra, name):
-            getattr(ra, name)(False)
-    rchain = pcbnew.SHAPE_LINE_CHAIN()
-    for x, y in SENSE_AREA:
-        rchain.Append(pcbnew.VECTOR2I(mm(x), mm(y)))
-    rchain.SetClosed(True)
-    ra.Outline().AddOutline(rchain)
-    b.Add(ra)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     pcbnew.SaveBoard(BOARD, b)
     tracks = sum(1 for _ in b.GetTracks())

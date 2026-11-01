@@ -3,5 +3,5 @@
  (condition "A.NetName == '/OUT1' || A.NetName == '/OUT2'")
  (constraint track_width (min 2.0mm)))
 (rule "Motor supply copper minimum"
- (condition "(A.NetName == 'BUS12' || A.NetName == '/VIN_RAW') && !A.intersectsArea('SENSE_TAPS')")
+ (condition "A.NetName == 'BUS12' || A.NetName == '/VIN_RAW'")
  (constraint track_width (min 2.0mm)))

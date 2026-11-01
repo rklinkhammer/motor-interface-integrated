@@ -50,19 +50,20 @@ PLACE = {
     "R7": (93.4, 64.0, 90),
     "R8": (84.0, 74.3, 0),
     # IPROPI divider/filter band below the carrier
-    "R10": (47.0, 69.0, 0),
+    "R10": (86.6, 23.5, 0),
     "R11": (61.0, 69.0, 0),
     # ITRIP trimmer network right of the carrier's ITRIP pad: RV1 rheostat,
     # R13 floor (DNP), TP1/TP2 measurement loops
     "RV1": (93.5, 33.0, 0),
     "R13": (88.0, 43.0, 0),
-    "TP1": (90.0, 25.5, 0),
+    "TP1": (98.0, 34.0, 0),
     "TP2": (95.0, 48.8, 0),
     "C6": (75.5, 69.0, 0),
-    # bottom: shunt in the 12 V path, regulator (C7 at VOUT), CD4050 (C5 at VDD)
-    "R12": (39.5, 90.0, 90),
-    "U2": (46.0, 80.5, 0),
-    "C7": (60.5, 91.0, 0),
+    # bottom: 4-terminal shunt horizontal along the bottom edge, regulator
+    # above it (C7 at VOUT), CD4050 (C5 at VDD)
+    "R12": (32.5, 90.5, 0),
+    "U2": (46.0, 69.0, 0),
+    "C7": (59.5, 83.2, 0),
     "U4": (68.0, 74.5, 0),
     "C5": (60.0, 76.5, 0),
     # spare jumper headers, right side

@@ -48,7 +48,7 @@ panel, 182.8 × 238.7 mm with 5 mm rails**, carrying one full vehicle set —
 four motor-boards plus the monitor — with a fifth motor-board filling the
 sixth cell as a spare (both designs share the 86.36 × 76.2 mm outline, so all
 V-cuts run the full panel). Panel DRC: 0 violations, 0 unconnected; the
-per-board custom rules (2 mm motor/12 V widths with the SENSE_TAPS exemption)
+per-board custom rules (2 mm motor/12 V track widths)
 are preserved on the panel. Gerbers + drill:
 [panel/dmotor-panel-gerbers.zip](panel/dmotor-panel-gerbers.zip);
 preview: [panel/dmotor-panel-top.svg](panel/dmotor-panel-top.svg).

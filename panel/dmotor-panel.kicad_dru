@@ -4,29 +4,29 @@
  (condition "A.NetName == 'Board_0-/OUT1' || A.NetName == 'Board_0-/OUT2'")
  (constraint track_width (min 2.0mm)))
 (rule "Board_0-Motor supply copper minimum"
- (condition "(A.NetName == 'Board_0-BUS12' || A.NetName == 'Board_0-/VIN_RAW') && !A.intersectsArea('SENSE_TAPS')")
+ (condition "A.NetName == 'Board_0-BUS12' || A.NetName == 'Board_0-/VIN_RAW'")
  (constraint track_width (min 2.0mm)))
 (rule "Board_2-Motor output copper minimum"
  (condition "A.NetName == 'Board_2-/OUT1' || A.NetName == 'Board_2-/OUT2'")
  (constraint track_width (min 2.0mm)))
 (rule "Board_2-Motor supply copper minimum"
- (condition "(A.NetName == 'Board_2-BUS12' || A.NetName == 'Board_2-/VIN_RAW') && !A.intersectsArea('SENSE_TAPS')")
+ (condition "A.NetName == 'Board_2-BUS12' || A.NetName == 'Board_2-/VIN_RAW'")
  (constraint track_width (min 2.0mm)))
 (rule "Board_3-Motor output copper minimum"
  (condition "A.NetName == 'Board_3-/OUT1' || A.NetName == 'Board_3-/OUT2'")
  (constraint track_width (min 2.0mm)))
 (rule "Board_3-Motor supply copper minimum"
- (condition "(A.NetName == 'Board_3-BUS12' || A.NetName == 'Board_3-/VIN_RAW') && !A.intersectsArea('SENSE_TAPS')")
+ (condition "A.NetName == 'Board_3-BUS12' || A.NetName == 'Board_3-/VIN_RAW'")
  (constraint track_width (min 2.0mm)))
 (rule "Board_4-Motor output copper minimum"
  (condition "A.NetName == 'Board_4-/OUT1' || A.NetName == 'Board_4-/OUT2'")
  (constraint track_width (min 2.0mm)))
 (rule "Board_4-Motor supply copper minimum"
- (condition "(A.NetName == 'Board_4-BUS12' || A.NetName == 'Board_4-/VIN_RAW') && !A.intersectsArea('SENSE_TAPS')")
+ (condition "A.NetName == 'Board_4-BUS12' || A.NetName == 'Board_4-/VIN_RAW'")
  (constraint track_width (min 2.0mm)))
 (rule "Board_5-Motor output copper minimum"
  (condition "A.NetName == 'Board_5-/OUT1' || A.NetName == 'Board_5-/OUT2'")
  (constraint track_width (min 2.0mm)))
 (rule "Board_5-Motor supply copper minimum"
- (condition "(A.NetName == 'Board_5-BUS12' || A.NetName == 'Board_5-/VIN_RAW') && !A.intersectsArea('SENSE_TAPS')")
+ (condition "A.NetName == 'Board_5-BUS12' || A.NetName == 'Board_5-/VIN_RAW'")
  (constraint track_width (min 2.0mm)))

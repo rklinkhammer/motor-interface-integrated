@@ -48,13 +48,6 @@ def main():
     for j in range(4):               # horizontal cuts
         panel.addVCutH(panelize.fromMm(Y0 + j * H))
     panel.save()
-    # kikit suffixes rule-area names (SENSE_TAPS_1) but the merged custom DRC
-    # rules still reference SENSE_TAPS; restore the names so the sense-tap
-    # exemption keeps working on the panel
-    import re
-    txt = open(OUT).read()
-    txt = re.sub(r'\(name "SENSE_TAPS[^"]*"\)', '(name "SENSE_TAPS")', txt)
-    open(OUT, "w").write(txt)
     with open(os.path.join(HERE, "panel", "fp-lib-table"), "w") as f:
         f.write('(fp_lib_table\n  (version 7)\n'
                 '  (lib (name "Pololu_Carriers")(type "KiCad")(uri "${KIPRJMOD}/../libraries/Pololu_Carriers.pretty")(options "")(descr ""))\n'
