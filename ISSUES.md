@@ -119,6 +119,25 @@ NFAULT/IPROPI readings rather than interpreting them.
   overhang against the physical module.
 - HiLetgo INA226 header pin order against the received batch; remove onboard
   shunts and I2C pull-ups on all four modules.
+- **R5 (DIAG) must stay 9.1 kΩ 1 % — 10 k substitution analyzed and
+  REJECTED (2026-10-31):** DIAG is a multi-level config pin latched at
+  power-up; the resistance selects a discrete detection *window* with
+  undefined dead gaps between windows — there is no calibration escape
+  hatch. The DRV8263H-Q1's own level table is in the gated full datasheet;
+  the public sibling DRV8243-Q1 table shows the window structure (e.g. its
+  Level 2 is guaranteed 7.4–9.0 kΩ only) but its nominals provably do NOT
+  transfer (Pololu documents the 8263 MODE mid-level as 16 k where the 8243
+  family uses 8.2 k). Assuming a ±10 % window around the 9.1 k nominal
+  (≈8.2–10.0 kΩ), a 10 k ±1 % part (9.9–10.1 kΩ) straddles the window edge:
+  possible unit-to-unit or power-cycle-to-power-cycle variation in fault
+  reaction / off-state diagnostics — the worst kind of intermittent on a
+  safety-relevant setting. **Gate (extends the ITRIP gate): obtain the
+  DRV8263H-Q1 DIAG and ITRIP level tables (full TI datasheet or Pololu) and
+  confirm 9.1 k sits mid-window before fab.** Useful transfer: the 8243's
+  V_ITRIP ladder 1.18/1.98/2.31/2.64/2.97 V (≈3.9/6.6/7.7/8.8/9.9 A at
+  300 mV/A) matches Pololu's quoted 3 V default at Hi-Z, so the voltage
+  ladder likely carries over for D03b planning even though the resistor
+  nominals do not.
 - **5 V regulator substitution (2026-10-31, cost):** the Pololu D24V5F5
   modules were replaced — motor boards use an **L7805CV linear** (TO-220,
   12 V→5 V; encoder-only load) with C8 100 n input bypass, the monitor a
