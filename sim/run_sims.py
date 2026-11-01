@@ -25,12 +25,14 @@ CHECKS = [
          "2.2k mitigation legal at 400 pF"),
     ]),
     ("adc_frontend", [
-        (r"v_settled (\S+)", lambda v: abs(v - 2.400) < 0.012,
-         "divider within 0.5% of 2.400 V"),
+        (r"v_settled (\S+)", lambda v: abs(v - 1.515) < 0.008,
+         "divider within 0.5% of 1.515 V (1M/220k ratio)"),
         (r"sample_droop (\S+)", lambda v: abs(v) < 0.005,
          "S/H droop < 5 mV with discharged sample cap"),
-        (r"v_fault_clamped (\S+)", lambda v: v < 3.60,
-         "clamped pin below the 3.6 V absolute max (3.7 mV nominal margin; I6 gate stays open)"),
+        (r"v_fault_clamped (\S+)", lambda v: v < 3.1,
+         "bounding 16.8 V fault stays inside the ADC range (clamp non-conducting)"),
+        (r"clamp_current_into_rail (\S+)", lambda v: abs(v) < 1e-7,
+         "clamp diode carries only leakage during the bounding fault"),
     ]),
     ("bus12_transient", [
         (r"C1=220u v_peak (\S+)", lambda v: v <= 22.5,

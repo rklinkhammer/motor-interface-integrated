@@ -8,10 +8,10 @@
 V3V3 rail 0 DC 3.3
 Rrail rail vdd 10
 Crail vdd 0 1u
-* pack A top: connect at t=0 to 8.4 V; overvoltage fault to 14 V at 60 ms
-Vbat tap 0 PWL(0 0 10u 8.4 200m 8.4 200.01m 14 300m 14)
-R3 tap  div 750k
-R4 div  0   300k
+* pack A top: connect at t=0 to 8.4 V; bounding fault = full 16.8 V stack
+Vbat tap 0 PWL(0 0 10u 8.4 200m 8.4 200.01m 16.8 300m 16.8)
+R3 tap  div 1meg
+R4 div  0   220k
 R6 div  adc 10k
 C7 adc  0   100n
 * clamp: anode at the ADC pin, cathode to +3V3
@@ -29,18 +29,18 @@ Vdis dis 0 PULSE(0 1 20.5m 10n 10n 1u 1m)
 .tran 5u 300m
 .control
 run
-* expected divider value at 8.4 V: 8.4*300/1050 = 2.400 V
+* expected divider value at 8.4 V: 8.4*220/1220 = 1.515 V
 meas tran v_settled FIND v(adc) AT=190m
-meas tran t_01pct WHEN v(adc)=2.3976 RISE=1
+meas tran t_01pct WHEN v(adc)=1.5133 RISE=1
 * droop while sampling: compare just before/after a sample at 30 ms
 meas tran v_pre  FIND v(adc) AT=179.9999m
 meas tran v_post FIND v(adc) AT=180.002m
 let droop = v_pre - v_post
-* clamp during the 14 V fault (divider alone would give 4.0 V)
+* bounding 16.8 V fault: divider gives 3.03 V - clamp must stay OFF
 meas tran v_fault FIND v(adc) AT=295m
 meas tran i_clamp FIND i(v3v3) AT=295m
 meas tran v_rail_bump MAX v(vdd) FROM=200m TO=300m
-echo RESULT v_settled $&v_settled V (expect 2.400)
+echo RESULT v_settled $&v_settled V (expect 1.515)
 echo RESULT t_settle_0p1pct $&t_01pct s
 echo RESULT sample_droop $&droop V
 echo RESULT v_fault_clamped $&v_fault V

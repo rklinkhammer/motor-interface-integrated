@@ -84,10 +84,10 @@ with stale-high PERMIT registers could theoretically re-enable the gate
 without a deliberate re-arm. Layered mitigation, all mandatory:
 
 1. **IDF task WDT at 500 ms (panic → chip reset)** — below the MAX706R's
-   1.12 s minimum window, so a starved `safety_cycle` resets the chip
+   1.0 s minimum window, so a starved `safety_cycle` resets the chip
    (GPIOs hi-Z, RN1 pulls the gate inputs low) *before* the external
    watchdog ever trips; the external part only matters when the chip is
-   wedged beyond the task WDT, where spontaneous recovery is implausible.
+   wedged beyond the task WDT.
 2. Boot sequence writes permits LOW and enters `SAFE` before the first HB
    toggle — any reset path is safe.
 3. The **Zynq PL qualifier latches HB loss until an explicit handshake**
@@ -157,10 +157,14 @@ I2C timeout/NACK, ADC implausibility, UART loss (advisory log only).
 - **P0 bring-up:** pin map, I2C scan, ADC calibration readout, UART echo.
   Gate: all 4 INA226s enumerate; divider readings match DMM.
 - **P1 safety core:** state machine, permits, HB gating, watchdogs.
-  Gate: kill `safety_cycle` on purpose → task WDT resets the chip within
-  500 ms (primary path) and, with the task WDT disabled for the test, the
-  MAX706R drops permits within 2.25 s; include the recover-without-reset
-  scenario (§4); STOP bounce test per I4.
+  Gate: kill `safety_cycle` on purpose → verify the task WDT's 500 ms
+  timeout and measure the additional latency until reset forces permits
+  low. Verify the total shutdown time from the last successful watchdog
+  service is below the MAX706R's 1.00 s minimum timeout, accounting for
+  the timing of the last HB edge. With the task WDT disabled for the test,
+  verify the MAX706R drops permits within 2.25 s of the last HB edge.
+  Include the recover-without-reset scenario (§4) and STOP bounce test
+  per I4.
 - **P2 thresholds + telemetry + calibration + fault log.**
 - **P3 dmotor integration:** Zynq HB qualifier RTL (I7), HALT handshake,
   UART protocol (framed, CRC16, 10–20 Hz).

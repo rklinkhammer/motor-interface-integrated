@@ -277,8 +277,13 @@ COMPONENTS = [
     ("C6", "C", "100n", FP["C"], 85, 80, False, {"1": "ADC_FULL", "2": "GND"}),
     ("D1", "D", "1N4148", "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
      97, 80, False, {"1": "+3V3", "2": "ADC_FULL"}),
-    ("R3", "R", "750k 1%", FP["R"], 40, 102, False, {"1": "TAP_MID", "2": "MID_DIV"}),
-    ("R4", "R", "300k 1%", FP["R"], 55, 102, False, {"1": "MID_DIV", "2": "GND"}),
+    # Mid divider re-ratioed 2026-11-01 (ADC clamp review): 1M/220k makes
+    # the bounding single fault (16.8 V full stack miswired onto TAP_MID)
+    # read 3.03 V - inside the ADC range WITHOUT clamp conduction, removing
+    # all reliance on diode Vf worst-casing. Normal 8.4 V -> 1.515 V.
+    # D2 is now a backup clamp for transients/double-faults only.
+    ("R3", "R", "1M 1%", FP["R"], 40, 102, False, {"1": "TAP_MID", "2": "MID_DIV"}),
+    ("R4", "R", "220k 1%", FP["R"], 55, 102, False, {"1": "MID_DIV", "2": "GND"}),
     ("R6", "R", "10k", FP["R"], 70, 102, False, {"1": "MID_DIV", "2": "ADC_MID"}),
     ("C7", "C", "100n", FP["C"], 85, 102, False, {"1": "ADC_MID", "2": "GND"}),
     ("D2", "D", "1N4148", "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",

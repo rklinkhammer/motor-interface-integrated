@@ -50,8 +50,7 @@ PART_INFO = {
     "100k": _res("MF0207FTE52-100K"),
     "100k 1%": _res("MF0207FTE52-100K"),
     "165k 1%": _res("MF0207FTE52-165K"),
-    "300k 1%": _res("MF0207FTE52-300K", "; sees <=9 V"),
-    "750k 1%": _res("MF0207FTE52-750K", "; sees <=9 V"),
+    "220k 1%": _res("MF0207FTE52-220K", "; sees <=14 V (350 V rated)"),
     "1M 1%": _res("MF0207FTE52-1M", "; sees <=17 V (350 V rated)"),
     "5m 3W Ohmite 13FR005E":
         ("3 W (worst ~0.5 W at the 10 A default chop; ~80 mW at the ~3.9 A "

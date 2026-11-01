@@ -153,10 +153,12 @@ NFAULT/IPROPI readings rather than interpreting them.
   non-sinking regulator pumps BUS12 up; the TVS is not automatically an
   adequate sink for sustained returned energy). **Simulated 2026-11-01
   (sim/bus12_transient.cir): a 3 A / 20 ms regen event clamps at 17.9 V but
-  dumps ~1.05 J into the TVS — ≈2× a P6KE16A single-pulse rating — and C1
-  size barely matters (220 µF 1.049 J vs 470 µF 1.022 J). Sustained regen
-  therefore requires a sinking regulator, a dump resistor, or
-  firmware-bounded braking; the TVS covers short spikes only.**
+  dumps ~1.05 J into the TVS and C1
+  size barely matters (220 µF 1.049 J vs 470 µF 1.022 J). Qualify the
+  selected TVS against the measured waveform, temperature and repetition
+  rate; absorbed energy alone does not establish survival or failure.
+  Provide another energy-handling path, such as a sinking regulator or
+  dump resistor, or limit braking energy if the TVS limits are exceeded.**
 - **R5 (DIAG) must stay 9.1 kΩ 1 % — 10 k substitution analyzed and
   REJECTED (2026-10-31):** DIAG is a multi-level config pin latched at
   power-up; the resistance selects a discrete detection *window* with
@@ -201,11 +203,26 @@ NFAULT/IPROPI readings rather than interpreting them.
   includes the **Cmts.User scoring gerber and FAB-NOTES.txt** (V-cut
   coordinates, 2 oz copper, web/finish instructions) — regenerate with
   `tools/export_panel.sh`. Earlier ZIPs omitted the V-cut layer entirely.
-- **ADC clamp margin (kept open):** the clamped ADC pin sits at 3.596 V vs
-  the 3.6 V absolute max under a 14 V divider fault — only ~4 mV nominal
-  margin. Series 10 k bounds injection to µA, but evaluate supply-off
-  behavior and diode Vf variation (possibly a dedicated clamp arrangement)
-  before closing; the sim runner asserts < 3.60 V so regressions fail.
+- **ADC fault protection (positive case RESOLVED by re-ratio 2026-11-01;
+  residuals below):** worst-case analysis of the old 750k/300k midpoint
+  divider condemned it — at the bounding single fault (16.8 V full stack
+  miswired onto TAP_MID) the clamp conducted ~4 µA and the pin computed to
+  **3.75–3.82 V worst case** (1N4148 Vf 0.38–0.45 V at µA/cold + rail at
+  +2 %) against a VDD+0.3 ≈ 3.67 V limit; the simulated 3.596 V was
+  nominal luck, not margin. **Fix: mid divider → 1 M/220 k (ratio 0.180)**
+  so the bounding fault reads 3.03 V — inside the ADC range with the clamp
+  NON-conducting (sim: 4 nA leakage), eliminating all reliance on diode Vf
+  worst-casing. The full channel is inherently fault-tolerant (16.8 V is
+  its normal input). D1/D2 demote to backup clamps for transients and
+  double-faults. Remaining open residuals: (a) **reversed balance plug**
+  drives the ADC node negative (≈−1.5 V open-circuit at the new ratio,
+  ≈6 µA injection through ≥190 kΩ into the pin's lower clamp — below
+  damage thresholds but outside the −0.3 V spec; optional mitigation is a
+  1N4148 to GND per channel, nA leakage ≈ mV error, decide before rev B);
+  (b) **supply-off back-feed**: monitor unpowered with packs plugged
+  back-feeds the dead 3V3 net through the clamps, now ≈6 µA (mid) + 9 µA
+  (full) — the rail floats near the diode knee, below any POR, no
+  latch-up risk at µA; recorded as acceptable.
 - **Copper weight: order the panel with 2 oz outer copper** for the motor
   boards' 2 mm current paths. The board files still carry KiCad's nominal
   1 oz stackup — copper weight is an ordering parameter, not encoded in the
@@ -317,7 +334,7 @@ releases as soon as WDI transitions resume, so a theoretical
 recovery-without-reset with stale-high permit registers could re-open the
 gate. Layered mitigation (all mandatory, FIRMWARE.md §4): IDF task WDT at
 500 ms (chip reset → hi-Z → RN1 holds gate inputs low) sits below the
-MAX706R's 1.12 s minimum window; boot writes permits low before the first
+MAX706R's 1.00 s minimum window; boot writes permits low before the first
 HB toggle; and the **Zynq PL qualifier latches HB loss until an explicit
 PS handshake** (DMOTOR_CONTROL §6.4) — so even a re-opened gate cannot
 restart motion. The recover-without-reset scenario is a mandatory P1
