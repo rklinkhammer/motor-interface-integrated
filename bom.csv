@@ -1,12 +1,11 @@
 Qty (vehicle set),Value,Footprint,References (per board),Notes
-21,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,"monitor: C2,C4,C5,C6,C7; motor-board: C2,C3,C4,C5",motor-board refs x4 boards
+25,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,"monitor: C2,C4,C5,C6,C7; motor-board: C2,C3,C4,C5,C8",motor-board refs x4 boards
 13,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"monitor: R10,R11,R5,R6,R9; motor-board: R6,R9",motor-board refs x4 boards
 12,100k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"motor-board: R2,R4,R8",motor-board refs x4 boards
 8,100k 1%,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"motor-board: R10,R11",motor-board refs x4 boards
 8,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"motor-board: R1,R3",motor-board refs x4 boards
 6,10u 25V,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,"monitor: C1,C3; motor-board: C7",motor-board refs x4 boards
 6,4.7k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"monitor: R7,R8; motor-board: R7",motor-board refs x4 boards
-5,Pololu D24V5F5 #2843,Pololu_Carriers:Pololu_D24V5F5_2843_Horizontal,monitor: U2; motor-board: U2,motor-board refs x4 boards
 4,100,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"monitor: R12,R13,R14,R15",
 4,100k 25-turn 3296W,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,motor-board: RV1,motor-board refs x4 boards
 4,100u 25V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,motor-board: C1,motor-board refs x4 boards
@@ -21,6 +20,7 @@ Qty (vehicle set),Value,Footprint,References (per board),Notes
 4,GND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,motor-board: TP2,motor-board refs x4 boards
 4,HiLetgo INA226 module (shunt removed),Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,motor-board: U3,motor-board refs x4 boards
 4,ITRIP,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,motor-board: TP1,motor-board refs x4 boards
+4,L7805CV,Package_TO_SOT_THT:TO-220-3_Vertical,motor-board: U2,motor-board refs x4 boards
 4,MON: 3V3 GND SDA SCL ALERT nFAULT PERMIT IPROPI STOP STOP,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,motor-board: J4,motor-board refs x4 boards
 4,MOTOR: M+ M- 5V GND QA QB,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal",motor-board: J2,motor-board refs x4 boards
 4,Pololu 5238,Pololu_Carriers:Pololu_DRV8263H_5238_HeaderRows,motor-board: U1,motor-board refs x4 boards
@@ -41,12 +41,12 @@ Qty (vehicle set),Value,Footprint,References (per board),Notes
 1,MON3,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,monitor: J6,
 1,PACK A BALANCE: B- CELL1 B+(MID),Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,monitor: J10,
 1,PACK B BALANCE: B-(MID) CELL3 B+(VBAT_SNS),Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,monitor: J11,
+1,R-78E5.0-0.5,Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT,monitor: U2,
 1,"STOP switch (NC, in series with chain)",Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,monitor: J9,
 1,ZYNQ: GND HB HALT TX RX GND,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,monitor: J7,
-,,,,
+
 ,OFF-BOARD / PLUG-IN ITEMS,,,
 4,Pololu DRV8263H carrier #5238,,,plugs into motor-board U1 sockets
-5,Pololu D24V5F5 regulator #2843,,,plugs into U2 sockets (4x motor + 1x monitor)
 4,HiLetgo INA226 module,,,plugs into motor-board U3 sockets; remove onboard shunt and I2C pull-ups; set A0 per board (A1=GND)
 1,ESP32-S3-DevKitC-1 v1.1 (pin exact revision),,,"plugs into monitor U1 socket rows; RGB LED shares GPIO38/HB on v1.1, GPIO48 (J2 expansion pin) on the original revision - see ISSUES.md I8"
 1,"STOP switch, normally-closed",,,in series with the STOP chain

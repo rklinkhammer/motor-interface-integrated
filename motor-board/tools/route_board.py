@@ -47,7 +47,7 @@ PREROUTES = [
     ("BUS12", "B.Cu", 2.0, [(64.30, 90.5), (64.30, 88.0), (44.0, 88.0),
                             (39.5, 83.5), (39.5, 74.5), (38.5, 73.5),
                             (38.5, 71.3)]),
-    ("BUS12", "B.Cu", 2.0, [(49.81, 88.0), (49.81, 80.43)]),
+    ("BUS12", "B.Cu", 2.0, [(47.8, 88.0), (47.8, 78.0)]),
     ("BUS12", "F.Cu", 2.0, [(38.5, 71.3), (38.2, 71.0), (38.2, 52.0),
                             (35.65, 52.0)]),
     ("BUS12", "F.Cu", 2.0, [(38.2, 54.5), (40.55, 53.11), (40.55, 50.57)]),
@@ -167,6 +167,21 @@ def import_and_finish():
         z.SetThermalReliefGap(mm(0.3))
         z.SetThermalReliefSpokeWidth(mm(1.0))
         b.Add(z)
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    # freerouting occasionally leaves a via whose connected tracks are all on
+    # one layer (DRC via_dangling); removing it never breaks continuity since
+    # same-layer tracks meeting at the via point stay joined. GND vias are
+    # kept (they may legitimately bond track to the opposite-layer pour).
+    conn = b.GetConnectivity()
+    for via in [x for x in list(b.GetTracks()) if x.Type() == pcbnew.PCB_VIA_T]:
+        if via.IsLocked() or via.GetNetname() == "GND":
+            continue
+        layers = set()
+        for item in conn.GetConnectedTracks(via):
+            if item.Type() == pcbnew.PCB_TRACE_T:
+                layers.add(item.GetLayer())
+        if len(layers) <= 1:
+            b.Remove(via)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     pcbnew.SaveBoard(BOARD, b)
     tracks = sum(1 for _ in b.GetTracks())

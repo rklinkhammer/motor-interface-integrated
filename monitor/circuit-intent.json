@@ -236,9 +236,8 @@
   "9": "SCL"
  },
  "U2": {
-  "GND": "GND",
-  "SHDN": null,
-  "VIN": "VBAT",
-  "VOUT": "+5V"
+  "1": "VBAT",
+  "2": "GND",
+  "3": "+5V"
  }
 }

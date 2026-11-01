@@ -70,12 +70,12 @@ SYMS["ESP32S3_DevKitC"] = dict(
         right=[(str(i + 23), _RN[i], 26.67 - i * 2.54,
                 _ET.get(_RN[i], "bidirectional")) for i in range(22)]))
 
-sym("D24V5F5", 15.24, 6.35)
-SYMS["D24V5F5"] = dict(
-    ref="U", w=15.24, h=6.35,
-    pins=box_pins(left=[("SHDN", "SHDN", 3.81, "passive"), ("VIN", "VIN", 1.27, "power_in"),
-                        ("GND", "GND", -1.27, "passive"), ("VOUT", "VOUT", -3.81, "power_out")],
-                  right=[]))
+sym("VREG78", 10.16, 5.08)
+SYMS["VREG78"] = dict(
+    ref="U", w=10.16, h=5.08,
+    pins=box_pins(left=[("1", "IN", 1.27, "power_in")],
+                  right=[("3", "OUT", 1.27, "power_out")],
+                  bottom=[("2", "GND", 0.0, "passive")]))
 
 sym("INA226_HiLetgo", 10.16, 11.43)
 SYMS["INA226_HiLetgo"] = dict(
@@ -210,8 +210,12 @@ COMPONENTS = [
     ("J11", "Conn_1x03", "PACK B BALANCE: B-(MID) CELL3 B+(VBAT_SNS)",
      "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
      60, 58, False, {"1": "TAP_MID", "2": ("NC",), "3": "VBAT_SNS"}),
-    ("U2", "D24V5F5", "Pololu D24V5F5 #2843", "Pololu_Carriers:Pololu_D24V5F5_2843_Horizontal",
-     85, 42, False, {"SHDN": ("NC",), "VIN": "VBAT", "GND": "GND", "VOUT": "+5V"}),
+    # RECOM R-78E5.0-0.5 SIP-3 switcher (replaced the Pololu D24V5F5 module
+    # 2026-10-31 on cost; 7-28 V in covers the 4S 16.8 V peak). Multi-source:
+    # Traco TSR 1-2450 / CUI VXO7805 share the 78xx SIP-3 pinout+footprint.
+    ("U2", "VREG78", "R-78E5.0-0.5",
+     "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT",
+     85, 42, False, {"1": "VBAT", "2": "GND", "3": "+5V"}),
     ("C1", "CP", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
      115, 38, False, {"1": "VBAT", "2": "GND"}),
     ("C2", "C", "100n", FP["C"], 130, 38, False, {"1": "VBAT", "2": "GND"}),

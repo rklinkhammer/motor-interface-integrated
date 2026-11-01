@@ -62,7 +62,8 @@ PLACE = {
     # bottom: 4-terminal shunt horizontal along the bottom edge, regulator
     # above it (C7 at VOUT), CD4050 (C5 at VDD)
     "R12": (31.0, 90.5, 0),
-    "U2": (46.0, 69.0, 0),
+    "U2": (47.8, 78.0, 0),
+    "C8": (39.5, 83.0, 0),
     "C7": (59.5, 83.2, 0),
     "U4": (68.0, 74.5, 0),
     "C5": (60.0, 76.5, 0),

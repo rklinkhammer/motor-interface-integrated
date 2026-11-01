@@ -119,6 +119,14 @@ NFAULT/IPROPI readings rather than interpreting them.
   overhang against the physical module.
 - HiLetgo INA226 header pin order against the received batch; remove onboard
   shunts and I2C pull-ups on all four modules.
+- **5 V regulator substitution (2026-10-31, cost):** the Pololu D24V5F5
+  modules were replaced — motor boards use an **L7805CV linear** (TO-220,
+  12 V→5 V; encoder-only load) with C8 100 n input bypass, the monitor a
+  **RECOM R-78E5.0-0.5** SIP-3 switcher (7–28 V in covers the 16.8 V 4S
+  peak; Traco TSR 1-2450 / CUI VXO7805 are footprint-compatible alternates).
+  **Gate: verify the motor encoder's 5 V draw is ≤100 mA per board** — the
+  free-standing TO-220 is good for ≤0.7 W (+≈35 °C rise); above that, fit a
+  clip-on heatsink or revert to a SIP-3 switcher (footprint change).
 - **R12 shunt (revised 2026-10-31, current res-10.pdf reviewed):** R12 is an
   **Ohmite 13FR005E** (2-terminal, 3 W, 5 mΩ 1 %, active, well stocked). The
   part history matters: the originally specified Vishay LVR03 is EOL (2021);

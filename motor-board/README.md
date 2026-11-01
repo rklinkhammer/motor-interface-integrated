@@ -109,7 +109,7 @@ kicad-cli pcb export svg --layers F.Cu,F.SilkS,Edge.Cuts --page-size-mode 2 \
 | nFAULT | R9 10 kΩ pull-up to +3V3, routed to monitor | Active-low, open-drain from carrier |
 | Encoder | 5 V hall supply from J2; U4 CD4050BE (DIP-16, VDD=FPGA_3V3) buffers QA/QB 5 V→3.3 V | CD4050 inputs tolerate 5 V above its 3.3 V supply; alternative: validate 3.3 V sensors and delete it |
 | Spare buffer channels | U4's four unused channels route to two headers: **JP1 2×4** (odd pins = spare inputs, even pins = GND — **shunt each unused column** so CMOS inputs never float) and **JP2 1×4** (spare outputs) | Spare channels are 5 V-tolerant inputs / 3.3 V outputs like QA/QB |
-| Local power | U2 Pololu D24V5F5 #2843 12 V→5 V (carrier VDD/SLEEP, encoder, pull-ups) | Replaces the archived shared U509 |
+| Local power | U2 **L7805CV linear** 12 V→5 V, C8 100 n input bypass (replaced the Pololu D24V5F5 module 2026-10-31 on cost — at the encoder-only load a free-standing TO-220 dissipates ≤0.7 W, no heatsink, no switching noise). Carrier VDD/SLEEP are on harness +3V3, so 5 V feeds only the encoder and R6 pull-up. **Gate: verify encoder 5 V draw ≤100 mA** (ISSUES.md I6) | Replaces the archived shared U509 |
 | Bulk/bypass | C1 100 µF 25 V radial on BUS12, C7 10 µF 25 V radial on +5V; 100 n/10 n ceramic discs (C2 BUS12, C3 +5V, C4 INA226, C5 CD4050, C6 IPROPI filter) | All signal resistors are 1/4 W axial (DIN0207) |
 
 Explicitly absent (moved to monitor firmware / I2C devices / on-chip driver

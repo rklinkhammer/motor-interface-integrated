@@ -64,12 +64,12 @@ SYMS["DRV8263H_5238"] = dict(
               ("FAULT", "FAULT", -16.51, "open_collector"), ("VM", "VM", -19.05, "passive")],
         right=[("OUT1", "OUT1", 16.51, "passive"), ("OUT2", "OUT2", 13.97, "passive")]))
 
-sym("D24V5F5", 15.24, 6.35)
-SYMS["D24V5F5"] = dict(
-    ref="U", w=15.24, h=6.35,
-    pins=box_pins(left=[("SHDN", "SHDN", 3.81, "passive"), ("VIN", "VIN", 1.27, "power_in"),
-                        ("GND", "GND", -1.27, "passive"), ("VOUT", "VOUT", -3.81, "power_out")],
-                  right=[]))
+sym("VREG78", 10.16, 5.08)
+SYMS["VREG78"] = dict(
+    ref="U", w=10.16, h=5.08,
+    pins=box_pins(left=[("1", "IN", 1.27, "power_in")],
+                  right=[("3", "OUT", 1.27, "power_out")],
+                  bottom=[("2", "GND", 0.0, "passive")]))
 
 sym("INA226_HiLetgo", 10.16, 11.43)
 SYMS["INA226_HiLetgo"] = dict(
@@ -208,8 +208,12 @@ COMPONENTS = [
     ("C1", "CP", "100u 25V", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
      95, 45, False, {"1": "BUS12", "2": "GND"}),
     ("C2", "C", "100n", FP["C"], 110, 45, False, {"1": "BUS12", "2": "GND"}),
-    ("U2", "D24V5F5", "Pololu D24V5F5 #2843", "Pololu_Carriers:Pololu_D24V5F5_2843_Horizontal",
-     155, 47, False, {"SHDN": ("NC",), "VIN": "BUS12", "GND": "GND", "VOUT": "+5V"}),
+    # L7805CV linear (replaced the Pololu D24V5F5 module 2026-10-31 on
+    # cost): 12 V -> 5 V at the encoder-only load (<=100 mA gate, ISSUES.md
+    # I6) dissipates <=0.7 W free-standing TO-220, no heatsink, no EMI
+    ("U2", "VREG78", "L7805CV", "Package_TO_SOT_THT:TO-220-3_Vertical",
+     155, 47, False, {"1": "BUS12", "2": "GND", "3": "+5V"}),
+    ("C8", "C", "100n", FP["C"], 140, 45, False, {"1": "BUS12", "2": "GND"}),
     ("C7", "CP", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
      185, 45, False, {"1": "+5V", "2": "GND"}),
     ("C3", "C", "100n", FP["C"], 200, 45, False, {"1": "+3V3", "2": "GND"}),
