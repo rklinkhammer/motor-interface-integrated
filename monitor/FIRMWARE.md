@@ -12,7 +12,7 @@ dmotor/DMOTOR_CONTROL.md §6.
   and attack surface).
 - Language: C (IDF component layout). No dynamic allocation after init.
 - **Fail-safe invariant: every abnormal path must end in "all permits
-  low".** The hardware backstop (MAX705 + 74HC08 gate, ISSUES.md I10)
+  low".** The hardware backstop (MAX706R + 74HC08 gate, ISSUES.md I10)
   guarantees this even if firmware wedges — firmware must never defeat it
   (no HB from timers/PWM peripherals; see §4).
 - Boot invariant: S3 GPIOs are high-impedance at reset and the motor
@@ -30,7 +30,7 @@ dmotor/DMOTOR_CONTROL.md §6.
 | ARM | 41 | GPIO in | NO button to GND, 10 k pull-up, debounce 20 ms |
 | STOP_SENSE | 40 | GPIO in (+ISR) | **any non-solid-low sample = STOP** |
 | HALT_IN | 39 | GPIO in + ISR | FPGA request (also hardwired into U5) |
-| HB | 38 | **GPIO out, software toggled only** | feeds MAX705 WDI + Zynq |
+| HB | 38 | **GPIO out, software toggled only** | feeds MAX706R WDI + Zynq |
 | SDA/SCL | 15/16 | I2C0 master 100 kHz | 4× INA226 @ 0x40–0x43 |
 | TXD/RXD | 17/18 | UART1 | telemetry to Zynq PL, advisory only |
 | IPROPI0–3 | 4/5/6/7 | ADC1 ch3–6 | 0–2.5 V, 300 mV/A ÷ 2 |
@@ -73,9 +73,29 @@ hardware is a MAX706R (reset threshold 2.63 V for the 3.3 V rail; timeout
 verify WDI V_IH against the ESP32 output on part receipt (ISSUES I10).
 
 10 ms cycle ⇒ 50 Hz HB square wave when healthy. A hung/looping/starved
-application stops HB ⇒ MAX705 drops the hardware permit gate in ≤1.6 s and
-the Zynq qualifier (dmotor side, I7) stops PWM independently. HB must NEVER
-be produced by LEDC/MCPWM/RMT or a timer callback.
+application stops HB ⇒ the MAX706R drops the hardware permit gate within
+**2.25 s worst case** and the Zynq qualifier (dmotor side, I7) stops PWM
+independently. HB must NEVER be produced by LEDC/MCPWM/RMT or a timer
+callback.
+
+**Watchdog recovery is NOT latched (identified in review):** the MAX706R
+releases ~WDO as soon as WDI transitions resume, so a firmware recovery
+with stale-high PERMIT registers could theoretically re-enable the gate
+without a deliberate re-arm. Layered mitigation, all mandatory:
+
+1. **IDF task WDT at 500 ms (panic → chip reset)** — below the MAX706R's
+   1.12 s minimum window, so a starved `safety_cycle` resets the chip
+   (GPIOs hi-Z, RN1 pulls the gate inputs low) *before* the external
+   watchdog ever trips; the external part only matters when the chip is
+   wedged beyond the task WDT, where spontaneous recovery is implausible.
+2. Boot sequence writes permits LOW and enters `SAFE` before the first HB
+   toggle — any reset path is safe.
+3. The **Zynq PL qualifier latches HB loss until an explicit handshake**
+   (dmotor requirement, I7): even a theoretical gate re-open cannot
+   restart motion because PWM stays inhibited.
+4. **P1 bench test must include the recover-without-reset scenario**
+   end-to-end (suspend `safety_cycle`, resume it, verify no motion without
+   a deliberate ARM and Zynq handshake).
 
 ## 5. State machine (per DMOTOR_CONTROL §6)
 
@@ -113,8 +133,8 @@ I2C timeout/NACK, ADC implausibility, UART loss (advisory log only).
 ## 6. Telemetry roles (DMOTOR_CONTROL §4 note)
 
 - INA226 = **supply-side** power/energy/trends only (never winding-current
-  proof); configure conversion time + averaging explicitly (e.g. 1.1 ms ×
-  16 avg) and document the resulting alert latency.
+  proof); the operating configuration is the §4 continuous 588 µs × 4-avg
+  profile — document the resulting ALERT latency alongside it.
 - IPROPI ADC = driver current telemetry (sampled every cycle, median-of-3).
 - Battery current estimate = power conversion through the regulator
   (I_batt ≈ 12 V·ΣI_feed/(V_batt·η) + others) — coulomb count is an
@@ -137,8 +157,10 @@ I2C timeout/NACK, ADC implausibility, UART loss (advisory log only).
 - **P0 bring-up:** pin map, I2C scan, ADC calibration readout, UART echo.
   Gate: all 4 INA226s enumerate; divider readings match DMM.
 - **P1 safety core:** state machine, permits, HB gating, watchdogs.
-  Gate: kill `safety_cycle` on purpose → MAX705 drops permits ≤1.6 s
-  (hardware test); STOP bounce test per I4.
+  Gate: kill `safety_cycle` on purpose → task WDT resets the chip within
+  500 ms (primary path) and, with the task WDT disabled for the test, the
+  MAX706R drops permits within 2.25 s; include the recover-without-reset
+  scenario (§4); STOP bounce test per I4.
 - **P2 thresholds + telemetry + calibration + fault log.**
 - **P3 dmotor integration:** Zynq HB qualifier RTL (I7), HALT handshake,
   UART protocol (framed, CRC16, 10–20 Hz).

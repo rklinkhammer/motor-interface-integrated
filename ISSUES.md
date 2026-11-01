@@ -197,6 +197,15 @@ NFAULT/IPROPI readings rather than interpreting them.
   Verify body/lead fit against received parts before layout release.
 - Fab V-cut copper setback: boards use 0.5 mm copper-to-edge; confirm it
   meets the fab's V-cut requirement (commonly 0.4–0.5 mm; more for 2 oz).
+- **Fabrication package (completed 2026-11-01):** the panel gerber ZIP now
+  includes the **Cmts.User scoring gerber and FAB-NOTES.txt** (V-cut
+  coordinates, 2 oz copper, web/finish instructions) — regenerate with
+  `tools/export_panel.sh`. Earlier ZIPs omitted the V-cut layer entirely.
+- **ADC clamp margin (kept open):** the clamped ADC pin sits at 3.596 V vs
+  the 3.6 V absolute max under a 14 V divider fault — only ~4 mV nominal
+  margin. Series 10 k bounds injection to µA, but evaluate supply-off
+  behavior and diode Vf variation (possibly a dedicated clamp arrangement)
+  before closing; the sim runner asserts < 3.60 V so regressions fail.
 - **Copper weight: order the panel with 2 oz outer copper** for the motor
   boards' 2 mm current paths. The board files still carry KiCad's nominal
   1 oz stackup — copper weight is an ordering parameter, not encoded in the
@@ -302,6 +311,17 @@ precisely: hung firmware, absent/unpowered supervisor, or unpowered gate
 does NOT inhibit (narrower guarantee — but it cannot drive PWM either)**.
 The STOP chain is untouched. The same HB feeds the Zynq liveness
 qualifier (I7).
+
+**Watchdog recovery is NOT latched (third review, 2026-11-01):** ~WDO
+releases as soon as WDI transitions resume, so a theoretical
+recovery-without-reset with stale-high permit registers could re-open the
+gate. Layered mitigation (all mandatory, FIRMWARE.md §4): IDF task WDT at
+500 ms (chip reset → hi-Z → RN1 holds gate inputs low) sits below the
+MAX706R's 1.12 s minimum window; boot writes permits low before the first
+HB toggle; and the **Zynq PL qualifier latches HB loss until an explicit
+PS handshake** (DMOTOR_CONTROL §6.4) — so even a re-opened gate cannot
+restart motion. The recover-without-reset scenario is a mandatory P1
+bench test.
 
 ## Non-issues reviewed and closed
 

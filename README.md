@@ -53,6 +53,9 @@ per-board custom rules (2 mm motor/12 V track widths)
 are preserved on the panel. Gerbers + drill:
 [panel/dmotor-panel-gerbers.zip](panel/dmotor-panel-gerbers.zip);
 preview: [panel/dmotor-panel-top.svg](panel/dmotor-panel-top.svg).
+The ZIP includes the **Cmts.User scoring gerber + FAB-NOTES.txt** (V-cut
+coordinates, 2 oz copper); regenerate the package with
+`tools/export_panel.sh`.
 
 `tools/gen_bom.py` writes [bom.csv](bom.csv): 49 line items, 190 placed
 components per vehicle set, plus the off-board/plug-in items (Pololu

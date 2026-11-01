@@ -29,14 +29,14 @@ CHECKS = [
          "divider within 0.5% of 2.400 V"),
         (r"sample_droop (\S+)", lambda v: abs(v) < 0.005,
          "S/H droop < 5 mV with discharged sample cap"),
-        (r"v_fault_clamped (\S+)", lambda v: v < 3.65,
-         "clamp holds the pin near abs-max (margin gate stays open, I6)"),
+        (r"v_fault_clamped (\S+)", lambda v: v < 3.60,
+         "clamped pin below the 3.6 V absolute max (3.7 mV nominal margin; I6 gate stays open)"),
     ]),
     ("bus12_transient", [
         (r"C1=220u v_peak (\S+)", lambda v: v <= 22.5,
          "bus peak below 0.9x C1's 25 V rating"),
         (r"C1=220u E_tvs (\S+)", lambda v: v > 0.5,
-         "TVS energy large => TVS alone NOT adequate for sustained regen"),
+         "flags that the assumed-waveform energy demands waveform-specific TVS qualification (not a survival/failure verdict)"),
     ]),
 ]
 
@@ -44,6 +44,16 @@ fail = 0
 for deck, checks in CHECKS:
     r = subprocess.run(["ngspice", "-b", deck + ".cir"],
                        capture_output=True, text=True)
+    if r.returncode != 0:
+        print("=== %s ===\nFAIL: ngspice exited %d\n%s"
+              % (deck, r.returncode, r.stderr[-500:]))
+        fail += 1
+        continue
+    if "error" in r.stderr.lower():
+        print("=== %s ===\nFAIL: ngspice reported errors:\n%s"
+              % (deck, r.stderr[-500:]))
+        fail += 1
+        continue
     results = [l for l in r.stdout.splitlines() if l.startswith("RESULT")]
     print("=== %s ===" % deck)
     for l in results:

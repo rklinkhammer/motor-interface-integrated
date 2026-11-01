@@ -56,10 +56,12 @@ Non-sinking 12 V regulator (series diode), 2 µH harness, C1 (ESR modeled
 in-branch) + ceramics + P6KE16A TVS; braking returns a net 3 A for 20 ms.
 **Pass criterion is the LOWEST attached rating — C1's 25 V electrolytic
 (limit 22.5 V), not the carrier's 65 V.** Result: clamps at 17.9 V (PASS
-vs 22.5 V) but the TVS absorbs **~1.05 J for this assumed waveform** —
-far beyond a P6KE16A's 10/1000 µs single-pulse capability (≈0.6 J class);
-actual adequacy depends on the real pulse duration, waveform, temperature
-and repetition rate, which must be measured at bring-up. Bulk capacitance
+vs 22.5 V) but the TVS absorbs **~1.05 J for this assumed waveform**.
+That number is an input to part qualification, not a survival/failure
+verdict: adequacy must be judged against the selected part's pulse-power
+curve for the REAL measured waveform, duration, temperature and repetition
+rate at bring-up (a 600 W/10/1000 µs rating is not a universal joule
+limit in either direction). Bulk capacitance
 barely changes the energy (220 µF → 1.047 J, 470 µF → 1.018 J).
 Conclusion stands: TVS for short spikes only; sustained regen needs a
 sinking regulator, a dump resistor, or firmware-bounded braking.
