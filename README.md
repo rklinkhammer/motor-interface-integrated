@@ -30,6 +30,7 @@ repository: `dmotor/DMOTOR_CONTROL.md`. Read it before schematic work.
 | [monitor/](monitor/) | Central monitor/protection module: **rev A schematic + routed 3.9×3 in PCB (0 DRC violations, 0 unconnected)**, MON connections 2 per side |
 | [panel/](panel/) | **2×3 V-cut fabrication panel (208.2 × 238.7 mm): 5× motor-board (incl. 1 spare) + 1× monitor**, DRC clean, gerber zip |
 | [bom.csv](bom.csv) | Combined vehicle-set BOM: 4× motor-board + 1× monitor placed parts + off-board/plug-in items |
+| [sim/](sim/) | **ngspice decks + runner** for the simulatable gates: STOP-chain transient (I4), I2C rise (I3), ADC front end, BUS12 regen/TVS energy (I6) — results in [sim/README.md](sim/README.md) |
 | [tools/](tools/) | Workspace tools: `gen_bom.py`, `make_panel.py` (kikit) |
 | [libraries/](libraries/) | Retained footprint libraries (Pololu carrier, interface parts) |
 | `Modular.kicad_sym`, `Rails.kicad_sym` | Retained symbol libraries |

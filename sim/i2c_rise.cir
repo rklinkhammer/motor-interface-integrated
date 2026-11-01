@@ -1,0 +1,31 @@
+* I2C rise time over the MON harness star (ISSUES.md I3).
+* Standard-mode (100 kHz) limit: t_r (30->70% of VDD) <= 1000 ns.
+* Pull-up R7/R8 = 4.7k; bus capacitance swept 100/200/400/600 pF
+* (four ~0.5 m runs + four INA226 modules + ESP pin).
+V3V3 vdd 0 DC 3.3
+Rpu vdd sda 4.7k
+Cbus sda 0 100p
+* open-drain driver releasing the line at t=1us
+S1 sda 0 drv 0 SW1
+.model SW1 SW(RON=20 ROFF=1e9 VT=0.5 VH=0.1)
+Vdrv drv 0 PWL(0 1 1u 1 1.01u 0 20u 0)
+.tran 5n 20u
+.control
+foreach c 100p 200p 400p 600p
+  alter cbus $c
+  run
+  meas tran t30 WHEN v(sda)=0.99 RISE=1
+  meas tran t70 WHEN v(sda)=2.31 RISE=1
+  let tr = t70 - t30
+  echo RESULT Cbus $c trise_30_70 $&tr s
+end
+* mitigation check: 2.2k pull-up at 400 pF
+alter cbus 400p
+alter rpu 2.2k
+run
+meas tran t30b WHEN v(sda)=0.99 RISE=1
+meas tran t70b WHEN v(sda)=2.31 RISE=1
+let trb = t70b - t30b
+echo RESULT Cbus 400p Rpu 2.2k trise_30_70 $&trb s
+.endc
+.end

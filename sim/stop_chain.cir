@@ -1,0 +1,56 @@
+* STOP-chain transient (ISSUES.md I4): switch opening with permits driven.
+* Chain = one net (4x Q1 emitters + monitor 10k pull-up) grounded through
+* the NC switch. Question: how far does the node rise when the switch opens
+* (worst case: all four permits still high, B-E junctions conducting), and
+* is it above the ESP32-S3 VIH (~2.475 V) so firmware reads STOP?
+.model Q2N3904 NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259
++ ISE=6.734f IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p
++ MJC=.3085 VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p
++ ITF=.4 VTF=4 XTF=2 RB=10)
+.model SW1 SW(RON=0.05 ROFF=1e9 VT=0.5 VH=0.1)
+
+V3V3 vdd 0 DC 3.3
+V5V  v5  0 DC 5.0
+
+* per motor board k: PERMIT drive -> R7 4.7k -> base; R8 100k base->chain;
+* Q1 collector = DRVOFF (10k pull-up to 5 V), emitter = chain
+.subckt board perm ch vdd5
+R7 perm b 4.7k
+R8 b   ch 100k
+R6 vdd5 drvoff 10k
+Q1 drvoff b ch Q2N3904
+.ends
+
+Vp0 p0 0 DC 3.3
+Vp1 p1 0 DC 3.3
+Vp2 p2 0 DC 3.3
+Vp3 p3 0 DC 3.3
+X0 p0 ch v5 board
+X1 p1 ch v5 board
+X2 p2 ch v5 board
+X3 p3 ch v5 board
+
+* monitor: 10k pull-up on STOP_SENSE (same net as chain)
+R10 vdd ch 10k
+* harness capacitance, ~100 pF per run x4 + monitor
+Cch ch 0 500p
+
+* NC switch to ground, opens at 1 ms with two 50 us bounce re-closures
+Vsw swc 0 PWL(0 1 1m 1 1.001m 0 1.1m 0 1.101m 1 1.15m 1 1.151m 0
++ 1.3m 0 1.301m 1 1.33m 1 1.331m 0 5m 0)
+S1 ch 0 swc 0 SW1
+* note PWL above: swc=1 -> switch CLOSED. open intervals at 1.2-1.25m, 1.4m-
+
+.tran 1u 5m
+.control
+run
+meas tran v_bounce1 FIND v(ch) AT=1.05m
+meas tran v_final   FIND v(ch) AT=4.5m
+meas tran t_rise WHEN v(ch)=2.475 RISE=1
+let pass_final = v_final > 2.475
+print pass_final
+echo RESULT v_bounce1 $&v_bounce1 V
+echo RESULT v_final $&v_final V
+echo RESULT t_rise_to_VIH $&t_rise s
+.endc
+.end

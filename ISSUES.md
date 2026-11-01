@@ -76,7 +76,10 @@ GPIO15/16, pull-ups R7/R8) carries only the four motor-board modules — the
 earlier second-bus split became unnecessary. The harness star remains four
 runs (~200–400 pF total); at bring-up measure rise time with all boards
 connected; if marginal, fit 2.2 kΩ at R7/R8 and stay at ≤100 kHz. Keep
-SDA/SCL twisted with GND, away from motor leads.
+SDA/SCL twisted with GND, away from motor leads. **Simulated 2026-11-01
+(sim/i2c_rise.cir): 4.7 k meets the 1 µs standard-mode rise limit up to
+~250 pF; 400 pF gives 1.59 µs (violation) and the 2.2 k mitigation
+restores 0.75 µs — the bring-up measurement picks between them.**
 
 ## I4 — STOP chain semantics and transient margin — FIRMWARE (corrected 2026-10-31)
 
@@ -108,6 +111,12 @@ ignore/weakly-pull the floating NFAULTn and IPROPIn inputs of absent
 channels (same mechanism as I5). Without the shunt, STOP_SENSE floats high
 and the monitor treats the system as permanently stopped — fail-safe, but
 inoperable.
+
+**Simulated 2026-11-01 (sim/stop_chain.cir):** with all permits driven and
+the switch opening (with bounce), the chain crosses V_IH within ~1 µs and
+settles at the full 3.3 V — the 2.6 V floor below is only a µs-scale
+charging transient (the open chain has no DC sink), so detection is more
+robust than this section's original margin analysis suggested.
 
 Transient margin: during switch bounce with permits still driven, conducting
 B–E junctions can hold the node near PERMIT−V_BE ≈ 2.6 V, only ~0.13 V above
@@ -141,7 +150,12 @@ NFAULT/IPROPI readings rather than interpreting them.
   braking and STOP transients, and **verify the vehicle 12 V regulator's
   behavior when PH/EN drive/brake returns energy to the supply** (a
   non-sinking regulator pumps BUS12 up; the TVS is not automatically an
-  adequate sink for sustained returned energy).
+  adequate sink for sustained returned energy). **Simulated 2026-11-01
+  (sim/bus12_transient.cir): a 3 A / 20 ms regen event clamps at 17.9 V but
+  dumps ~1.05 J into the TVS — ≈2× a P6KE16A single-pulse rating — and C1
+  size barely matters (220 µF 1.049 J vs 470 µF 1.022 J). Sustained regen
+  therefore requires a sinking regulator, a dump resistor, or
+  firmware-bounded braking; the TVS covers short spikes only.**
 - **R5 (DIAG) must stay 9.1 kΩ 1 % — 10 k substitution analyzed and
   REJECTED (2026-10-31):** DIAG is a multi-level config pin latched at
   power-up; the resistance selects a discrete detection *window* with
