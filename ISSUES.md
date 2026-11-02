@@ -241,10 +241,14 @@ NFAULT/IPROPI readings rather than interpreting them.
   the GND return parallels both pours. **Neither copper weight qualifies
   either board for sustained 10 A** — bounding winding current is the
   carrier's job (D03b), not the copper's, and supply-side INA226 readings
-  are never proof that winding current is bounded. Margin option if
-  operation near 4 A continuous emerges at bring-up: widen the long BUS12
-  route and OUT1/OUT2 toward 3–4 mm (a 4 mm 1 oz trace ≈ the resistance of
-  today's 2 mm at 2 oz) — a generator-table change. Bring-up validation
+  are never proof that winding current is bounded. **Margin applied 2026-11-01: the
+  power paths were widened to the geometric maximum** — OUT1/OUT2 and the
+  BUS12/VIN_RAW runs at 3.5 mm (3.0 where corridors pinch), necked to
+  2.0–2.5 mm only at hard constraints (the carrier's 2.54 mm power-pad
+  column, U2's TO-220 pin pitch, the Kelvin sense-pad approach, the
+  board-edge setback on the bottom trunk). A 3.5 mm 1 oz trace ≈ 1.75 mm
+  at 2 oz; combined with the GND pours this comfortably covers the ≈3.9 A
+  ITRIP ceiling. Bring-up validation
   gates: startup, reversal, and stalled-motor shutdown thermal/voltage
   checks on the 12 V path; verify both twin power pads per carrier
   connection share current (the 2 mm netclass covers their link; check the
