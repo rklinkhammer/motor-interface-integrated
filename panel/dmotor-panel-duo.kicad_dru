@@ -1,0 +1,8 @@
+(version 1)
+
+(rule "Board_0-Motor output copper minimum"
+ (condition "A.NetName == 'Board_0-/OUT1' || A.NetName == 'Board_0-/OUT2'")
+ (constraint track_width (min 2.0mm)))
+(rule "Board_0-Motor supply copper minimum"
+ (condition "A.NetName == 'Board_0-BUS12' || A.NetName == 'Board_0-/VIN_RAW'")
+ (constraint track_width (min 2.0mm)))

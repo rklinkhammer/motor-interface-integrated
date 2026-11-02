@@ -28,7 +28,7 @@ repository: `dmotor/DMOTOR_CONTROL.md`. Read it before schematic work.
 |---|---|
 | [motor-board/](motor-board/) | Per-motor PCB: **rev A schematic (ERC/parity-clean) + routed 100×75 mm 2-layer PCB (0 DRC errors, 0 unconnected)** |
 | [monitor/](monitor/) | Central monitor/protection module: **rev A schematic + routed 100×75 mm PCB (0 DRC violations, 0 unconnected)**, MON connections 2 per side |
-| [panel/](panel/) | **2×3 V-cut fabrication panel (210 × 235 mm): 5× motor-board (incl. 1 spare) + 1× monitor**, DRC clean, gerber zip |
+| [panel/](panel/) | **Two V-cut fabrication panels, both DRC clean with gerber zips:** 2×3 vehicle set (210 × 235 mm: 5× motor incl. spare + 1× monitor) and **2×1 "duo" (210 × 85 mm: 1× motor + 1× monitor)** for small orders/replacements |
 | [bom.csv](bom.csv) | Combined vehicle-set BOM: 4× motor-board + 1× monitor placed parts + off-board/plug-in items |
 | [sim/](sim/) | **ngspice decks + runner** for the simulatable gates: STOP-chain transient (I4), I2C rise (I3), ADC front end, BUS12 regen/TVS energy (I6) — results in [sim/README.md](sim/README.md) |
 | [tools/](tools/) | Workspace tools: `gen_bom.py`, `make_panel.py` (kikit) |
@@ -44,15 +44,18 @@ and `fp-lib-table` referencing `${KIPRJMOD}/../libraries`.
 ## Fabrication panel and BOM
 
 `tools/make_panel.py` (kikit 1.8.1) builds
-[panel/dmotor-panel.kicad_pcb](panel/dmotor-panel.kicad_pcb): a **2×3 V-cut
-panel, 210 × 235 mm with 5 mm rails**, carrying one full vehicle set —
+[panel/dmotor-panel.kicad_pcb](panel/dmotor-panel.kicad_pcb): **two V-cut panels with 5 mm rails**: the 2×3
+vehicle set (210 × 235 mm), carrying one full vehicle set —
 four motor-boards plus the monitor — with a fifth motor-board filling the
 sixth cell as a spare (both designs share the 100 × 75 mm outline, so all
 V-cuts run the full panel). Panel DRC: 0 violations, 0 unconnected; the
 per-board custom rules (2 mm motor/12 V track widths)
 are preserved on the panel. Gerbers + drill:
 [panel/dmotor-panel-gerbers.zip](panel/dmotor-panel-gerbers.zip);
-preview: [panel/dmotor-panel-top.svg](panel/dmotor-panel-top.svg).
+previews: [panel/dmotor-panel-top.svg](panel/dmotor-panel-top.svg),
+[panel/dmotor-panel-duo-top.svg](panel/dmotor-panel-duo-top.svg). The **duo
+panel (dmotor-panel-duo, 210 × 85 mm: 1× motor + 1× monitor)** serves small
+orders and replacements; each panel ships its own gerber zip + FAB-NOTES.
 The ZIP includes the **Cmts.User scoring gerber + FAB-NOTES.txt** (V-cut
 coordinates, copper weight); regenerate the package with
 `tools/export_panel.sh`.

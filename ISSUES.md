@@ -292,7 +292,7 @@ NFAULT/IPROPI readings rather than interpreting them.
   100 × 75 mm (3.9 × 3 in)** to host the watchdog/HALT permit gate and
   the larger bulk/TVS provision (still under the common
   100 × 100 mm promo limit), so each design can also be ordered separately
-  at promo pricing; the uniform V-cut panel is 210 × 235 mm. The stackup
+  at promo pricing; the uniform V-cut panels are 210 × 235 mm (2×3 set) and 210 × 85 mm (2×1 duo: 1 motor + 1 monitor, for small orders). The stackup
   encodes the decided 1 oz copper (0.035 mm). Cheapest order route
   (evaluated 2026-11-01): two separate promo orders (5× motor, 5× monitor,
   HASL, 1 oz) instead of the multi-design panel — roughly $15–30 shipped
