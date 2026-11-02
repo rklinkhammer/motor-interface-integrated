@@ -242,13 +242,17 @@ NFAULT/IPROPI readings rather than interpreting them.
   either board for sustained 10 A** — bounding winding current is the
   carrier's job (D03b), not the copper's, and supply-side INA226 readings
   are never proof that winding current is bounded. **Margin applied 2026-11-01: the
-  power paths were widened to the geometric maximum** — OUT1/OUT2 and the
-  BUS12/VIN_RAW runs at 3.5 mm (3.0 where corridors pinch), necked to
-  2.0–2.5 mm only at hard constraints (the carrier's 2.54 mm power-pad
-  column, U2's TO-220 pin pitch, the Kelvin sense-pad approach, the
-  board-edge setback on the bottom trunk). A 3.5 mm 1 oz trace ≈ 1.75 mm
-  at 2 oz; combined with the GND pours this comfortably covers the ≈3.9 A
-  ITRIP ceiling. Bring-up validation
+  power paths were widened to the geometric maximum.** The carrier's power
+  connections are adjacent same-net PAD PAIRS (VIN×2/OUT1×2/OUT2×2,
+  2.54 mm pitch), so each trace arrives on the pair centerline as a
+  **4.3 mm** stadium lapping both pads at once (the old 2.0 mm in-column
+  necks are gone, and both pins of every power connection share current
+  symmetrically — closing the 'use both power pins' review item). Runs:
+  OUT1/OUT2 3.5 mm, BUS12/VIN_RAW 3.0–3.5 mm; remaining necks only at
+  hard constraints (2.4 beside U2's TO-220 pins, 2.5 on the edge-pinched
+  bottom trunk, 2.0 at the C2 tie and the Kelvin sense-pad approach).
+  A 3.5 mm 1 oz trace ≈ 1.75 mm at 2 oz; with the GND pours this
+  comfortably covers the ≈3.9 A ITRIP ceiling. Bring-up validation
   gates: startup, reversal, and stalled-motor shutdown thermal/voltage
   checks on the 12 V path; verify both twin power pads per carrier
   connection share current (the 2 mm netclass covers their link; check the

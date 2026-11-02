@@ -32,36 +32,33 @@ X0, Y0, X1, Y1 = 20.0, 20.0, 120.0, 95.0
 # the 13FPR005E's dedicated Kelvin leads and are left to the autorouter.
 # (net, layer, width, [(x, y), ...])
 PREROUTES = [
-    # Widths maximized 2026-11-01 subject to DRC: mid-runs 3.0-3.5 mm.
-    # Hard limits found: fat segments must start OUTSIDE the carrier power
-    # column (round end caps reach the 2.54 mm-pitch neighbors), the bottom
-    # trunk is pinched between U4's pin row (y 90.78) and the 0.5 mm board
-    # edge setback (y <= 94.5), and the J1->R12 feed passes C2's pads.
-    # The .kicad_dru 2.0 minimum stays as the floor.
-    ("/OUT1", "F.Cu", 2.0, [(40.55, 48.03), (40.55, 45.49), (38.0, 45.49),
-                            (36.5, 44.0), (36.5, 43.0)]),
+    # Widths maximized 2026-11-01. The carrier's power connections are PAD
+    # PAIRS (VIN x2 / OUT1 x2 / OUT2 x2, 2.54 mm pitch, same net): each
+    # trace arrives on the PAIR CENTERLINE spanning both pads at once
+    # (4.3 mm wide - the nearest different-net pad is then 2.54+1.27 mm
+    # away), which removes the old 2.0 mm necks inside the column entirely.
+    # Remaining necks: 2.4 beside U2's TO-220 pins, 2.5 on the edge-pinched
+    # bottom trunk, 2.0 only at the C2 tie and the Kelvin-sense approach.
+    ("/OUT1", "F.Cu", 4.3, [(40.55, 46.76), (39.2, 46.76)]),
+    ("/OUT1", "F.Cu", 3.0, [(39.2, 46.76), (36.5, 43.0)]),
     ("/OUT1", "F.Cu", 3.5, [(36.5, 43.0), (36.5, 33.5),
                             (35.0, 33.4), (26.5, 33.4)]),
-    ("/OUT2", "B.Cu", 2.0, [(40.55, 42.95), (40.55, 40.41), (37.5, 40.41)]),
-    ("/OUT2", "B.Cu", 3.5, [(37.5, 40.41), (34.17, 38.48), (26.5, 38.48)]),
+    ("/OUT2", "B.Cu", 4.3, [(40.55, 41.68), (39.0, 41.68)]),
+    ("/OUT2", "B.Cu", 3.5, [(39.0, 41.68), (34.17, 38.48), (26.5, 38.48)]),
     # 12 V input from J1 down to the shunt current-in pad (R12.1)
     ("/VIN_RAW", "F.Cu", 3.0, [(29.5, 67.5), (34.5, 72.5), (34.5, 87.5)]),
-    # necked at the shunt pad so the co-located SNS_HI net-tie sense pad
-    # stays reachable for the autorouter
     ("/VIN_RAW", "F.Cu", 2.0, [(34.5, 87.5), (34.5, 89.3), (33.3, 90.5)]),
-    # BUS12 trunk from the shunt current-out pad (R12.4): B.Cu across to C1,
-    # then the F.Cu runs to C2 and the carrier VIN pads
+    # BUS12 trunk: shunt -> C1 -> carrier VIN pair + C2
     ("BUS12", "B.Cu", 3.5, [(66.60, 90.5), (66.60, 88.0), (44.0, 88.0),
                             (39.5, 83.5), (39.5, 72.8), (39.2, 72.5)]),
     ("BUS12", "B.Cu", 2.5, [(66.60, 90.5), (67.8, 91.9), (67.8, 93.2),
                             (99.0, 93.2), (101.0, 91.2), (101.0, 75.0)]),
-    # necked beside U2's GND pin (2.54 mm pitch TO-220)
     ("BUS12", "B.Cu", 2.4, [(101.0, 75.0), (101.0, 70.0)]),
     ("BUS12", "B.Cu", 2.4, [(101.0, 70.0), (101.0, 64.0), (99.0, 62.0)]),
     ("BUS12", "B.Cu", 3.5, [(45.0, 88.0), (45.0, 84.0)]),
-    ("BUS12", "F.Cu", 3.5, [(39.2, 72.5), (38.2, 71.5), (38.2, 56.0)]),
-    ("BUS12", "F.Cu", 2.0, [(38.2, 56.0), (38.2, 52.0), (35.65, 52.0)]),
-    ("BUS12", "F.Cu", 2.0, [(38.2, 54.5), (40.55, 53.11), (40.55, 50.57)]),
+    ("BUS12", "F.Cu", 4.3, [(40.55, 51.84), (37.5, 51.84)]),
+    ("BUS12", "F.Cu", 2.0, [(37.5, 51.84), (35.65, 52.0)]),
+    ("BUS12", "F.Cu", 3.5, [(37.5, 51.84), (37.5, 70.5), (39.2, 72.5)]),
 ]
 # layer-transition vias for the pre-routes: (net, (x, y), diameter, drill).
 # None needed: the power trunk changes layers only through THT pads.

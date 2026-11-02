@@ -40,10 +40,12 @@ including the silkscreen checks).
 [Top](exports/motor-board-top.svg) · [Bottom](exports/motor-board-bottom.svg)
 previews. Placement by `tools/gen_pcb.py` (table + bbox collision checker),
 routing by `tools/route_board.py`, silkscreen by `tools/silkscreen_pass.py`
-(power paths widened to the DRC-constrained maximum 2026-11-01 — 3.5/3.0 mm
-mid-runs, 2.0–2.5 mm necks only at pad columns and the edge-pinched trunk):
+(power paths widened to the DRC-constrained maximum 2026-11-01 — carrier
+power pads engaged as pairs via 4.3 mm centerline endpoints, 3.5/3.0 mm
+mid-runs, necks only at U2's pins, the edge-pinched trunk, C2 and the
+Kelvin sense approach):
 
-1. `route_board.py preroute` — hand-routed, **locked** power paths (3.5/3.0 mm, necked at pads):
+1. `route_board.py preroute` — hand-routed, **locked** power paths (4.3 mm pair-centerline endpoints at the carrier, 3.5/3.0 mm runs):
    J1→R12→carrier VIN (+U2 feed) and carrier OUT1/OUT2→J2. The INA226 sense
    lines (SNS_HI/SNS_LO) start on the shunt footprint's net-tie Kelvin
    sense pads and route as ordinary signal nets (the former `SENSE_TAPS`
