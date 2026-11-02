@@ -73,9 +73,10 @@ PART_INFO = {
     "DNP: P6KE16A TVS (char.)":
         ("400 W TVS, Vrwm 13.6 V; DNP until transient characterization (I6)",
          "Littelfuse / STMicro / Vishay P6KE16A", _DK + "P6KE16A"),
-    "MAX706RCPA+": ("DIP-8 supervisor, 2.63 V threshold (3.3 V rail), WDT 1.6 s typ / 2.25 s max; VERIFY pinout+WDI VIH on receipt (I10)",
-                    "Analog Devices MAX706RCPA+ (alt: ADM706RANZ)",
-                    _DK + "MAX706RCPA%2B"),
+    "MAX706RCPA+": ("DIP-8 supervisor, 2.63 V threshold (3.3 V rail), WDT 1.6 s typ / 2.25 s max; VERIFY pinout+WDI VIH on receipt (I10). "
+                    "LIFECYCLE: MAX706RCPA+ is OBSOLETE (builder has stock); ACTIVE pin-compatible drop-in = ADM706RANZ (PDIP-8, same threshold/WDT)",
+                    "MAX706RCPA+ (obsolete, from stock) / ADM706RANZ (active)",
+                    _DK + "ADM706RANZ"),
     "4x100k bussed (4605X-101-104LF)": ("SIP-5 bussed array, pin 1 common",
                                         "Bourns 4605X-101-104LF",
                                         _DK + "4605X-101-104LF"),

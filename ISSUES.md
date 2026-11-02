@@ -325,9 +325,14 @@ gates. **Corrected 2026-11-01 after second review, which caught two real
 bugs:** (1) the first symbol swapped the supervisor's pins 7/8 (7 is
 ~RESET, 8 is ~WDO), leaving the watchdog output unconnected; (2) the
 MAX705's 4.65 V reset threshold would have held the watchdog cleared
-forever on a 3.3 V rail. **U3 is now a MAX706R (2.63 V threshold,
-alternate ADM706RANZ); gate: verify pinout, lifecycle and WDI V_IH against
-the received part.** Timeout is 1.6 s typical, **2.25 s worst case** — the
+forever on a 3.3 V rail. **U3 is now a MAX706R (2.63 V threshold).
+LIFECYCLE (2026-11-01): the DIP MAX706RCPA+ is OBSOLETE — the builder has
+stock for rev A; the ACTIVE pin-compatible drop-in for production/future
+builds is the ADM706RANZ (PDIP-8, 2.63 V, 1.6 s WDT, DigiKey-stocked).
+Gate: verify pinout and WDI V_IH against whichever part is actually
+received — obsolete-stock sourcing raises the counterfeit/remarked risk,
+so bench-check the watchdog timeout and reset threshold on at least one
+unit before soldering.** Timeout is 1.6 s typical, **2.25 s worst case** — the
 guaranteed bound. Topology: ENABLE is **default-low** (R19 100 k
 pulldown), driven high only by a healthy ~WDO through series R18 10 k; Q2
 (FPGA HALT, R16/R17) sinks it unconditionally; RN1 (4×100 k bussed SIP)
