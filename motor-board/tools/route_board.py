@@ -63,6 +63,18 @@ PREROUTES = [
 # layer-transition vias for the pre-routes: (net, (x, y), diameter, drill).
 # None needed: the power trunk changes layers only through THT pads.
 PREVIAS = []
+# Solid copper zones at the shunt terminals (2026-11-01): each zone subsumes
+# its current pad (the square '+' pad included) and merges the trace end
+# caps into one area, while the zone filler automatically keeps Power-class
+# clearance around the co-located net-tie Kelvin sense pads - the reason
+# the trace entries previously had to neck down. Higher priority than the
+# GND pours. (net, layer, [(x, y), ...])
+POWER_ZONES = [
+    ("/VIN_RAW", "F.Cu", [(31.5, 85.5), (36.2, 85.5), (36.2, 93.5),
+                          (31.5, 93.5)]),
+    ("BUS12", "B.Cu", [(62.5, 85.5), (68.6, 85.5), (68.6, 93.5),
+                       (62.5, 93.5)]),
+]
 
 
 def mm(v):
@@ -160,6 +172,22 @@ def import_and_finish():
             for pad in fp.Pads():
                 if pad.GetNetname() == "GND":
                     pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    layer_ids = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu}
+    nets = b.GetNetsByName()
+    for netname, lname, pts in POWER_ZONES:
+        z = pcbnew.ZONE(b)
+        z.SetLayer(layer_ids[lname])
+        z.SetNet(nets[netname])
+        chain = pcbnew.SHAPE_LINE_CHAIN()
+        for x, y in pts:
+            chain.Append(pcbnew.VECTOR2I(mm(x), mm(y)))
+        chain.SetClosed(True)
+        z.Outline().AddOutline(chain)
+        z.SetAssignedPriority(2)
+        z.SetLocalClearance(mm(0.3))
+        z.SetMinThickness(mm(0.25))
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+        b.Add(z)
     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         z = pcbnew.ZONE(b)
         z.SetLayer(layer)

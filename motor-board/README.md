@@ -41,9 +41,9 @@ including the silkscreen checks).
 previews. Placement by `tools/gen_pcb.py` (table + bbox collision checker),
 routing by `tools/route_board.py`, silkscreen by `tools/silkscreen_pass.py`
 (power paths widened to the DRC-constrained maximum 2026-11-01 — carrier
-power pads engaged as pairs via 4.3 mm centerline endpoints, 3.5/3.0 mm
-mid-runs, necks only at U2's pins, the edge-pinched trunk, C2 and the
-Kelvin sense approach):
+power pads engaged as pairs via 4.3 mm centerline endpoints, shunt
+terminals as solid copper zones subsuming the pads, 3.5/3.0 mm mid-runs,
+necks only at U2's pins, the edge-pinched trunk and C2):
 
 1. `route_board.py preroute` — hand-routed, **locked** power paths (4.3 mm pair-centerline endpoints at the carrier, 3.5/3.0 mm runs):
    J1→R12→carrier VIN (+U2 feed) and carrier OUT1/OUT2→J2. The INA226 sense

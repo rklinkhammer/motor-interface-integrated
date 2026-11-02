@@ -248,9 +248,13 @@ NFAULT/IPROPI readings rather than interpreting them.
   **4.3 mm** stadium lapping both pads at once (the old 2.0 mm in-column
   necks are gone, and both pins of every power connection share current
   symmetrically — closing the 'use both power pins' review item). Runs:
-  OUT1/OUT2 3.5 mm, BUS12/VIN_RAW 3.0–3.5 mm; remaining necks only at
-  hard constraints (2.4 beside U2's TO-220 pins, 2.5 on the edge-pinched
-  bottom trunk, 2.0 at the C2 tie and the Kelvin sense-pad approach).
+  OUT1/OUT2 3.5 mm, BUS12/VIN_RAW 3.0–3.5 mm; the shunt terminals are
+  **solid copper zones** (priority above the GND pours) that subsume the
+  current pads and merge the trace end caps — the zone filler keeps
+  Power-class clearance around the co-located Kelvin sense pads
+  automatically, so the former 2.0 mm sense-approach neck is gone too.
+  Remaining necks only at hard constraints (2.4 beside U2's TO-220 pins,
+  2.5 on the edge-pinched bottom trunk, 2.0 at the C2 tie).
   A 3.5 mm 1 oz trace ≈ 1.75 mm at 2 oz; with the GND pours this
   comfortably covers the ≈3.9 A ITRIP ceiling. Bring-up validation
   gates: startup, reversal, and stalled-motor shutdown thermal/voltage
