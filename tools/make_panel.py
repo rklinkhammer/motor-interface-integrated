@@ -48,7 +48,7 @@ def main():
     for j in range(4):               # horizontal cuts
         panel.addVCutH(panelize.fromMm(Y0 + j * H))
     panel.save()
-    # kikit writes its own setup; copy the 2 oz stackup from the source board
+    # kikit writes its own setup; copy the stackup from the source board
     src = open(os.path.join(HERE, "motor-board", "motor-board.kicad_pcb")).read()
     i = src.find("(stackup")
     if i >= 0:
@@ -76,8 +76,10 @@ def main():
             "Panel: %.1f x %.1f mm overall, 2-layer FR4 1.6 mm. 6 boards\n"
             "(5x motor-board + 1x monitor), each %.2f x %.1f mm, 2 x 3 grid,\n"
             "%.0f mm rails.\n\n"
-            "COPPER WEIGHT: 2 oz (70 um) outer copper BOTH layers (encoded in\n"
-            "the stackup) - required for the 2 mm high-current tracks.\n\n"
+            "COPPER WEIGHT: 1 oz (35 um) standard, both layers (decision\n"
+            "2026-11-01: adequate for the real load profile - 0.5-1 A running,\n"
+            "2.3-2.6 A brief stalls, ~3.9 A ITRIP ceiling after calibration.\n"
+            "NOT qualified for sustained 10 A at any copper weight).\n\n"
             "V-CUT / SCORING (annotated on the Cmts.User gerber in this ZIP):\n"
             "straight through-cuts across the full panel, scored both sides,\n"
             "remaining web ~1/3 of thickness. Coordinates from the panel's\n"

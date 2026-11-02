@@ -5,8 +5,10 @@ Panel: 210.0 x 235.0 mm overall, 2-layer FR4 1.6 mm. 6 boards
 (5x motor-board + 1x monitor), each 100.00 x 75.0 mm, 2 x 3 grid,
 5 mm rails.
 
-COPPER WEIGHT: 2 oz (70 um) outer copper BOTH layers (encoded in
-the stackup) - required for the 2 mm high-current tracks.
+COPPER WEIGHT: 1 oz (35 um) standard, both layers (decision
+2026-11-01: adequate for the real load profile - 0.5-1 A running,
+2.3-2.6 A brief stalls, ~3.9 A ITRIP ceiling after calibration.
+NOT qualified for sustained 10 A at any copper weight).
 
 V-CUT / SCORING (annotated on the Cmts.User gerber in this ZIP):
 straight through-cuts across the full panel, scored both sides,

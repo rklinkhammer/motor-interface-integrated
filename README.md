@@ -54,7 +54,7 @@ are preserved on the panel. Gerbers + drill:
 [panel/dmotor-panel-gerbers.zip](panel/dmotor-panel-gerbers.zip);
 preview: [panel/dmotor-panel-top.svg](panel/dmotor-panel-top.svg).
 The ZIP includes the **Cmts.User scoring gerber + FAB-NOTES.txt** (V-cut
-coordinates, 2 oz copper); regenerate the package with
+coordinates, copper weight); regenerate the package with
 `tools/export_panel.sh`.
 
 `tools/gen_bom.py` writes [bom.csv](bom.csv): 49 line items, 190 placed
@@ -70,7 +70,8 @@ appropriate).
 **This is a prototype panel, not a released fabrication package.** Before
 ordering: verify the ESP32-S3-DevKitC-1 socket-row spacing/revision and the
 HiLetgo module pin order against physical parts, confirm the fab's
-stackup/drill and V-cut capabilities, and **order 2 oz outer copper** (the
+stackup/drill and V-cut capabilities (copper: **1 oz standard** — decided
+2026-11-01 for the real load profile; NOT qualified for sustained 10 A) (the
 files carry KiCad's nominal 1 oz stackup; copper weight is an ordering
 parameter). Each board fits the common 100 × 100 mm promotional pricing size
 (100 × 75 mm), so the designs can also be ordered separately at promo

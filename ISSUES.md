@@ -201,10 +201,10 @@ NFAULT/IPROPI readings rather than interpreting them.
   feeding SNS_HI/SNS_LO to the INA226 (no copper-stub bias, no extra TCR).
   Verify body/lead fit against received parts before layout release.
 - Fab V-cut copper setback: boards use 0.5 mm copper-to-edge; confirm it
-  meets the fab's V-cut requirement (commonly 0.4–0.5 mm; more for 2 oz).
+  meets the fab's V-cut requirement (commonly 0.4–0.5 mm at 1 oz).
 - **Fabrication package (completed 2026-11-01):** the panel gerber ZIP now
   includes the **Cmts.User scoring gerber and FAB-NOTES.txt** (V-cut
-  coordinates, 2 oz copper, web/finish instructions) — regenerate with
+  coordinates, copper weight, web/finish instructions) — regenerate with
   `tools/export_panel.sh`. Earlier ZIPs omitted the V-cut layer entirely.
 - **ADC fault protection (positive case RESOLVED by re-ratio 2026-11-01;
   residuals below):** worst-case analysis of the old 750k/300k midpoint
@@ -234,10 +234,21 @@ NFAULT/IPROPI readings rather than interpreting them.
   depends on real load and leakage paths and an unloaded rail can
   accumulate charge — **measure the floating rail voltage and verify
   clean power-up from this state at bring-up** before closing.
-- **Copper weight: order the panel with 2 oz outer copper** for the motor
-  boards' 2 mm current paths. The board files still carry KiCad's nominal
-  1 oz stackup — copper weight is an ordering parameter, not encoded in the
-  gerbers; record it on the fab order.
+- **Copper weight — DECIDED 2026-11-01: 1 oz (standard), 2 oz requirement
+  withdrawn.** Rationale: the real load profile is 0.5–1 A running with
+  brief 2.3–2.6 A stalls, and after D03b the ITRIP ceiling is ≈3.9 A; a
+  2 mm external 1 oz trace carries ~5–6 A at 10 °C rise (IPC-2221), and
+  the GND return parallels both pours. **Neither copper weight qualifies
+  either board for sustained 10 A** — bounding winding current is the
+  carrier's job (D03b), not the copper's, and supply-side INA226 readings
+  are never proof that winding current is bounded. Margin option if
+  operation near 4 A continuous emerges at bring-up: widen the long BUS12
+  route and OUT1/OUT2 toward 3–4 mm (a 4 mm 1 oz trace ≈ the resistance of
+  today's 2 mm at 2 oz) — a generator-table change. Bring-up validation
+  gates: startup, reversal, and stalled-motor shutdown thermal/voltage
+  checks on the 12 V path; verify both twin power pads per carrier
+  connection share current (the 2 mm netclass covers their link; check the
+  pour spokes at J1/J2 for ground bottlenecks).
 - **D03b (dmotor) is a release gate — hardware provision added
   2026-10-31, upgraded to a calibratable trimmer network:** the motor board
   routes the carrier's ITRIP pin through **RV1 (100 kΩ 25-turn 3296W
@@ -269,9 +280,12 @@ NFAULT/IPROPI readings rather than interpreting them.
   100 × 75 mm (3.9 × 3 in)** to host the watchdog/HALT permit gate and
   the larger bulk/TVS provision (still under the common
   100 × 100 mm promo limit), so each design can also be ordered separately
-  at promo pricing; the uniform V-cut panel is 210 × 235 mm. The 2 oz
-  copper intent is now encoded in the board and panel stackups (0.07 mm),
-  not just as an ordering note.
+  at promo pricing; the uniform V-cut panel is 210 × 235 mm. The stackup
+  encodes the decided 1 oz copper (0.035 mm). Cheapest order route
+  (evaluated 2026-11-01): two separate promo orders (5× motor, 5× monitor,
+  HASL, 1 oz) instead of the multi-design panel — roughly $15–30 shipped
+  vs $60–100+; the panel remains available when single-piece handling is
+  worth the premium.
 
 ## I7 — Companion work not in this repo — OPEN (dmotor side)
 
