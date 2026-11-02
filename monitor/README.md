@@ -114,6 +114,12 @@ pull-downs keep every PERMIT inactive (coast) until firmware deliberately
 drives them. HB stops on any reset, brownout or hang. The monitor can only
 assert protection; it is never in an enable path (DMOTOR_CONTROL §6).
 
+
+Mounting: 4× M4 clearance holes (4.3 mm) centered on the **goBILDA 8 mm
+grid** — hole-to-hole spans **88 × 64 mm** (11 × 8 grid units), identical
+on both boards (converted from M3 2026-11-01; verify against the actual
+goBILDA channel/plate before final assembly).
+
 ## Verification gates
 
 1. DevKitC-1 footprint row spacing / USB overhang against the physical module.

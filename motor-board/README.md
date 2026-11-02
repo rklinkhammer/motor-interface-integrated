@@ -149,3 +149,8 @@ the archived design's 2 mm minimum width rule at layout.
    transfers; discrete bands, not continuous; target chosen for the
    2.3–2.6 A stall motors) measuring at TP1/TP2; it is the primary
    microsecond-scale current protection, not the INA226 or firmware.
+
+Mounting: 4× M4 clearance holes (4.3 mm) centered on the **goBILDA 8 mm
+grid** — hole-to-hole spans **88 × 64 mm** (11 × 8 grid units), identical
+on both boards (converted from M3 2026-11-01; verify against the actual
+goBILDA channel/plate before final assembly).

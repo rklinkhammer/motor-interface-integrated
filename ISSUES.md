@@ -139,6 +139,9 @@ NFAULT/IPROPI readings rather than interpreting them.
 
 - ESP32-S3-DevKitC-1 socket-row spacing (22.86 mm assumed) and USB-end
   overhang against the physical module.
+- Mounting holes converted to M4 on the goBILDA 8 mm grid (spans 88 × 64
+  mm, 2026-11-01): verify against the actual goBILDA channel/plate,
+  including screw-head clearance under the elevated DevKit module corner.
 - HiLetgo INA226 header pin order against the received batch; remove onboard
   shunts and I2C pull-ups on all four modules.
 - **Carrier bulk capacitance (added 2026-11-01, from the carrier

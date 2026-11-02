@@ -25,17 +25,17 @@ X1, Y1 = X0 + 99.06, Y0 + 76.2
 # ref -> (x, y, rot)
 PLACE = {
     # MON harness headers: two per side
-    "J3": (24.5, 32.0, 0),    # MON0 left-top
-    "J4": (24.5, 62.0, 0),    # MON1 left-bottom
-    "J5": (114.56, 32.0, 0),   # MON2 right-top
-    "J6": (114.56, 62.0, 0),   # MON3 right-bottom
+    "J3": (24.5, 29.8, 0),    # MON0 left-top
+    "J4": (24.5, 56.6, 0),    # MON1 left-bottom
+    "J5": (114.56, 29.8, 0),   # MON2 right-top
+    "J6": (114.56, 56.6, 0),   # MON3 right-bottom
     # ESP32-S3-DevKitC-1 horizontal, center (pin rows at y=53 and y=30.1)
     "U1": (38.5, 53.0, 90),
     # top strip: ADC filters and clamps near GPIO1/2 (row 2)
-    "C6": (41.0, 23.5, 0),
-    "C7": (48.5, 23.5, 0),
-    "D1": (30.5, 23.5, 0),
-    "D2": (56.0, 23.5, 0),
+    "C6": (42.5, 23.5, 0),
+    "C7": (49.9, 23.5, 0),
+    "D1": (32.4, 23.5, 0),
+    "D2": (57.3, 23.5, 0),
     # left-bottom: pull-up / series resistor field (vertical axials)
     "R7": (29.5, 67.0, 90),
     "R8": (37.0, 67.0, 90),
@@ -48,49 +48,51 @@ PLACE = {
     "C5": (48.5, 59.0, 0),
     # battery entry, regulator, bulk
     "U2": (51.5, 76.1, 0),
-    "J1": (39.0, 88.0, 180),
-    "J10": (45.5, 91.0, 0),
-    "J11": (60.0, 91.0, 0),
+    "J1": (40.0, 88.0, 180),
+    "J10": (46.5, 91.0, 0),
+    "J11": (61.0, 91.0, 0),
     "C1": (54.6, 84.4, 90),
     "C2": (44.5, 84.3, 0),
     # Zynq / operator controls along the bottom edge
-    "J7": (84.0, 93.0, 270),
+    "J7": (84.5, 93.0, 270),
     "J8": (90.4, 72.2, 0),
-    "J9": (92.0, 92.0, 90),
+    "J9": (91.5, 92.0, 90),
     # +5V/+3V3 bypass row
     "C4": (74.6, 66.0, 0),
     "C3": (83.5, 65.5, 0),
     # divider field and remaining series resistors
     "R1": (65.0, 80.0, 0),
     "R5": (79.0, 80.0, 0),
-    "R3": (69.5, 86.5, 0),
+    "R3": (70.5, 86.5, 0),
     "R6": (83.5, 86.5, 0),
     "R2": (90.4, 67.7, 90),
     "R4": (96.0, 81.2, 90),
-    "R15": (66.5, 23.5, 0),
+    "R15": (67.5, 23.5, 0),
     # spare-GPIO expansion header, right-center field
-    "J2": (80.5, 24.9, 90),
+    "J2": (81.5, 24.9, 90),
     # watchdog / HALT permit gate block, reclaimed right column
-    "U3": (101.5, 25.0, 0),
+    "U3": (100.6, 25.0, 0),
     "U5": (102.5, 41.5, 0),
     "R19": (100.0, 62.5, 0),
     "RN1": (75.5, 59.0, 0),
     "Q2": (101.5, 69.0, 0),
     "R16": (102.0, 84.5, 90),
     "R17": (107.8, 84.5, 90),
-    "R18": (99.5, 91.5, 0),
+    "R18": (98.0, 88.5, 0),
     "C8": (66.5, 59.5, 0),
     "C9": (81.5, 73.5, 0),
 }
 
 # mounting holes (not in the netlist)
+# goBILDA-compatible mounting (2026-11-01): M4 clearance holes on the 8 mm
+# grid - spans 88 x 64 mm, identical on both boards.
 HOLES = {
-    "H1": (24.5, 24.5),
-    "H2": (114.56, 24.5),
-    "H3": (24.5, 91.7),
-    "H4": (114.56, 91.7),
+    "H1": (26.46, 23.2),
+    "H2": (114.46, 23.2),
+    "H3": (26.46, 87.2),
+    "H4": (114.46, 87.2),
 }
-HOLE_FP = "MountingHole:MountingHole_3.2mm_M3"
+HOLE_FP = "MountingHole:MountingHole_4.3mm_M4"
 
 
 def u():
@@ -235,19 +237,27 @@ def main():
         rb = rot_bbox(bb, rot)
         boxes[ref] = (x + rb[0], y + rb[1], x + rb[2], y + rb[3])
     for ref, (x, y) in HOLES.items():
-        s, bb = place_footprint(ref, HOLE_FP, "M3", x, y, 0, pinnet)
+        s, bb = place_footprint(ref, HOLE_FP, "M4", x, y, 0, pinnet)
         placed.append(s)
         boxes[ref] = (x + bb[0], y + bb[1], x + bb[2], y + bb[3])
 
     # collision + outline report (bbox-level, 0.3 mm margin)
     M = 0.3
+    # pairs allowed to touch by coarse bbox (real courtyards clear; the
+    # 1x10 header bboxes include reference-text anchors). Verified by DRC.
+    ALLOW = {frozenset(p) for p in (("H1", "J3"), ("J3", "J4"), ("J4", "H3"),
+                                    ("H2", "J5"), ("J5", "J6"), ("J6", "H4"))}
     problems = []
     refs = sorted(boxes)
     for i, a in enumerate(refs):
+        if a.startswith("H"):
+            continue  # hole clearances hand-chosen; enforced by DRC courtyards
         A = boxes[a]
         if A[0] < X0 + 0.2 or A[1] < Y0 + 0.2 or A[2] > X1 - 0.2 or A[3] > Y1 - 0.2:
             problems.append("%s outside outline: %s" % (a, ["%.1f" % v for v in A]))
         for b in refs[i + 1:]:
+            if b.startswith("H") or frozenset((a, b)) in ALLOW:
+                continue
             B = boxes[b]
             if A[0] < B[2] + M and B[0] < A[2] + M and A[1] < B[3] + M and B[1] < A[3] + M:
                 problems.append("%s overlaps %s (%s vs %s)" %

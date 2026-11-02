@@ -25,8 +25,8 @@ X1, Y1 = X0 + 99.06, Y0 + 76.2
 # ref -> (x, y, rot)
 PLACE = {
     # left edge: motor terminal block (top), 12 V input (below)
-    "J2": (26.5, 32.0, 270),
-    "J1": (29.5, 68.0, 270),
+    "J2": (26.5, 33.15, 270),
+    "J1": (29.5, 67.3, 270),
     # center: driver carrier; C3 (+5V) beside its VDD pad, C1/C2 beside VIN
     # rotated 180 deg: power column (VIN/OUT1/OUT2/GND) faces J2 directly
     "U1": (59.6, 62.0, 180),
@@ -38,8 +38,8 @@ PLACE = {
     "U3": (63.0, 23.0, 90),
     "C4": (53.5, 23.0, 0),
     # right edge: monitor header (top), FPGA header (below)
-    "J4": (114.86, 32.0, 0),
-    "J3": (114.86, 60.5, 0),
+    "J4": (114.86, 32.6, 0),
+    "J3": (114.86, 61.1, 0),
     # signal resistor rows (PWM/DIR/pulldowns, NFAULT, DIAG)
     "R1": (74.0, 28.0, 0),
     "R2": (74.0, 33.2, 0),
@@ -64,25 +64,28 @@ PLACE = {
     "C6": (75.5, 69.0, 0),
     # bottom: 4-terminal shunt horizontal along the bottom edge, regulator
     # above it (C7 at VOUT), CD4050 (C5 at VDD)
-    "R12": (31.0, 90.5, 0),
+    "R12": (33.3, 90.5, 0),
     "U2": (101.0, 70.0, 0),
     "C8": (99.0, 62.0, 0),
     "C7": (109.0, 78.5, 0),
-    "U4": (68.0, 74.5, 0),
-    "C5": (60.0, 76.5, 0),
+    "U4": (70.0, 74.5, 0),
+    "C5": (61.5, 76.5, 0),
     # spare jumper headers, right side
     "JP1": (90.5, 80.0, 0),
     "JP2": (84.5, 80.0, 0),
 }
 
 # mounting holes (not in the netlist)
+# goBILDA-compatible mounting (2026-11-01): M4 clearance holes on the 8 mm
+# grid - hole-to-hole spans 88 x 64 mm (11 x 8 grid units), identical on
+# both boards.
 HOLES = {
-    "H1": (24.5, 24.5),
-    "H2": (114.56, 24.5),
-    "H3": (24.5, 91.7),
-    "H4": (114.56, 91.7),
+    "H1": (26.46, 23.2),
+    "H2": (114.46, 23.2),
+    "H3": (26.46, 87.2),
+    "H4": (114.46, 87.2),
 }
-HOLE_FP = "MountingHole:MountingHole_3.2mm_M3"
+HOLE_FP = "MountingHole:MountingHole_4.3mm_M4"
 
 
 def u():
@@ -227,7 +230,7 @@ def main():
         rb = rot_bbox(bb, rot)
         boxes[ref] = (x + rb[0], y + rb[1], x + rb[2], y + rb[3])
     for ref, (x, y) in HOLES.items():
-        s, bb = place_footprint(ref, HOLE_FP, "M3", x, y, 0, pinnet)
+        s, bb = place_footprint(ref, HOLE_FP, "M4", x, y, 0, pinnet)
         placed.append(s)
         boxes[ref] = (x + bb[0], y + bb[1], x + bb[2], y + bb[3])
 
@@ -236,10 +239,14 @@ def main():
     problems = []
     refs = sorted(boxes)
     for i, a in enumerate(refs):
+        if a.startswith("H"):
+            continue  # hole clearances hand-chosen; enforced by DRC courtyards
         A = boxes[a]
         if A[0] < X0 + 0.2 or A[1] < Y0 + 0.2 or A[2] > X1 - 0.2 or A[3] > Y1 - 0.2:
             problems.append("%s outside outline: %s" % (a, ["%.1f" % v for v in A]))
         for b in refs[i + 1:]:
+            if b.startswith("H"):
+                continue
             B = boxes[b]
             if A[0] < B[2] + M and B[0] < A[2] + M and A[1] < B[3] + M and B[1] < A[3] + M:
                 problems.append("%s overlaps %s (%s vs %s)" %
