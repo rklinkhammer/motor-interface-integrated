@@ -65,7 +65,7 @@ def main():
         t = fp.Reference()
         # refs with no collision-free silk home (boxed in by the module
         # outline); position is on F.Fab for assembly
-        HIDE = ("R2",)
+        HIDE = ("R2", "R14")
         if ref.startswith("H") or ref in HIDE:
             t.SetVisible(False)
             continue

@@ -266,10 +266,10 @@ NFAULT/IPROPI readings rather than interpreting them.
   also offer factory-configured ITRIP as a carrier customization).
 - **Promotional pricing restored (2026-10-31):** removing the battery
   INA226 let both boards shrink to 86.36 mm; **2026-11-01 both returned to
-  99.06 × 76.2 mm (3.9 × 3 in)** to host the watchdog/HALT permit gate and
+  100 × 75 mm (3.9 × 3 in)** to host the watchdog/HALT permit gate and
   the larger bulk/TVS provision (still under the common
   100 × 100 mm promo limit), so each design can also be ordered separately
-  at promo pricing; the uniform V-cut panel is 208.2 × 238.7 mm. The 2 oz
+  at promo pricing; the uniform V-cut panel is 210 × 235 mm. The 2 oz
   copper intent is now encoded in the board and panel stackups (0.07 mm),
   not just as an ordering note.
 

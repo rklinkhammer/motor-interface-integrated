@@ -16,17 +16,17 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYS_FP = "/usr/share/kicad/footprints"
 PRJ_FP = os.path.join(HERE, "..", "libraries")
 
-# Board outline (mm): 99.06 x 76.2 (3.9 x 3 inch, fits 100x100 promo), margin 20.
-# Regrown 2026-11-01: the monitor gained the watchdog/HALT permit gate and
-# both boards stay the same size for the uniform V-cut panel.
+# Board outline (mm): 100 x 75 (5 mm multiples per user requirement,
+# 2026-11-01; exactly at the 100x100 promo limit). Mounting holes are
+# equally centered: X insets 6/6, Y insets 5.5/5.5.
 X0, Y0 = 20.0, 20.0
-X1, Y1 = X0 + 99.06, Y0 + 76.2
+X1, Y1 = X0 + 100.0, Y0 + 75.0
 
 # ref -> (x, y, rot)
 PLACE = {
     # left edge: motor terminal block (top), 12 V input (below)
-    "J2": (26.5, 33.15, 270),
-    "J1": (29.5, 67.3, 270),
+    "J2": (26.5, 33.4, 270),
+    "J1": (29.5, 67.5, 270),
     # center: driver carrier; C3 (+5V) beside its VDD pad, C1/C2 beside VIN
     # rotated 180 deg: power column (VIN/OUT1/OUT2/GND) faces J2 directly
     "U1": (59.6, 62.0, 180),
@@ -38,8 +38,8 @@ PLACE = {
     "U3": (63.0, 23.0, 90),
     "C4": (53.5, 23.0, 0),
     # right edge: monitor header (top), FPGA header (below)
-    "J4": (114.86, 32.6, 0),
-    "J3": (114.86, 61.1, 0),
+    "J4": (115.8, 32.6, 0),
+    "J3": (115.8, 61.1, 0),
     # signal resistor rows (PWM/DIR/pulldowns, NFAULT, DIAG)
     "R1": (74.0, 28.0, 0),
     "R2": (74.0, 33.2, 0),
@@ -54,21 +54,21 @@ PLACE = {
     "R8": (84.0, 74.3, 0),
     # IPROPI divider/filter band below the carrier
     "R10": (86.6, 23.5, 0),
-    "R11": (61.0, 69.0, 0),
+    "R11": (61.0, 67.8, 0),
     # ITRIP trimmer network right of the carrier's ITRIP pad: RV1 rheostat,
     # R13 floor (DNP), TP1/TP2 measurement loops
     "RV1": (93.5, 33.0, 0),
     "R13": (88.0, 43.0, 0),
     "TP1": (98.0, 34.0, 0),
     "TP2": (95.0, 48.8, 0),
-    "C6": (75.5, 69.0, 0),
+    "C6": (75.5, 67.5, 0),
     # bottom: 4-terminal shunt horizontal along the bottom edge, regulator
     # above it (C7 at VOUT), CD4050 (C5 at VDD)
     "R12": (33.3, 90.5, 0),
     "U2": (101.0, 70.0, 0),
     "C8": (99.0, 62.0, 0),
     "C7": (109.0, 78.5, 0),
-    "U4": (70.0, 74.5, 0),
+    "U4": (70.0, 73.0, 0),
     "C5": (61.5, 76.5, 0),
     # spare jumper headers, right side
     "JP1": (90.5, 80.0, 0),
@@ -80,10 +80,10 @@ PLACE = {
 # grid - hole-to-hole spans 88 x 64 mm (11 x 8 grid units), identical on
 # both boards.
 HOLES = {
-    "H1": (26.46, 23.2),
-    "H2": (114.46, 23.2),
-    "H3": (26.46, 87.2),
-    "H4": (114.46, 87.2),
+    "H1": (26.0, 25.5),
+    "H2": (114.0, 25.5),
+    "H3": (26.0, 89.5),
+    "H4": (114.0, 89.5),
 }
 HOLE_FP = "MountingHole:MountingHole_4.3mm_M4"
 

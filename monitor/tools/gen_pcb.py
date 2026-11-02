@@ -17,42 +17,42 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYS_FP = "/usr/share/kicad/footprints"
 PRJ_FP = os.path.join(HERE, "..", "libraries")
 
-# Board outline (mm): 99.06 x 76.2 (3.9 x 3 inch, fits 100x100 promo), margin 20.
-# Regrown 2026-11-01 to host the watchdog / HALT permit gate block.
+# Board outline (mm): 100 x 75 (5 mm multiples per user requirement,
+# 2026-11-01). Mounting holes equally centered: X 6/6, Y 5.5/5.5 insets.
 X0, Y0 = 20.0, 20.0
-X1, Y1 = X0 + 99.06, Y0 + 76.2
+X1, Y1 = X0 + 100.0, Y0 + 75.0
 
 # ref -> (x, y, rot)
 PLACE = {
     # MON harness headers: two per side
-    "J3": (24.5, 29.8, 0),    # MON0 left-top
-    "J4": (24.5, 56.6, 0),    # MON1 left-bottom
-    "J5": (114.56, 29.8, 0),   # MON2 right-top
-    "J6": (114.56, 56.6, 0),   # MON3 right-bottom
+    "J3": (24.5, 32.1, 0),    # MON0 left-top
+    "J4": (24.5, 58.9, 0),    # MON1 left-bottom
+    "J5": (115.5, 32.1, 0),   # MON2 right-top
+    "J6": (115.5, 58.9, 0),   # MON3 right-bottom
     # ESP32-S3-DevKitC-1 horizontal, center (pin rows at y=53 and y=30.1)
-    "U1": (38.5, 53.0, 90),
+    "U1": (39.3, 53.8, 90),
     # top strip: ADC filters and clamps near GPIO1/2 (row 2)
     "C6": (42.5, 23.5, 0),
     "C7": (49.9, 23.5, 0),
     "D1": (32.4, 23.5, 0),
     "D2": (57.3, 23.5, 0),
     # left-bottom: pull-up / series resistor field (vertical axials)
-    "R7": (29.5, 67.0, 90),
-    "R8": (37.0, 67.0, 90),
-    "R9": (44.5, 67.0, 90),
+    "R7": (29.5, 67.5, 90),
+    "R8": (37.0, 67.5, 90),
+    "R9": (44.5, 67.5, 90),
     "R10": (29.5, 80.5, 90),
     "R11": (37.0, 80.5, 90),
     "R12": (45.0, 80.2, 90),
-    "R13": (62.5, 67.0, 90),
+    "R13": (63.0, 68.6, 90),
     "R14": (96.0, 68.5, 90),
-    "C5": (48.5, 59.0, 0),
+    "C5": (48.5, 61.0, 0),
     # battery entry, regulator, bulk
     "U2": (51.5, 76.1, 0),
     "J1": (40.0, 88.0, 180),
-    "J10": (46.5, 91.0, 0),
-    "J11": (61.0, 91.0, 0),
+    "J10": (46.5, 90.2, 0),
+    "J11": (61.0, 90.2, 0),
     "C1": (54.6, 84.4, 90),
-    "C2": (44.5, 84.3, 0),
+    "C2": (44.5, 84.0, 0),
     # Zynq / operator controls along the bottom edge
     "J7": (84.5, 93.0, 270),
     "J8": (90.4, 72.2, 0),
@@ -79,7 +79,7 @@ PLACE = {
     "R16": (102.0, 84.5, 90),
     "R17": (107.8, 84.5, 90),
     "R18": (98.0, 88.5, 0),
-    "C8": (66.5, 59.5, 0),
+    "C8": (67.0, 59.5, 0),
     "C9": (81.5, 73.5, 0),
 }
 
@@ -87,10 +87,10 @@ PLACE = {
 # goBILDA-compatible mounting (2026-11-01): M4 clearance holes on the 8 mm
 # grid - spans 88 x 64 mm, identical on both boards.
 HOLES = {
-    "H1": (26.46, 23.2),
-    "H2": (114.46, 23.2),
-    "H3": (26.46, 87.2),
-    "H4": (114.46, 87.2),
+    "H1": (26.0, 25.5),
+    "H2": (114.0, 25.5),
+    "H3": (26.0, 89.5),
+    "H4": (114.0, 89.5),
 }
 HOLE_FP = "MountingHole:MountingHole_4.3mm_M4"
 
@@ -246,7 +246,8 @@ def main():
     # pairs allowed to touch by coarse bbox (real courtyards clear; the
     # 1x10 header bboxes include reference-text anchors). Verified by DRC.
     ALLOW = {frozenset(p) for p in (("H1", "J3"), ("J3", "J4"), ("J4", "H3"),
-                                    ("H2", "J5"), ("J5", "J6"), ("J6", "H4"))}
+                                    ("H2", "J5"), ("J5", "J6"), ("J6", "H4"),
+                                    ("U1", "U3"), ("C2", "J10"), ("C2", "R12"))}
     problems = []
     refs = sorted(boxes)
     for i, a in enumerate(refs):

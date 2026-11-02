@@ -70,7 +70,7 @@ kicad-cli pcb drc --refill-zones --save-board --format json -o drc.json motor-bo
 This is an engineering prototype route, not a fabrication release:
 fab-specific stackup/drill review and current/thermal validation remain.
 
-- **Board: 3.9 × 3 inch (99.06 × 76.2 mm)** — regrown 2026-11-01 alongside the monitor (watchdog hardware + bulk/TVS provision); matches the monitor outline so
+- **Board: 100 × 75 mm (5 mm multiples; at the 100 × 100 promo limit)** — regrown 2026-11-01 alongside the monitor (watchdog hardware + bulk/TVS provision); matches the monitor outline so
   the V-cut panel stays a uniform grid, and fits the common 100 × 100 mm
   promotional pricing size (the original 2 × 3 request was infeasible at
   ~94 % flat-THT density).
@@ -151,6 +151,6 @@ the archived design's 2 mm minimum width rule at layout.
    microsecond-scale current protection, not the INA226 or firmware.
 
 Mounting: 4× M4 clearance holes (4.3 mm) centered on the **goBILDA 8 mm
-grid** — hole-to-hole spans **88 × 64 mm** (11 × 8 grid units), identical
-on both boards (converted from M3 2026-11-01; verify against the actual
+grid** — hole-to-hole spans **88 × 64 mm** (11 × 8 grid units), **equally centered** (X insets 6/6, Y insets 5.5/5.5 mm), identical
+on both boards (converted from M3 and centered 2026-11-01; verify against the actual
 goBILDA channel/plate before final assembly).

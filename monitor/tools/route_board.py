@@ -25,7 +25,7 @@ JAR = os.path.expanduser(
     "jar/freerouting-2.5.0.jar")
 EDGE_INSET = 0.65
 POWER_NETS = ("/VIN_RAW", "BUS12", "/OUT1", "/OUT2")
-X0, Y0, X1, Y1 = 20.0, 20.0, 119.06, 96.2
+X0, Y0, X1, Y1 = 20.0, 20.0, 120.0, 95.0
 
 # Hand-routed power paths (locked before autorouting). The 2.0 mm runs are the
 # current paths; the 0.8 mm runs are the INA226 Kelvin-sense spurs, kept inside

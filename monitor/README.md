@@ -28,7 +28,7 @@ No PCB exists yet.
 **[monitor-board.kicad_pcb](monitor-board.kicad_pcb) is fully routed and
 clean: 0 unconnected items, 0 DRC violations of any severity** (KiCad 10.0.8).
 [Top](exports/monitor-board-top.svg) · [Bottom](exports/monitor-board-bottom.svg)
-previews. **3.9 × 3 inch (99.06 × 76.2 mm — fits 100 × 100 promo pricing; regrown 2026-11-01 for the watchdog/HALT permit gate)**, 2 copper
+previews. **100 × 75 mm (5 mm multiples; at the 100 × 100 promo limit)**, 2 copper
 layers, GND pours both sides.
 
 - **Motor connections two per side** (user constraint 2026-10-30): MON0/MON1
@@ -116,8 +116,8 @@ assert protection; it is never in an enable path (DMOTOR_CONTROL §6).
 
 
 Mounting: 4× M4 clearance holes (4.3 mm) centered on the **goBILDA 8 mm
-grid** — hole-to-hole spans **88 × 64 mm** (11 × 8 grid units), identical
-on both boards (converted from M3 2026-11-01; verify against the actual
+grid** — hole-to-hole spans **88 × 64 mm** (11 × 8 grid units), **equally centered** (X insets 6/6, Y insets 5.5/5.5 mm), identical
+on both boards (converted from M3 and centered 2026-11-01; verify against the actual
 goBILDA channel/plate before final assembly).
 
 ## Verification gates

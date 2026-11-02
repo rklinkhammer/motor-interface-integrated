@@ -26,9 +26,9 @@ repository: `dmotor/DMOTOR_CONTROL.md`. Read it before schematic work.
 
 | Path | Content |
 |---|---|
-| [motor-board/](motor-board/) | Per-motor PCB: **rev A schematic (ERC/parity-clean) + routed 3.9×3 in 2-layer PCB (0 DRC errors, 0 unconnected)** |
-| [monitor/](monitor/) | Central monitor/protection module: **rev A schematic + routed 3.9×3 in PCB (0 DRC violations, 0 unconnected)**, MON connections 2 per side |
-| [panel/](panel/) | **2×3 V-cut fabrication panel (208.2 × 238.7 mm): 5× motor-board (incl. 1 spare) + 1× monitor**, DRC clean, gerber zip |
+| [motor-board/](motor-board/) | Per-motor PCB: **rev A schematic (ERC/parity-clean) + routed 100×75 mm 2-layer PCB (0 DRC errors, 0 unconnected)** |
+| [monitor/](monitor/) | Central monitor/protection module: **rev A schematic + routed 100×75 mm PCB (0 DRC violations, 0 unconnected)**, MON connections 2 per side |
+| [panel/](panel/) | **2×3 V-cut fabrication panel (210 × 235 mm): 5× motor-board (incl. 1 spare) + 1× monitor**, DRC clean, gerber zip |
 | [bom.csv](bom.csv) | Combined vehicle-set BOM: 4× motor-board + 1× monitor placed parts + off-board/plug-in items |
 | [sim/](sim/) | **ngspice decks + runner** for the simulatable gates: STOP-chain transient (I4), I2C rise (I3), ADC front end, BUS12 regen/TVS energy (I6) — results in [sim/README.md](sim/README.md) |
 | [tools/](tools/) | Workspace tools: `gen_bom.py`, `make_panel.py` (kikit) |
@@ -45,9 +45,9 @@ and `fp-lib-table` referencing `${KIPRJMOD}/../libraries`.
 
 `tools/make_panel.py` (kikit 1.8.1) builds
 [panel/dmotor-panel.kicad_pcb](panel/dmotor-panel.kicad_pcb): a **2×3 V-cut
-panel, 208.2 × 238.7 mm with 5 mm rails**, carrying one full vehicle set —
+panel, 210 × 235 mm with 5 mm rails**, carrying one full vehicle set —
 four motor-boards plus the monitor — with a fifth motor-board filling the
-sixth cell as a spare (both designs share the 99.06 × 76.2 mm outline, so all
+sixth cell as a spare (both designs share the 100 × 75 mm outline, so all
 V-cuts run the full panel). Panel DRC: 0 violations, 0 unconnected; the
 per-board custom rules (2 mm motor/12 V track widths)
 are preserved on the panel. Gerbers + drill:
@@ -73,7 +73,7 @@ HiLetgo module pin order against physical parts, confirm the fab's
 stackup/drill and V-cut capabilities, and **order 2 oz outer copper** (the
 files carry KiCad's nominal 1 oz stackup; copper weight is an ordering
 parameter). Each board fits the common 100 × 100 mm promotional pricing size
-(99.06 × 76.2 mm), so the designs can also be ordered separately at promo
+(100 × 75 mm), so the designs can also be ordered separately at promo
 pricing instead of as the panel. The user-edited F.Fab label removals (2026-10-30) were
 reviewed: both boards remain ERC/DRC-clean with netlist parity verified.
 
@@ -81,8 +81,7 @@ reviewed: both boards remain ERC/DRC-clean with netlist parity verified.
 
 `motor-board/motor-board.kicad_sch` (rev A) is generated and validates: ERC 0
 violations, netlist parity verified against its `circuit-intent.json`. The
-PCB is **routed and DRC-clean (0 violations, 0 unconnected)** on a 3.9 × 3
-inch 2-layer outline with GND pours both sides, the 2 mm motor/12 V path rule
+PCB is **routed and DRC-clean (0 violations, 0 unconnected)** on a 100 × 75 mm 2-layer outline with GND pours both sides, the 2 mm motor/12 V path rule
 passing, and a completed silkscreen pass.
 Fabrication stackup review and electrical/thermal validation are pending.
 `monitor/monitor-board.kicad_sch` (rev A) validates (ERC 0, parity OK) and its

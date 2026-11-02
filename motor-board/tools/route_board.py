@@ -25,7 +25,7 @@ JAR = os.path.expanduser(
     "jar/freerouting-2.5.0.jar")
 EDGE_INSET = 0.65
 POWER_NETS = ("/VIN_RAW", "BUS12", "/OUT1", "/OUT2")
-X0, Y0, X1, Y1 = 20.0, 20.0, 119.06, 96.2
+X0, Y0, X1, Y1 = 20.0, 20.0, 120.0, 95.0
 
 # Hand-routed power paths (locked before autorouting), all 2.0 mm current
 # paths. The INA226 sense lines (SNS_HI/SNS_LO) are ordinary signal nets from
@@ -33,12 +33,12 @@ X0, Y0, X1, Y1 = 20.0, 20.0, 119.06, 96.2
 # (net, layer, width, [(x, y), ...])
 PREROUTES = [
     ("/OUT1", "F.Cu", 2.0, [(40.55, 48.03), (40.55, 45.49), (38.0, 45.49),
-                            (36.5, 44.0), (36.5, 33.5), (35.0, 33.15),
-                            (26.5, 33.15)]),
+                            (36.5, 44.0), (36.5, 33.5), (35.0, 33.4),
+                            (26.5, 33.4)]),
     ("/OUT2", "B.Cu", 2.0, [(40.55, 42.95), (40.55, 40.41), (37.5, 40.41),
-                            (34.17, 38.23), (26.5, 38.23)]),
+                            (34.17, 38.48), (26.5, 38.48)]),
     # 12 V input from J1 down to the shunt current-in pad (R12.1)
-    ("/VIN_RAW", "F.Cu", 2.0, [(29.5, 67.3), (34.5, 72.1), (34.5, 89.3),
+    ("/VIN_RAW", "F.Cu", 2.0, [(29.5, 67.5), (34.5, 72.5), (34.5, 89.3),
                                (33.3, 90.5)]),
     # BUS12 trunk from the shunt current-out pad (R12.4): B.Cu (under the
     # bare element body = other side, and entering/leaving through THT pads
@@ -46,8 +46,8 @@ PREROUTES = [
     # existing F.Cu runs to C2 and the carrier VIN pads
     ("BUS12", "B.Cu", 2.0, [(66.60, 90.5), (66.60, 88.0), (44.0, 88.0),
                             (39.5, 83.5), (39.5, 72.8), (39.2, 72.5)]),
-    ("BUS12", "B.Cu", 2.0, [(66.60, 90.5), (67.8, 92.0), (67.8, 94.5),
-                            (99.0, 94.5), (101.0, 92.5), (101.0, 70.0)]),
+    ("BUS12", "B.Cu", 2.0, [(66.60, 90.5), (67.8, 91.7), (67.8, 93.1),
+                            (99.0, 93.1), (101.0, 91.1), (101.0, 70.0)]),
     ("BUS12", "B.Cu", 2.0, [(101.0, 70.0), (101.0, 64.0), (99.0, 62.0)]),
     ("BUS12", "B.Cu", 2.0, [(45.0, 88.0), (45.0, 84.0)]),
     ("BUS12", "F.Cu", 2.0, [(39.2, 72.5), (38.2, 71.5), (38.2, 52.0),
