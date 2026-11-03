@@ -21,8 +21,6 @@ python3 tools/check_parity.py
 kicad-cli sch export svg --no-background-color -o exports monitor-board.kicad_sch
 ```
 
-No PCB exists yet.
-
 ## PCB status (routed)
 
 **[monitor-board.kicad_pcb](monitor-board.kicad_pcb) is fully routed and
