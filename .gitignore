@@ -8,3 +8,5 @@ archive/
 candidates/
 quotes/
 panel/gerbers-*/
+motor-board/gerbers/
+monitor/gerbers/

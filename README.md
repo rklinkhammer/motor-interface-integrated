@@ -58,7 +58,11 @@ panel (dmotor-panel-duo, 210 × 85 mm: 1× motor + 1× monitor)** serves small
 orders and replacements; each panel ships its own gerber zip + FAB-NOTES.
 The ZIP includes the **Cmts.User scoring gerber + FAB-NOTES.txt** (V-cut
 coordinates, copper weight); regenerate the package with
-`tools/export_panel.sh`.
+`tools/export_panel.sh`. For the **separate promo-order route**,
+`tools/export_boards.sh` writes per-board packages:
+[motor-board/motor-board-gerbers.zip](motor-board/motor-board-gerbers.zip)
+and [monitor/monitor-board-gerbers.zip](monitor/monitor-board-gerbers.zip)
+(single 100 × 75 boards, no V-cuts, FAB-NOTES inside).
 
 `tools/gen_bom.py` writes [bom.csv](bom.csv): 49 line items, 190 placed
 components per vehicle set, plus the off-board/plug-in items (Pololu
