@@ -126,7 +126,11 @@ States: `BOOT → SAFE → ARM_PENDING → ARMED → FAULT(latched)`
   back through `SAFE` + deliberate ARM.
 - **FPGA handshake:** HALT assertion is acknowledged over UART (state +
   first cause); rearm after HALT requires HALT released, Zynq ack, and a
-  fresh ARM press.
+  fresh ARM press. **Superseded on adoption by the joint transition
+  contract** (dmotor docs/recovery_transition_contract.md, PROPOSED
+  2026-11-03): HB becomes liveness-only (keeps toggling in FAULT with
+  permits low), which removes the review-R3 circular wait, and UART is
+  authoritative only inside the explicit recovery exchange defined there.
 - STOP rule: any STOP_SENSE sample ≠ solid low ⇒ immediate `SAFE`/`FAULT`
   (cannot distinguish switch from broken chain — both treated as STOP,
   ISSUES.md I4). Release requires N consecutive solid-low cycles + ARM.
