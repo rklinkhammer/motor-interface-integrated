@@ -137,8 +137,14 @@ NFAULT/IPROPI readings rather than interpreting them.
 
 ## I6 — Fabrication gates — GATED
 
-- ESP32-S3-DevKitC-1 socket-row spacing (22.86 mm assumed) and USB-end
-  overhang against the physical module.
+- ESP32-S3-DevKitC-1 socket-row spacing — **VERIFIED 2026-11-02 against
+  Espressif's official KiCad footprint** (espressif/kicad-libraries,
+  Espressif.pretty/ESP32-S3-DevKitC.kicad_mod: 2×22 pads, 2.54 mm pitch,
+  row spacing exactly 22.86 mm, matching our custom footprint; note the
+  official part numbers its right column bottom-up while ours numbers
+  top-down — irrelevant since our symbol and footprint share one
+  convention). Remaining physical check: USB-connector overhang at the
+  board edge.
 - Mounting holes converted to M4 on the goBILDA 8 mm grid (spans 88 × 64
   mm, 2026-11-01): verify against the actual goBILDA channel/plate,
   including screw-head clearance under the elevated DevKit module corner.

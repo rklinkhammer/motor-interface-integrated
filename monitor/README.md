@@ -57,7 +57,7 @@ electrical validation remain.
 
 **U1 = ESP32-S3-DevKitC-1** on two 1×22 socket rows (custom footprint
 `Motor_Interface:ESP32-S3-DevKitC-1_HeaderRows`, 22.86 mm row spacing —
-**verify against the physical module before layout release**). **Every unused
+**verified 2026-11-02 against Espressif's official KiCad footprint**). **Every unused
 GPIO is brought out on the J2 expansion header (2×7)**; only the module's RST
 pin stays unconnected. Radios stay disabled. J2 pin cautions: GPIO0/3/45/46
 are strapping pins (leave undriven at boot), GPIO35/36/37 are consumed by
