@@ -30,7 +30,7 @@ dmotor/DMOTOR_CONTROL.md §6.
 | ARM | 41 | GPIO in | NO button to GND, 10 k pull-up, debounce 20 ms |
 | STOP_SENSE | 40 | GPIO in (+ISR) | **any non-solid-low sample = STOP** |
 | HALT_IN | 39 | GPIO in + ISR | FPGA request (also hardwired into U5) |
-| HB | 38 | **GPIO out, software toggled only** | feeds MAX706R WDI + Zynq |
+| HB | 21 | **GPIO out, software toggled only** | feeds MAX706R WDI + Zynq (moved from GPIO38 2026-11-02: revision-agnostic vs the DevKit RGB LED) |
 | SDA/SCL | 15/16 | I2C0 master 100 kHz | 4× INA226 @ 0x40–0x43 |
 | TXD/RXD | 17/18 | UART1 | telemetry to Zynq PL, advisory only |
 | IPROPI0–3 | 4/5/6/7 | ADC1 ch3–6 | 0–2.5 V, 300 mV/A ÷ 2 |

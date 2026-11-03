@@ -210,7 +210,9 @@ FP = {
 
 ESP_MAP = {
     # every unused GPIO is brought out on the J2 expansion header; only RST
-    # (pin 3) stays unconnected
+    # (pin 3) stays unconnected. HB moved GPIO38 -> GPIO21 (2026-11-02) so
+    # BOTH RGB-LED DIN pins (GPIO48 on DevKitC v1.0, GPIO38 on v1.1) land on
+    # J2 spares - the board is revision-agnostic (ISSUES.md I8)
     "1": "+3V3", "2": "+3V3", "3": ("NC",),
     "4": "IPROPI0", "5": "IPROPI1", "6": "IPROPI2", "7": "IPROPI3",
     "8": "SDA", "9": "SCL", "10": "TXD", "11": "RXD",
@@ -221,9 +223,9 @@ ESP_MAP = {
     "24": "GPIO43", "25": "GPIO44",
     "26": "ADC_FULL", "27": "ADC_MID",
     "28": "NFAULT3", "29": "ARM", "30": "STOP_SENSE",
-    "31": "HALT_IN", "32": "HB",
+    "31": "HALT_IN", "32": "GPIO38",
     "33": "GPIO37", "34": "GPIO36", "35": "GPIO35", "36": "GPIO0",
-    "37": "GPIO45", "38": "GPIO48", "39": "ALERT", "40": "GPIO21",
+    "37": "GPIO45", "38": "GPIO48", "39": "ALERT", "40": "HB",
     "41": "GPIO20", "42": "GPIO19", "43": "GND", "44": "GND",
 }
 
@@ -374,7 +376,7 @@ COMPONENTS = [
      240, 170, False, {"1": "GPIO0", "2": "GPIO3", "3": "GPIO45", "4": "GPIO46",
                        "5": "GPIO35", "6": "GPIO36", "7": "GPIO37", "8": "GPIO43",
                        "9": "GPIO44", "10": "GPIO19", "11": "GPIO20",
-                       "12": "GPIO21", "13": "GPIO48", "14": "GND"}),
+                       "12": "GPIO38", "13": "GPIO48", "14": "GND"}),
 ]
 
 FLAG_STATIONS = {"VBAT": (220, 40), "GND": (235, 40)}

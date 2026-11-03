@@ -312,22 +312,18 @@ NFAULT/IPROPI readings rather than interpreting them.
   DMOTOR_CONTROL.md §6, I2C scan/calibration, telemetry protocol) is not yet
   written.
 
-## I8 — Pin the exact ESP32-S3-DevKitC-1 revision — GATED (low)
+## I8 — ESP32-S3-DevKitC-1 revision — RESOLVED to revision-agnostic (2026-11-02)
 
-The DevKitC-1's addressable RGB LED data input shares **GPIO48 on the
-original revision** and **GPIO38 on v1.1**. GPIO38 = HB; GPIO48 is now a
-spare brought out on the **J2 expansion header** (2026-10-31). So each
-revision has exactly one shared signal: on v1.1 HB drives the LED's DIN
-(benign — a 100 Hz square wave on a high-impedance input, arguably a
-liveness indicator); on the original revision the LED loads the J2 GPIO48
-expansion pin (fine for logic use; account for it if GPIO48 is ever used
-for analog or timing-critical work). It must be treated as a validated
-shared function, not ignored: **specify the exact module and board revision
-in the order** (either revision remains workable), confirm the revision on
-receipt, and optionally remove the LED. Do not treat DevKitC variants as
-interchangeable; also confirm the module's PSRAM variant leaves GPIO35–37
-free as assumed — on octal-PSRAM (R8) modules those pins are consumed by
-PSRAM and the corresponding J2 expansion pins must not be used.
+The DevKitC-1's addressable RGB LED data input is **GPIO48 on v1.0** and
+**GPIO38 on v1.1** (the only documented difference between revisions), and
+vendors ship either under the same listing. The design is now
+**revision-agnostic: HB moved GPIO38 → GPIO21** (clean on both revisions),
+so both LED-DIN candidates are plain spares on the J2 expansion header.
+No functional signal shares the LED on either revision; the LED merely
+loads a J2 spare (fine for logic use; account for it before analog/
+timing-critical use of J2 pins 12/13). Remaining receipt checks: confirm
+the module's PSRAM variant leaves GPIO35–37 free (octal-PSRAM R8 modules
+consume them), and note which revision arrived for documentation.
 
 ## I9 — Balance-lead parallel current paths — CLOSED (fixed 2026-11-01)
 

@@ -16,7 +16,7 @@ OFF_BOARD = [
      "Pololu", "https://www.pololu.com/product/5238"),
     ("HiLetgo INA226 module", "plugs into motor-board U3 sockets; remove onboard shunt and I2C pull-ups; set A0 per board (A1=GND)", 4,
      "HiLetgo (Amazon brand); any INA226 breakout with same pin order", "https://www.amazon.com/s?k=HiLetgo+INA226"),
-    ("ESP32-S3-DevKitC-1 v1.1 (pin exact revision)", "plugs into monitor U1 socket rows; RGB LED shares GPIO38/HB on v1.1, GPIO48 (J2 expansion pin) on the original revision - see ISSUES.md I8", 1,
+    ("ESP32-S3-DevKitC-1 (v1.0 or v1.1 - revision-agnostic since HB moved to GPIO21)", "plugs into monitor U1 socket rows; the RGB-LED DIN (GPIO48 v1.0 / GPIO38 v1.1) lands on J2 spares either way - see ISSUES.md I8", 1,
      "Espressif", "https://www.digikey.com/en/products/result?keywords=ESP32-S3-DevKitC-1"),
     ("STOP switch, normally-closed", "in series with the STOP chain", 1,
      "E-Switch / NKK / Honeywell (panel mount, NC, >=0.1 A)", ""),

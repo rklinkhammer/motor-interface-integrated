@@ -53,7 +53,7 @@ Qty (vehicle set),Value,Footprint,References (per board),Notes,Rating,Candidate 
 ,OFF-BOARD / PLUG-IN ITEMS,,,,,,
 4,Pololu DRV8263H carrier #5238,,,plugs into motor-board U1 sockets,,Pololu,https://www.pololu.com/product/5238
 4,HiLetgo INA226 module,,,plugs into motor-board U3 sockets; remove onboard shunt and I2C pull-ups; set A0 per board (A1=GND),,HiLetgo (Amazon brand); any INA226 breakout with same pin order,https://www.amazon.com/s?k=HiLetgo+INA226
-1,ESP32-S3-DevKitC-1 v1.1 (pin exact revision),,,"plugs into monitor U1 socket rows; RGB LED shares GPIO38/HB on v1.1, GPIO48 (J2 expansion pin) on the original revision - see ISSUES.md I8",,Espressif,https://www.digikey.com/en/products/result?keywords=ESP32-S3-DevKitC-1
+1,ESP32-S3-DevKitC-1 (v1.0 or v1.1 - revision-agnostic since HB moved to GPIO21),,,plugs into monitor U1 socket rows; the RGB-LED DIN (GPIO48 v1.0 / GPIO38 v1.1) lands on J2 spares either way - see ISSUES.md I8,,Espressif,https://www.digikey.com/en/products/result?keywords=ESP32-S3-DevKitC-1
 1,"STOP switch, normally-closed",,,in series with the STOP chain,,"E-Switch / NKK / Honeywell (panel mount, NC, >=0.1 A)",
 1,"ARM button, momentary normally-open",,,to monitor J8,,"E-Switch / NKK / Omron (panel mount, momentary NO)",
 1,Pin header sockets / shunt jumpers,,,sockets for all carrier modules; shunts for motor-board JP1 columns; a shunt across pins 9-10 of EVERY unused monitor MON header (STOP-chain loopback for partial motor population),,Sullins / Harwin / Amphenol,https://www.digikey.com/en/products/result?keywords=PPPC081LFBN-RC

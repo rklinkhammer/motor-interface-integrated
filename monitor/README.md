@@ -88,8 +88,8 @@ Feather M0 only fits by cannibalizing its WINC1500; both rejected.
 | ARM | 41 | in | button to GND, R11 10 kΩ pull-up |
 | STOP_SENSE | 40 | in | chain return, **R10 3.3 kΩ pull-up** (was 10 k — all-permits-low loading, sim/stop_chain.cir) |
 | HALT_IN (FPGA HALT_OUT) | 39 | in, IRQ | 100 Ω series |
-| HB | 38 | out | hardware-timer square wave, 100 Ω series; GPIO38 is the RGB-LED DIN on DevKitC-1 **v1.1** — benign shared load (ISSUES.md I8) |
-| Spare GPIOs | 0, 3, 45, 46, 35, 36, 37, 43, 44, 19, 20, 21, 48 | — | all on **J2 expansion header** (2×7, pin 14 = GND); see cautions above |
+| HB | **21** | out | software-gated square wave, 100 Ω series (moved from GPIO38 2026-11-02 — **revision-agnostic:** both RGB-LED DIN pins, GPIO48 v1.0 / GPIO38 v1.1, are now J2 spares; ISSUES.md I8) |
+| Spare GPIOs | 0, 3, 45, 46, 35, 36, 37, 43, 44, 19, 20, 38, 48 | — | all on **J2 expansion header** (2×7, pin 14 = GND); GPIO38/48 carry the RGB-LED DIN on v1.1/v1.0 respectively — fine for logic, account for the LED load otherwise; see cautions above |
 
 ## Blocks (as implemented)
 
