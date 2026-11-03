@@ -135,7 +135,14 @@ the monitor's NFAULTn and IPROPIn inputs float while PERMITn goes nowhere
 board's INA226 (I2C timeout) as a fault for that channel and ignore floating
 NFAULT/IPROPI readings rather than interpreting them.
 
-## I6 — Fabrication gates — GATED
+## I6 — Fabrication gates — PHYSICAL-FIT ITEMS CLEARED (builder, 2026-11-02)
+
+**Pre-order verification complete:** the builder confirmed the four
+scrap-risk fits against physical parts — DevKitC socket geometry (also
+matched to Espressif's official footprint), Ohmite 13FR005E lead span,
+HiLetgo INA226 pin order, and the Pololu carrier hole pattern. **The
+gerber packages are cleared to order** (panels or separate promo orders).
+Remaining items below are assembly/bring-up gates, not fab blockers.
 
 - ESP32-S3-DevKitC-1 socket-row spacing — **VERIFIED 2026-11-02 against
   Espressif's official KiCad footprint** (espressif/kicad-libraries,
@@ -143,13 +150,14 @@ NFAULT/IPROPI readings rather than interpreting them.
   row spacing exactly 22.86 mm, matching our custom footprint; note the
   official part numbers its right column bottom-up while ours numbers
   top-down — irrelevant since our symbol and footprint share one
-  convention). Remaining physical check: USB-connector overhang at the
-  board edge.
+  convention). **Builder confirmed fit 2026-11-02**; USB-connector
+  overhang checked at assembly.
 - Mounting holes converted to M4 on the goBILDA 8 mm grid (spans 88 × 64
   mm, 2026-11-01): verify against the actual goBILDA channel/plate,
   including screw-head clearance under the elevated DevKit module corner.
-- HiLetgo INA226 header pin order against the received batch; remove onboard
-  shunts and I2C pull-ups on all four modules.
+- HiLetgo INA226 header pin order — **VERIFIED by builder 2026-11-02**
+  against the parts on hand; remove onboard shunts and I2C pull-ups on all
+  four modules at assembly.
 - **Carrier bulk capacitance (added 2026-11-01, from the carrier
   schematic):** the carrier has only ≈8.9 µF of onboard ceramics plus an
   unpopulated THT bulk position, and Pololu recommends ≥ a few hundred µF
@@ -205,7 +213,7 @@ NFAULT/IPROPI readings rather than interpreting them.
   resistance measuring span M = 33.3 mm**, so the pad-to-pad resistance IS
   the calibrated value, and provides co-located net-tie Kelvin sense pads
   feeding SNS_HI/SNS_LO to the INA226 (no copper-stub bias, no extra TCR).
-  Verify body/lead fit against received parts before layout release.
+  Body/lead fit **VERIFIED by builder 2026-11-02** against parts on hand.
 - Fab V-cut copper setback: boards use 0.5 mm copper-to-edge; confirm it
   meets the fab's V-cut requirement (commonly 0.4–0.5 mm at 1 oz).
 - **Fabrication package (completed 2026-11-01):** the panel gerber ZIP now

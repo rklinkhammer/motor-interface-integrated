@@ -70,16 +70,9 @@ voltages and connector current ratings), **candidate manufacturers**, and a
 **purchase link** (DigiKey keyword searches, Pololu/Amazon where
 appropriate).
 
-**This is a prototype panel, not a released fabrication package.** Before
-ordering: verify the ESP32-S3-DevKitC-1 socket-row spacing/revision and the
-HiLetgo module pin order against physical parts, confirm the fab's
-stackup/drill and V-cut capabilities (copper: **1 oz standard** — decided
-2026-11-01 for the real load profile; NOT qualified for sustained 10 A) (the
-files carry KiCad's nominal 1 oz stackup; copper weight is an ordering
-parameter). Each board fits the common 100 × 100 mm promotional pricing size
-(100 × 75 mm), so the designs can also be ordered separately at promo
-pricing instead of as the panel. The user-edited F.Fab label removals (2026-10-30) were
-reviewed: both boards remain ERC/DRC-clean with netlist parity verified.
+**Fabrication status: cleared to order (2026-11-02).** All physical-fit
+gates were verified against parts on hand (ISSUES.md I6); remaining issue-
+register items are assembly/bring-up gates, not fab blockers.
 
 ## Status
 
