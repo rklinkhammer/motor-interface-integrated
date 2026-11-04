@@ -47,9 +47,9 @@ python3 tools/silkscreen_pass.py
 kicad-cli pcb drc --refill-zones --save-board --format json -o drc.json monitor-board.kicad_pcb
 ```
 
-Prototype route, not a fabrication release: the DevKitC footprint row spacing
-must be verified against the physical module, and fab stackup review plus
-electrical validation remain.
+Rev A boards are ordered. Physical-fit clearance is recorded in ISSUES.md I6;
+assembly and electrical bring-up checks remain. A clean route is not electrical
+or firmware qualification.
 
 ## Controller and pin map (as implemented)
 
@@ -63,8 +63,11 @@ PSRAM on octal-PSRAM (R8) modules, GPIO19/20 are USB D−/D+, GPIO43/44 are the
 console UART, and GPIO48 drives the RGB LED on original-revision DevKitC-1
 boards (ISSUES.md I8).
 
-**Firmware:** not yet implemented (ISSUES.md I7); the agreed architecture
-plan is [FIRMWARE.md](FIRMWARE.md) — safety-cycle task with HB/watchdog
+**Firmware:** not yet implemented (ISSUES.md I7). It will be included in
+the **dmotor repository**, at `software/esp32/`; see the
+[current firmware plan](../../dmotor/software/esp32/README.md) and
+[joint recovery contract](../../dmotor/docs/recovery_transition_contract.md).
+The earlier architecture input is [FIRMWARE.md](FIRMWARE.md) — safety-cycle task with HB/watchdog
 gating on completed measurement cycles, ISR-level permit drop, latched
 first-cause fault state machine, host-testable core.
 

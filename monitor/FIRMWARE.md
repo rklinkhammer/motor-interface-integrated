@@ -5,6 +5,21 @@ I7). This document is the contract the implementation must satisfy; the
 hardware facts referenced here are from the rev A monitor/motor boards and
 dmotor/DMOTOR_CONTROL.md §6.
 
+## Current ownership and design authority — 2026-11-03
+
+**ESP32 firmware will be included in the dmotor repository**, under
+`dmotor/software/esp32/`, together with its host-testable core and tests.
+See [the firmware plan](../../dmotor/software/esp32/README.md) and
+[the current recovery contract](../../dmotor/docs/recovery_transition_contract.md).
+From this file's location, those workspace-relative links resolve via the
+sibling checkout only when the repositories share the documented workspace.
+
+The sections below retain the original architecture plan as historical input.
+Their recovery, HB-in-FAULT, task timing and ownership statements are superseded
+where they conflict with the current dmotor proposal. They do not establish
+implemented firmware or a second current recovery contract. PCB/assembly sources
+remain here; firmware source, shared UART schema and tests belong in dmotor.
+
 ## 1. Platform and ground rules
 
 - **ESP-IDF (FreeRTOS), ESP32-S3-DevKitC-1, both radios permanently
