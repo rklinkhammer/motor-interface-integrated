@@ -498,36 +498,48 @@
   "net_settings": {
     "classes": [
       {
+        "clearance": 0.2,
         "name": "Default",
-        "clearance": 0.2,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3,
+        "tuning_profile": "",
         "via_diameter": 0.8,
-        "via_drill": 0.4,
-        "priority": 2147483647
+        "via_drill": 0.4
       },
       {
-        "name": "Power",
-        "clearance": 0.3,
-        "track_width": 2.0,
-        "via_diameter": 1.2,
-        "via_drill": 0.6,
-        "priority": 1
-      },
-      {
+        "clearance": 0.2,
         "name": "Gnd",
-        "clearance": 0.2,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.8,
+        "tuning_profile": "",
         "via_diameter": 0.8,
-        "via_drill": 0.4,
-        "priority": 2
+        "via_drill": 0.4
       },
       {
-        "name": "Supply",
+        "clearance": 0.3,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 2.0,
+        "tuning_profile": "",
+        "via_diameter": 1.2,
+        "via_drill": 0.6
+      },
+      {
         "clearance": 0.2,
+        "name": "Supply",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.5,
+        "tuning_profile": "",
         "via_diameter": 0.8,
-        "via_drill": 0.4,
-        "priority": 3
+        "via_drill": 0.4
       }
     ],
     "meta": {
