@@ -1,0 +1,47 @@
+{
+  "netlist_checks": "PASS",
+  "erc": "PASS zero violations",
+  "nominal_on_off_V": [
+    13.5029,
+    13.025596015571331
+  ],
+  "corner_on_V": [
+    13.086279965346536,
+    13.930660368686869
+  ],
+  "corner_off_V": [
+    12.608363209269795,
+    13.452942953286007
+  ],
+  "model_limits": "Ideal RC/current source; 10us assumed latency; no parasitics/thermal/device startup; 12A is deliberately beyond absorption capacity",
+  "pulse_results": [
+    {
+      "regen_A": 1,
+      "peak_V": 13.5037,
+      "dump_J": 1.1165
+    },
+    {
+      "regen_A": 5,
+      "peak_V": 13.5068,
+      "dump_J": 6.4217
+    },
+    {
+      "regen_A": 8,
+      "peak_V": 13.5091,
+      "dump_J": 10.3633
+    },
+    {
+      "regen_A": 12,
+      "peak_V": 17.9304,
+      "dump_J": 20.1241
+    }
+  ],
+  "precharge_R_ohm": 10,
+  "precharge_initial_A_at_12V": 1.2,
+  "precharge_peak_W_at_12V": 14.4,
+  "capacitor_energy_J_at_12V": 1.0151999999999999,
+  "precharge_five_tau_s_including_4x220uF": 0.749,
+  "dump_A_at_13_5V": 9,
+  "dump_W_at_13_5V": 121.5,
+  "hardware_tested": false
+}

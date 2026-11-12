@@ -1,0 +1,43 @@
+Reference,Quantity,Value,Manufacturer_part,Location,Notes
+J1,1,1714971,1714971,clamp/distribution assembly,
+D1,1,STPS30100ST,STPS30100ST,clamp/distribution assembly,Heatsink required
+J2,1,1714971,1714971,clamp/distribution assembly,
+J3,1,1714971,1714971,clamp/distribution assembly,
+J4,1,1714971,1714971,clamp/distribution assembly,
+J5,1,1714971,1714971,clamp/distribution assembly,
+J6,1,1714971,1714971,clamp/distribution assembly,
+J7,1,1714971,1714971,clamp/distribution assembly,
+J8,1,1714971,1714971,clamp/distribution assembly,
+Q1,1,IRLZ44NPBF,IRLZ44NPBF,clamp/distribution assembly,Heatsink required
+D2,1,STPS30100ST_FLYBACK,STPS30100ST,clamp/distribution assembly,
+U1,1,L7805CV,L7805CV,clamp/distribution assembly,
+C1,1,1uF_50V,K105M20X7RF53H5,clamp/distribution assembly,
+C2,1,1uF_50V,K105M20X7RF53H5,clamp/distribution assembly,
+C3,1,1uF_50V,K105M20X7RF53H5,clamp/distribution assembly,
+C4,1,1uF_50V,K105M20X7RF53H5,clamp/distribution assembly,
+C5,1,100uF_16V,EEUFR1C101,clamp/distribution assembly,
+U2,1,LM393P,LM393P,clamp/distribution assembly,
+U3,1,TL431BCLP,TL431BCLP,clamp/distribution assembly,
+U4,1,TC4420CPA,TC4420CPA,clamp/distribution assembly,
+R1,1,43.2k_1pct,AXIAL 43.2k_1pct 1pct 0.25W,clamp/distribution assembly,
+R2,1,10k_1pct,AXIAL 10k 1pct 0.25W,clamp/distribution assembly,
+R3,1,432k_1pct,AXIAL 432k_1pct 1pct 0.25W,clamp/distribution assembly,
+R4,1,4.7k,AXIAL 4.7k 1pct 0.25W,clamp/distribution assembly,
+R5,1,1k,AXIAL 1k 1pct 0.25W,clamp/distribution assembly,
+R6,1,10R,AXIAL 10R 1pct 0.25W,clamp/distribution assembly,
+R7,1,10k,AXIAL 10k 1pct 0.25W,clamp/distribution assembly,
+C6,1,100nF,K104K15X7RF5TH5,clamp/distribution assembly,
+C7,1,100nF,K104K15X7RF5TH5,clamp/distribution assembly,
+SW1,1,RUN - SPST 30A DC,,offboard,external harness / chassis mounted
+SW2,1,PRECHARGE - NO 2A DC,,offboard,external harness / chassis mounted
+R8,1,10R 25W,RH02510R00FE02,offboard,external harness / chassis mounted
+C8,1,4700uF 35V,EEUHD1V472,offboard,external electrolytic; pin 1 POSITIVE; check ripple capability
+C9,1,4700uF 35V,EEUHD1V472,offboard,external parallel capacitor; pin 1 POSITIVE
+C10,1,4700uF 35V,EEUHD1V472,offboard,external parallel capacitor; pin 1 POSITIVE
+R9,1,3R 100W 1%,RH1003R000FJ01,offboard,external harness / chassis mounted
+R10,1,3R 100W 1%,RH1003R000FJ01,offboard,external harness / chassis mounted
+R11,1,1k 1W,,offboard,"external discharge resistor, flameproof"
+F1,1,5A 32V DC fuse,,offboard,external inline automotive fuse and holder; provisional rating
+F2,1,5A 32V DC fuse,,offboard,external inline automotive fuse and holder; provisional rating
+F3,1,5A 32V DC fuse,,offboard,external inline automotive fuse and holder; provisional rating
+F4,1,5A 32V DC fuse,,offboard,external inline automotive fuse and holder; provisional rating

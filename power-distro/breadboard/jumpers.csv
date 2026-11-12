@@ -1,0 +1,14 @@
+ID,From,To,Function
+W01,b1,f1,5V bridge
+W02,h1,h18,5V to U2.8
+W03,i1,a4,5V to R5
+W04,j1,a14,5V to R4
+W05,d30,f30,GND bridge
+W06,a30,a9,GND to U3.2
+W07,b30,b21,GND to U2.4
+W08,g30,h21,GND to unused U2.5 / C6
+W09,h30,a25,GND to R2
+W10,d8,d10,U3 REF to cathode
+W11,a8,d19,VREF to U2.2
+W12,c8,h20,VREF to unused U2.6
+W13,b12,c20,R3 feedback to SENSE

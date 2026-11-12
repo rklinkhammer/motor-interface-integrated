@@ -1,0 +1,191 @@
+[
+  {
+    "ref": "BT101",
+    "value": "Pack A - lower 2S",
+    "category": "existing battery",
+    "notes": "Main leads; no balance-ground return",
+    "pins": {
+      "1": "PACK_MID",
+      "2": "GND"
+    }
+  },
+  {
+    "ref": "BT102",
+    "value": "Pack B - upper 2S",
+    "category": "existing battery",
+    "notes": "Pack A positive joins pack B negative with heavy wire",
+    "pins": {
+      "1": "PACK_PLUS",
+      "2": "PACK_MID"
+    }
+  },
+  {
+    "ref": "F101",
+    "value": "MAIN FUSE - size to wiring",
+    "category": "new wired",
+    "notes": "At battery positive; value pending actual input budget",
+    "pins": {
+      "1": "PACK_PLUS",
+      "2": "FUSED_PACK"
+    }
+  },
+  {
+    "ref": "SW101",
+    "value": "MASTER DC DISCONNECT",
+    "category": "new wired",
+    "notes": "DC rating and wire-current capability required",
+    "pins": {
+      "1": "FUSED_PACK",
+      "2": "VBAT_SWITCHED"
+    }
+  },
+  {
+    "ref": "F102",
+    "value": "MONITOR - 1A provisional",
+    "category": "new wired",
+    "notes": "Verify monitor input/inrush and wire protection",
+    "pins": {
+      "1": "VBAT_SWITCHED",
+      "2": "MON_VBAT"
+    }
+  },
+  {
+    "ref": "A101",
+    "value": "MONITOR - already assembled",
+    "category": "existing board",
+    "notes": "Onboard RECOM 5V and ESP32 3V3; MAX706/permit gate already present",
+    "pins": {
+      "1": "MON_VBAT",
+      "2": "GND",
+      "3": "PACK_MID",
+      "4": "PACK_PLUS",
+      "5": "MON_3V3",
+      "6": "ARM_CONTACT",
+      "7": "STOP_CONTACT",
+      "8": "GND"
+    }
+  },
+  {
+    "ref": "F103",
+    "value": "ZYNQ INPUT - 3A provisional",
+    "category": "new wired",
+    "notes": "Input side fuse; verify converter inrush",
+    "pins": {
+      "1": "VBAT_SWITCHED",
+      "2": "ZYNQ_VIN"
+    }
+  },
+  {
+    "ref": "PS102",
+    "value": "5V >=3A DC/DC",
+    "category": "new external module",
+    "notes": "Selection pending; full 4S input; screw/wire or THT terminals, no hand SMD",
+    "pins": {
+      "1": "ZYNQ_VIN",
+      "2": "GND",
+      "3": "ZYNQ_5V",
+      "4": "GND"
+    }
+  },
+  {
+    "ref": "A102",
+    "value": "ZYBO Z7-20 - JP6 WALL",
+    "category": "existing board",
+    "notes": "Onboard SW4 power and SW0 maintenance; never connect 12V",
+    "pins": {
+      "1": "ZYNQ_5V",
+      "2": "GND",
+      "3": "FPGA_3V3"
+    }
+  },
+  {
+    "ref": "SW102",
+    "value": "ARM - existing NO button",
+    "category": "existing switch",
+    "notes": "Monitor J8; request only, not a power switch",
+    "pins": {
+      "1": "ARM_CONTACT",
+      "2": "GND"
+    }
+  },
+  {
+    "ref": "SW103",
+    "value": "STOP - existing NC button",
+    "category": "existing switch",
+    "notes": "Monitor J9; keep series STOP harness on monitor/motors",
+    "pins": {
+      "1": "STOP_CONTACT",
+      "2": "GND"
+    }
+  },
+  {
+    "ref": "F104",
+    "value": "MOTOR INPUT - size to converter",
+    "category": "new wired",
+    "notes": "Input fuse not output 20A; allow boost/input losses, coordinate cable",
+    "pins": {
+      "1": "VBAT_SWITCHED",
+      "2": "MOTOR_VIN"
+    }
+  },
+  {
+    "ref": "PS101",
+    "value": "12V DC/DC - 20A target",
+    "category": "new external module",
+    "notes": "Full loaded 4S input range; buck-boost if regulated 12V required at low battery; model pending",
+    "pins": {
+      "1": "MOTOR_VIN",
+      "2": "GND",
+      "3": "VIN12",
+      "4": "GND"
+    }
+  },
+  {
+    "ref": "A103",
+    "value": "MOTOR BOARD 0",
+    "category": "existing board",
+    "notes": "Retain all original MON/FPGA signal harnesses; local L7805 powers encoder",
+    "pins": {
+      "1": "M0_PWR",
+      "2": "GND",
+      "3": "MON_3V3",
+      "4": "FPGA_3V3"
+    }
+  },
+  {
+    "ref": "A104",
+    "value": "MOTOR BOARD 1",
+    "category": "existing board",
+    "notes": "Retain all original MON/FPGA signal harnesses; local L7805 powers encoder",
+    "pins": {
+      "1": "M1_PWR",
+      "2": "GND",
+      "3": "MON_3V3",
+      "4": "FPGA_3V3"
+    }
+  },
+  {
+    "ref": "A105",
+    "value": "MOTOR BOARD 2",
+    "category": "existing board",
+    "notes": "Retain all original MON/FPGA signal harnesses; local L7805 powers encoder",
+    "pins": {
+      "1": "M2_PWR",
+      "2": "GND",
+      "3": "MON_3V3",
+      "4": "FPGA_3V3"
+    }
+  },
+  {
+    "ref": "A106",
+    "value": "MOTOR BOARD 3",
+    "category": "existing board",
+    "notes": "Retain all original MON/FPGA signal harnesses; local L7805 powers encoder",
+    "pins": {
+      "1": "M3_PWR",
+      "2": "GND",
+      "3": "MON_3V3",
+      "4": "FPGA_3V3"
+    }
+  }
+]

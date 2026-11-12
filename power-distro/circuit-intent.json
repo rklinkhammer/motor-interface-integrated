@@ -1,0 +1,615 @@
+[
+  {
+    "designator": "J1",
+    "part_uuid": "b634746180a64d94bc2794641e80d884",
+    "block_name": "Input",
+    "value": "1714971",
+    "search_query": "1714971",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "VIN12"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "D1",
+    "part_uuid": "3263ddc1e0c8474faadad64bf23675a3",
+    "block_name": "Input",
+    "value": "STPS30100ST",
+    "search_query": "STPS30100ST",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "VIN12"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "BLOCKED12"
+      },
+      {
+        "pin_number": "3",
+        "name": "3",
+        "signal_name": "VIN12"
+      }
+    ]
+  },
+  {
+    "designator": "J2",
+    "part_uuid": "b634746180a64d94bc2794641e80d884",
+    "block_name": "Precharge",
+    "value": "1714971",
+    "search_query": "1714971",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "BLOCKED12"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "MOTOR_BUS"
+      }
+    ]
+  },
+  {
+    "designator": "J3",
+    "part_uuid": "b634746180a64d94bc2794641e80d884",
+    "block_name": "Motor_outputs",
+    "value": "1714971",
+    "search_query": "1714971",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "M0_PWR"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "J4",
+    "part_uuid": "b634746180a64d94bc2794641e80d884",
+    "block_name": "Motor_outputs",
+    "value": "1714971",
+    "search_query": "1714971",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "M1_PWR"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "J5",
+    "part_uuid": "b634746180a64d94bc2794641e80d884",
+    "block_name": "Motor_outputs",
+    "value": "1714971",
+    "search_query": "1714971",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "M2_PWR"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "J6",
+    "part_uuid": "b634746180a64d94bc2794641e80d884",
+    "block_name": "Motor_outputs",
+    "value": "1714971",
+    "search_query": "1714971",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "M3_PWR"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "J7",
+    "part_uuid": "b634746180a64d94bc2794641e80d884",
+    "block_name": "Bulk",
+    "value": "1714971",
+    "search_query": "1714971",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "MOTOR_BUS"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "J8",
+    "part_uuid": "b634746180a64d94bc2794641e80d884",
+    "block_name": "Brake",
+    "value": "1714971",
+    "search_query": "1714971",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "MOTOR_BUS"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "DUMP_DRAIN"
+      }
+    ]
+  },
+  {
+    "designator": "Q1",
+    "part_uuid": "ff7a4069c3f94345baf4359fee5f3f98",
+    "block_name": "Brake",
+    "value": "IRLZ44NPBF",
+    "search_query": "IRLZ44NPBF",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "G",
+        "signal_name": "GATE"
+      },
+      {
+        "pin_number": "2",
+        "name": "D",
+        "signal_name": "DUMP_DRAIN"
+      },
+      {
+        "pin_number": "3",
+        "name": "S",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "D2",
+    "part_uuid": "3263ddc1e0c8474faadad64bf23675a3",
+    "block_name": "Brake",
+    "value": "STPS30100ST_FLYBACK",
+    "search_query": "STPS30100ST",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "DUMP_DRAIN"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "MOTOR_BUS"
+      },
+      {
+        "pin_number": "3",
+        "name": "3",
+        "signal_name": "DUMP_DRAIN"
+      }
+    ]
+  },
+  {
+    "designator": "U1",
+    "part_uuid": "dfa74cfef1e84dfbae3bdbed182fae25",
+    "block_name": "Clamp_supply",
+    "value": "L7805CV",
+    "search_query": "L7805CV",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "IN",
+        "signal_name": "MOTOR_BUS"
+      },
+      {
+        "pin_number": "2",
+        "name": "GND",
+        "signal_name": "GND"
+      },
+      {
+        "pin_number": "3",
+        "name": "OUT",
+        "signal_name": "+5V_CLAMP"
+      }
+    ]
+  },
+  {
+    "designator": "C1",
+    "block_name": "Clamp_supply",
+    "value": "1uF_50V",
+    "search_query": "K105M20X7RF53H5",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "MOTOR_BUS"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "C2",
+    "block_name": "Clamp_supply",
+    "value": "1uF_50V",
+    "search_query": "K105M20X7RF53H5",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "C3",
+    "block_name": "Clamp_supply",
+    "value": "1uF_50V",
+    "search_query": "K105M20X7RF53H5",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "C4",
+    "block_name": "Clamp_supply",
+    "value": "1uF_50V",
+    "search_query": "K105M20X7RF53H5",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "C5",
+    "part_uuid": "8349773a1a2e46669ab5152a54c87001",
+    "block_name": "Clamp_supply",
+    "value": "100uF_16V",
+    "search_query": "EEUFR1C101",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "U2",
+    "part_uuid": "960a645133cc4b19a07df579ecc7de09",
+    "block_name": "Threshold",
+    "value": "LM393P",
+    "search_query": "LM393P TI",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1OUT",
+        "signal_name": "CLAMP_CMD"
+      },
+      {
+        "pin_number": "2",
+        "name": "1IN-",
+        "signal_name": "VREF"
+      },
+      {
+        "pin_number": "3",
+        "name": "1IN+",
+        "signal_name": "SENSE"
+      },
+      {
+        "pin_number": "4",
+        "name": "GND",
+        "signal_name": "GND"
+      },
+      {
+        "pin_number": "8",
+        "name": "VCC",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "5",
+        "name": "2IN+",
+        "signal_name": "GND"
+      },
+      {
+        "pin_number": "6",
+        "name": "2IN-",
+        "signal_name": "VREF"
+      }
+    ]
+  },
+  {
+    "designator": "U3",
+    "part_uuid": "92269536b0e84bb0b5ba85f3a2ac001d",
+    "block_name": "Threshold",
+    "value": "TL431BCLP",
+    "search_query": "TL431BCLP",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "REF",
+        "signal_name": "VREF"
+      },
+      {
+        "pin_number": "2",
+        "name": "ANODE",
+        "signal_name": "GND"
+      },
+      {
+        "pin_number": "3",
+        "name": "CATHODE",
+        "signal_name": "VREF"
+      }
+    ]
+  },
+  {
+    "designator": "U4",
+    "part_uuid": "41b353a04ab446cda893d173693cc5e5",
+    "block_name": "Gate_driver",
+    "value": "TC4420CPA",
+    "search_query": "TC4420CPA",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "VDD",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "2",
+        "name": "INPUT",
+        "signal_name": "CLAMP_CMD"
+      },
+      {
+        "pin_number": "4",
+        "name": "GND",
+        "signal_name": "GND"
+      },
+      {
+        "pin_number": "5",
+        "name": "GND",
+        "signal_name": "GND"
+      },
+      {
+        "pin_number": "6",
+        "name": "OUTPUT/2",
+        "signal_name": "GATE_DRIVE"
+      },
+      {
+        "pin_number": "7",
+        "name": "OUTPUT",
+        "signal_name": "GATE_DRIVE"
+      },
+      {
+        "pin_number": "8",
+        "name": "VDD",
+        "signal_name": "+5V_CLAMP"
+      }
+    ]
+  },
+  {
+    "designator": "R1",
+    "block_name": "Threshold",
+    "value": "43.2k_1pct",
+    "search_query": "AXIAL 43.2k_1pct 1pct 0.25W",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "MOTOR_BUS"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "SENSE"
+      }
+    ]
+  },
+  {
+    "designator": "R2",
+    "block_name": "Threshold",
+    "value": "10k_1pct",
+    "search_query": "AXIAL 10k_1pct 1pct 0.25W",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "SENSE"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "R3",
+    "block_name": "Threshold",
+    "value": "432k_1pct",
+    "search_query": "AXIAL 432k_1pct 1pct 0.25W",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "CLAMP_CMD"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "SENSE"
+      }
+    ]
+  },
+  {
+    "designator": "R4",
+    "block_name": "Threshold",
+    "value": "4.7k",
+    "search_query": "AXIAL 4.7k 1pct 0.25W",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "CLAMP_CMD"
+      }
+    ]
+  },
+  {
+    "designator": "R5",
+    "block_name": "Threshold",
+    "value": "1k",
+    "search_query": "AXIAL 1k 1pct 0.25W",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "VREF"
+      }
+    ]
+  },
+  {
+    "designator": "R6",
+    "block_name": "Gate_driver",
+    "value": "10R",
+    "search_query": "AXIAL 10R 1pct 0.25W",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "GATE_DRIVE"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GATE"
+      }
+    ]
+  },
+  {
+    "designator": "R7",
+    "block_name": "Gate_driver",
+    "value": "10k",
+    "search_query": "AXIAL 10k 1pct 0.25W",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "GATE"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "C6",
+    "block_name": "Threshold",
+    "value": "100nF",
+    "search_query": "K104K15X7RF5TH5",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  },
+  {
+    "designator": "C7",
+    "block_name": "Gate_driver",
+    "value": "100nF",
+    "search_query": "K104K15X7RF5TH5",
+    "pins": [
+      {
+        "pin_number": "1",
+        "name": "1",
+        "signal_name": "+5V_CLAMP"
+      },
+      {
+        "pin_number": "2",
+        "name": "2",
+        "signal_name": "GND"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2494 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/rklinkhammer/workspace/motor-interface-integrated/power-distro/power-distro.kicad_sch</source>
+    <date>2026-11-11T19:04:51</date>
+    <tool>Eeschema 10.0.8-10.0.8~ubuntu26.04.1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>4S LiPo to Zybo, monitor and four motor boards</title>
+        <company/>
+        <rev>B - THT / wired</rev>
+        <date>2026-11-11</date>
+        <source>power-distro.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/">
+      <title_block>
+        <title>Power-distro: staged startup and regenerative clamp</title>
+        <company/>
+        <rev>A-prototype</rev>
+        <date>2026-11-11</date>
+        <source>motor-bus.kicad_sch</source>
+        <comment number="1" value="Circuit only - no routed PCB; chassis parts and harness included"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="A101">
+      <value>MONITOR - already assembled</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="Monitor_existing" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>226646f1-1675-5e8c-84f5-eac997f731e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="A102">
+      <value>ZYBO Z7-20 - JP6 WALL</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="Zybo_Z7_20_existing" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed13879f-8d25-5c04-87f3-5e5981be8e22</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="A103">
+      <value>MOTOR BOARD 0</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="Motor_board_existing" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3e8eaa8b-2bf4-5c65-b6d6-4d611c0a4a40</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="A104">
+      <value>MOTOR BOARD 1</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="Motor_board_existing" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3184ff2f-bea1-5e80-bc68-83b67c4a28ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="A105">
+      <value>MOTOR BOARD 2</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="Motor_board_existing" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8537c92-d6bd-5aa3-b30e-e0b9bb174361</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="A106">
+      <value>MOTOR BOARD 3</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="Motor_board_existing" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>082c8193-5c51-565f-93be-add9ef150dd6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="BT101">
+      <value>Pack A - lower 2S</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="LiPo_2S" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a7a06bc6-dad3-500a-acc8-a40e6ef47973</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="BT102">
+      <value>Pack B - upper 2S</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="LiPo_2S" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7858b2ad-0715-5923-b76d-ab6baa29e70f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F101">
+      <value>MAIN FUSE - size to wiring</value>
+      <description>Fuse</description>
+      <fields>
+        <field name="ki_keywords">fuse</field>
+        <field name="ki_fp_filters">*Fuse*</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse</field>
+      </fields>
+      <libsource lib="PowerDistro" part="Fuse" description="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a215706a-d3b2-539e-b4cb-a07923906224</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F102">
+      <value>MONITOR - 1A provisional</value>
+      <description>Fuse</description>
+      <fields>
+        <field name="ki_keywords">fuse</field>
+        <field name="ki_fp_filters">*Fuse*</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse</field>
+      </fields>
+      <libsource lib="PowerDistro" part="Fuse" description="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e940e5cd-d677-556e-8af0-2d76c576c3fb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F103">
+      <value>ZYNQ INPUT - 3A provisional</value>
+      <description>Fuse</description>
+      <fields>
+        <field name="ki_keywords">fuse</field>
+        <field name="ki_fp_filters">*Fuse*</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse</field>
+      </fields>
+      <libsource lib="PowerDistro" part="Fuse" description="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>94208daa-8165-5a8a-b154-952de04894c7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F104">
+      <value>MOTOR INPUT - size to converter</value>
+      <description>Fuse</description>
+      <fields>
+        <field name="ki_keywords">fuse</field>
+        <field name="ki_fp_filters">*Fuse*</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse</field>
+      </fields>
+      <libsource lib="PowerDistro" part="Fuse" description="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>481c471e-5b5f-5263-b4d7-3e89230ac3ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="PS101">
+      <value>12V DC/DC - 20A target</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="DC_converter_external" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9e8009af-e41e-55b4-aafe-e85c946fd074</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="PS102">
+      <value>5V &gt;=3A DC/DC</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="System" part="DC_converter_external" description=""/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a605b0af-5a41-5a98-b2d3-64d396e8ba90</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW101">
+      <value>MASTER DC DISCONNECT</value>
+      <description>Single Pole Single Throw (SPST) switch</description>
+      <fields>
+        <field name="ki_keywords">switch lever</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Single Pole Single Throw (SPST) switch</field>
+      </fields>
+      <libsource lib="PowerDistro" part="SW_SPST" description="Single Pole Single Throw (SPST) switch"/>
+      <property name="ki_keywords" value="switch lever"/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="switch lever"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5c6d57e6-13b7-5640-90ac-3103caa56a61</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW102">
+      <value>ARM - existing NO button</value>
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="ki_keywords">switch normally-open pushbutton push-button</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <libsource lib="PowerDistro" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>305bf214-c266-52e0-b506-99bcc723febe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW103">
+      <value>STOP - existing NC button</value>
+      <description>Push button switch, push-to-open, generic, two pins</description>
+      <fields>
+        <field name="ki_keywords">switch normally-closed pushbutton push-button</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, push-to-open, generic, two pins</field>
+      </fields>
+      <libsource lib="PowerDistro" part="SW_Push_Open" description="Push button switch, push-to-open, generic, two pins"/>
+      <property name="ki_keywords" value="switch normally-closed pushbutton push-button"/>
+      <property name="Sheetname" value="power-distro"/>
+      <property name="Sheetfile" value="power-distro.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="switch normally-closed pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f2ae90be-e4fe-5b65-b47f-bf436729baa3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1">
+      <value>1uF_50V</value>
+      <footprint>Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</footprint>
+      <datasheet>https://www.vishay.com/docs/45171/kseries.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">Vishay</field>
+        <field name="MPN">K105M20X7RF53H5</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Multilayer Ceramic Capacitors MLCC - SMD/SMT</field>
+        <field name="Footprint">Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet">https://www.vishay.com/docs/45171/kseries.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="C0805C105K5RACTU" description=""/>
+      <property name="Manufacturer" value="Vishay"/>
+      <property name="MPN" value="K105M20X7RF53H5"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>dec075e8-b189-5085-9184-838e32fea342</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>1uF_50V</value>
+      <footprint>Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</footprint>
+      <datasheet>https://www.vishay.com/docs/45171/kseries.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">Vishay</field>
+        <field name="MPN">K105M20X7RF53H5</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Multilayer Ceramic Capacitors MLCC - SMD/SMT</field>
+        <field name="Footprint">Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet">https://www.vishay.com/docs/45171/kseries.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="C0805C105K5RACTU" description=""/>
+      <property name="Manufacturer" value="Vishay"/>
+      <property name="MPN" value="K105M20X7RF53H5"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>32e5d9b4-dc61-58b6-b4da-57ac16ad36ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>1uF_50V</value>
+      <footprint>Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</footprint>
+      <datasheet>https://www.vishay.com/docs/45171/kseries.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">Vishay</field>
+        <field name="MPN">K105M20X7RF53H5</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Multilayer Ceramic Capacitors MLCC - SMD/SMT</field>
+        <field name="Footprint">Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet">https://www.vishay.com/docs/45171/kseries.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="C0805C105K5RACTU" description=""/>
+      <property name="Manufacturer" value="Vishay"/>
+      <property name="MPN" value="K105M20X7RF53H5"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>49c2d982-7480-50c9-b1b2-dccd4b72005c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>1uF_50V</value>
+      <footprint>Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</footprint>
+      <datasheet>https://www.vishay.com/docs/45171/kseries.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">Vishay</field>
+        <field name="MPN">K105M20X7RF53H5</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Multilayer Ceramic Capacitors MLCC - SMD/SMT</field>
+        <field name="Footprint">Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet">https://www.vishay.com/docs/45171/kseries.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="C0805C105K5RACTU" description=""/>
+      <property name="Manufacturer" value="Vishay"/>
+      <property name="MPN" value="K105M20X7RF53H5"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>bebc709a-fb6d-58ec-b58d-4fb08afef4e7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100uF_16V</value>
+      <footprint>kicad-copilot:C278532_CAP-TH_BD5.0-P2.00-D0.8-FD</footprint>
+      <datasheet>https://lcsc.com/product-detail/Aluminum-Electrolytic-Capacitors-Leaded_PANASONIC-EEUFR1C101_C278532.html</datasheet>
+      <fields>
+        <field name="Manufacturer">PANASONIC(松下)</field>
+        <field name="MPN">EEUFR1C101</field>
+        <field name="LCSC Part">C278532</field>
+        <field name="ki_keywords">Aluminum Electrolytic Capacitors - Leaded</field>
+        <field name="Footprint">kicad-copilot:C278532_CAP-TH_BD5.0-P2.00-D0.8-FD</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Aluminum-Electrolytic-Capacitors-Leaded_PANASONIC-EEUFR1C101_C278532.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="EEUFR1C101" description=""/>
+      <property name="Manufacturer" value="PANASONIC(松下)"/>
+      <property name="MPN" value="EEUFR1C101"/>
+      <property name="LCSC Part" value="C278532"/>
+      <property name="ki_keywords" value="Aluminum Electrolytic Capacitors - Leaded"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Aluminum Electrolytic Capacitors - Leaded"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>b53ca135-ee21-57bb-a3be-8e4b2796c70d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100nF</value>
+      <footprint>Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</footprint>
+      <datasheet>https://www.vishay.com/docs/45171/kseries.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">Vishay</field>
+        <field name="MPN">K104K15X7RF5TH5</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Multilayer Ceramic Capacitors MLCC - SMD/SMT</field>
+        <field name="Footprint">Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet">https://www.vishay.com/docs/45171/kseries.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="C0805C104K5RACTU_C3018562" description=""/>
+      <property name="Manufacturer" value="Vishay"/>
+      <property name="MPN" value="K104K15X7RF5TH5"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>f771aabc-2f68-5a65-8904-1179369c0606</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>100nF</value>
+      <footprint>Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</footprint>
+      <datasheet>https://www.vishay.com/docs/45171/kseries.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">Vishay</field>
+        <field name="MPN">K104K15X7RF5TH5</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Multilayer Ceramic Capacitors MLCC - SMD/SMT</field>
+        <field name="Footprint">Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet">https://www.vishay.com/docs/45171/kseries.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="C0805C104K5RACTU_C3018562" description=""/>
+      <property name="Manufacturer" value="Vishay"/>
+      <property name="MPN" value="K104K15X7RF5TH5"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Multilayer Ceramic Capacitors MLCC - SMD/SMT"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>cad6fc3d-5f65-5e4e-86cb-056428a95b97</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>4700uF 35V</value>
+      <description>Polarized capacitor</description>
+      <fields>
+        <field name="ki_keywords">cap capacitor</field>
+        <field name="ki_fp_filters">CP_*</field>
+        <field name="MPN">EEUHD1V472</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <libsource lib="PowerDistro" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <property name="MPN" value="EEUHD1V472"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>32c14314-014c-5222-ba1d-2d4b1e7c9fef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>4700uF 35V</value>
+      <description>Polarized capacitor</description>
+      <fields>
+        <field name="ki_keywords">cap capacitor</field>
+        <field name="ki_fp_filters">CP_*</field>
+        <field name="MPN">EEUHD1V472</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <libsource lib="PowerDistro" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <property name="MPN" value="EEUHD1V472"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>e2013c59-bd7a-568d-9ca7-3827302409ab</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>4700uF 35V</value>
+      <description>Polarized capacitor</description>
+      <fields>
+        <field name="ki_keywords">cap capacitor</field>
+        <field name="ki_fp_filters">CP_*</field>
+        <field name="MPN">EEUHD1V472</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <libsource lib="PowerDistro" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <property name="MPN" value="EEUHD1V472"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>92dd0979-5d97-5b06-aaf5-ee43cab1989c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>STPS30100ST</value>
+      <footprint>kicad-copilot:C172485_TO-220-3_L10.0-W4.5-P2.54-L</footprint>
+      <datasheet>https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_STMicroelectronics_STPS30100ST_STMicroelectronics-STPS30100ST_C172485.html</datasheet>
+      <fields>
+        <field name="Manufacturer">ST(意法半导体)</field>
+        <field name="MPN">STPS30100ST</field>
+        <field name="LCSC Part">C172485</field>
+        <field name="ki_keywords">Schottky Barrier Diodes (SBD)</field>
+        <field name="Footprint">kicad-copilot:C172485_TO-220-3_L10.0-W4.5-P2.54-L</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_STMicroelectronics_STPS30100ST_STMicroelectronics-STPS30100ST_C172485.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="STPS30100ST" description=""/>
+      <property name="Manufacturer" value="ST(意法半导体)"/>
+      <property name="MPN" value="STPS30100ST"/>
+      <property name="LCSC Part" value="C172485"/>
+      <property name="ki_keywords" value="Schottky Barrier Diodes (SBD)"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Schottky Barrier Diodes (SBD)"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>bd5ae68d-164f-5e7e-afab-399cb13c33a8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>STPS30100ST_FLYBACK</value>
+      <footprint>kicad-copilot:C172485_TO-220-3_L10.0-W4.5-P2.54-L</footprint>
+      <datasheet>https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_STMicroelectronics_STPS30100ST_STMicroelectronics-STPS30100ST_C172485.html</datasheet>
+      <fields>
+        <field name="Manufacturer">ST(意法半导体)</field>
+        <field name="MPN">STPS30100ST</field>
+        <field name="LCSC Part">C172485</field>
+        <field name="ki_keywords">Schottky Barrier Diodes (SBD)</field>
+        <field name="Footprint">kicad-copilot:C172485_TO-220-3_L10.0-W4.5-P2.54-L</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_STMicroelectronics_STPS30100ST_STMicroelectronics-STPS30100ST_C172485.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="STPS30100ST" description=""/>
+      <property name="Manufacturer" value="ST(意法半导体)"/>
+      <property name="MPN" value="STPS30100ST"/>
+      <property name="LCSC Part" value="C172485"/>
+      <property name="ki_keywords" value="Schottky Barrier Diodes (SBD)"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Schottky Barrier Diodes (SBD)"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>4e696f84-3029-5769-835f-19f70a666924</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F1">
+      <value>5A 32V DC fuse</value>
+      <description>Fuse</description>
+      <fields>
+        <field name="ki_keywords">fuse</field>
+        <field name="ki_fp_filters">*Fuse*</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse</field>
+      </fields>
+      <libsource lib="PowerDistro" part="Fuse" description="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>199d2f60-34a1-56f0-b2a9-e802c1bd1cc9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F2">
+      <value>5A 32V DC fuse</value>
+      <description>Fuse</description>
+      <fields>
+        <field name="ki_keywords">fuse</field>
+        <field name="ki_fp_filters">*Fuse*</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse</field>
+      </fields>
+      <libsource lib="PowerDistro" part="Fuse" description="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>ab817a55-6dca-50c5-bada-d82a72409dd3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F3">
+      <value>5A 32V DC fuse</value>
+      <description>Fuse</description>
+      <fields>
+        <field name="ki_keywords">fuse</field>
+        <field name="ki_fp_filters">*Fuse*</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse</field>
+      </fields>
+      <libsource lib="PowerDistro" part="Fuse" description="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>c4cd611f-aef3-5666-bb97-9dbe5a911cac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F4">
+      <value>5A 32V DC fuse</value>
+      <description>Fuse</description>
+      <fields>
+        <field name="ki_keywords">fuse</field>
+        <field name="ki_fp_filters">*Fuse*</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse</field>
+      </fields>
+      <libsource lib="PowerDistro" part="Fuse" description="Fuse"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>228fd7c8-d43e-5992-ae02-1dd20d3793c6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>1714971</value>
+      <footprint>kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</datasheet>
+      <fields>
+        <field name="Manufacturer">Phoenix Contact(菲尼克斯)</field>
+        <field name="MPN">1714971</field>
+        <field name="LCSC Part">C92145</field>
+        <field name="ki_keywords">Screw terminal</field>
+        <field name="Footprint">kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="MKDS5_2-9.5" description=""/>
+      <property name="Manufacturer" value="Phoenix Contact(菲尼克斯)"/>
+      <property name="MPN" value="1714971"/>
+      <property name="LCSC Part" value="C92145"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>2ff1d376-5962-592f-b277-188101a668f1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>1714971</value>
+      <footprint>kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</datasheet>
+      <fields>
+        <field name="Manufacturer">Phoenix Contact(菲尼克斯)</field>
+        <field name="MPN">1714971</field>
+        <field name="LCSC Part">C92145</field>
+        <field name="ki_keywords">Screw terminal</field>
+        <field name="Footprint">kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="MKDS5_2-9.5" description=""/>
+      <property name="Manufacturer" value="Phoenix Contact(菲尼克斯)"/>
+      <property name="MPN" value="1714971"/>
+      <property name="LCSC Part" value="C92145"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>c0968753-8fa0-5164-8716-f9db23a673a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>1714971</value>
+      <footprint>kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</datasheet>
+      <fields>
+        <field name="Manufacturer">Phoenix Contact(菲尼克斯)</field>
+        <field name="MPN">1714971</field>
+        <field name="LCSC Part">C92145</field>
+        <field name="ki_keywords">Screw terminal</field>
+        <field name="Footprint">kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="MKDS5_2-9.5" description=""/>
+      <property name="Manufacturer" value="Phoenix Contact(菲尼克斯)"/>
+      <property name="MPN" value="1714971"/>
+      <property name="LCSC Part" value="C92145"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>857ec4f6-58fb-5346-be80-efd2232a3f20</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>1714971</value>
+      <footprint>kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</datasheet>
+      <fields>
+        <field name="Manufacturer">Phoenix Contact(菲尼克斯)</field>
+        <field name="MPN">1714971</field>
+        <field name="LCSC Part">C92145</field>
+        <field name="ki_keywords">Screw terminal</field>
+        <field name="Footprint">kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="MKDS5_2-9.5" description=""/>
+      <property name="Manufacturer" value="Phoenix Contact(菲尼克斯)"/>
+      <property name="MPN" value="1714971"/>
+      <property name="LCSC Part" value="C92145"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>5aadf2cb-fa6e-5b22-87ca-2a654f508448</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>1714971</value>
+      <footprint>kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</datasheet>
+      <fields>
+        <field name="Manufacturer">Phoenix Contact(菲尼克斯)</field>
+        <field name="MPN">1714971</field>
+        <field name="LCSC Part">C92145</field>
+        <field name="ki_keywords">Screw terminal</field>
+        <field name="Footprint">kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="MKDS5_2-9.5" description=""/>
+      <property name="Manufacturer" value="Phoenix Contact(菲尼克斯)"/>
+      <property name="MPN" value="1714971"/>
+      <property name="LCSC Part" value="C92145"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>56b0036b-0226-5b5a-b8b1-440e16016cae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>1714971</value>
+      <footprint>kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</datasheet>
+      <fields>
+        <field name="Manufacturer">Phoenix Contact(菲尼克斯)</field>
+        <field name="MPN">1714971</field>
+        <field name="LCSC Part">C92145</field>
+        <field name="ki_keywords">Screw terminal</field>
+        <field name="Footprint">kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="MKDS5_2-9.5" description=""/>
+      <property name="Manufacturer" value="Phoenix Contact(菲尼克斯)"/>
+      <property name="MPN" value="1714971"/>
+      <property name="LCSC Part" value="C92145"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>ac001d93-162e-5d1c-a20b-45bd0c8ec701</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>1714971</value>
+      <footprint>kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</datasheet>
+      <fields>
+        <field name="Manufacturer">Phoenix Contact(菲尼克斯)</field>
+        <field name="MPN">1714971</field>
+        <field name="LCSC Part">C92145</field>
+        <field name="ki_keywords">Screw terminal</field>
+        <field name="Footprint">kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="MKDS5_2-9.5" description=""/>
+      <property name="Manufacturer" value="Phoenix Contact(菲尼克斯)"/>
+      <property name="MPN" value="1714971"/>
+      <property name="LCSC Part" value="C92145"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>4f29bf5e-9ad8-5cdb-bf9e-5c00d1f7a7bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J8">
+      <value>1714971</value>
+      <footprint>kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</datasheet>
+      <fields>
+        <field name="Manufacturer">Phoenix Contact(菲尼克斯)</field>
+        <field name="MPN">1714971</field>
+        <field name="LCSC Part">C92145</field>
+        <field name="ki_keywords">Screw terminal</field>
+        <field name="Footprint">kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="MKDS5_2-9.5" description=""/>
+      <property name="Manufacturer" value="Phoenix Contact(菲尼克斯)"/>
+      <property name="MPN" value="1714971"/>
+      <property name="LCSC Part" value="C92145"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Screw terminal"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>e4b87c4b-28ef-58c5-8e25-97315a4a356a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>IRLZ44NPBF</value>
+      <footprint>kicad-copilot:C38774_TO-220-3_L10.0-W4.5-P2.54-T</footprint>
+      <datasheet>https://lcsc.com/product-detail/MOSFET_IR_IRLZ44NPBF_IRLZ44NPBF_C38774.html</datasheet>
+      <fields>
+        <field name="Manufacturer">Infineon(英飞凌)</field>
+        <field name="MPN">IRLZ44NPBF</field>
+        <field name="LCSC Part">C38774</field>
+        <field name="ki_keywords">MOSFETs</field>
+        <field name="Footprint">kicad-copilot:C38774_TO-220-3_L10.0-W4.5-P2.54-T</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/MOSFET_IR_IRLZ44NPBF_IRLZ44NPBF_C38774.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="IRLZ44NPBF" description=""/>
+      <property name="Manufacturer" value="Infineon(英飞凌)"/>
+      <property name="MPN" value="IRLZ44NPBF"/>
+      <property name="LCSC Part" value="C38774"/>
+      <property name="ki_keywords" value="MOSFETs"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="MOSFETs"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>edd73b1e-ebc4-5c0c-8933-088a920b87ad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>43.2k_1pct</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 43.2k_1pct 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Resistors</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="RC0805FR-0743K2L" description=""/>
+      <property name="Manufacturer" value="Specification only"/>
+      <property name="MPN" value="AXIAL 43.2k_1pct 1pct 0.25W"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Resistors"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Resistors"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>bca99a10-2209-5c00-b475-2583eb04e324</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>10k_1pct</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 10k 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Resistors</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="RC0805FR-0710KL" description=""/>
+      <property name="Manufacturer" value="Specification only"/>
+      <property name="MPN" value="AXIAL 10k 1pct 0.25W"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Resistors"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Resistors"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>ab98fb30-4755-5f1a-8722-9272501394a2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>432k_1pct</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 432k_1pct 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Resistors</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="RC0805FR-07432KL" description=""/>
+      <property name="Manufacturer" value="Specification only"/>
+      <property name="MPN" value="AXIAL 432k_1pct 1pct 0.25W"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Resistors"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Resistors"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>87758ffa-2684-5eba-a1cc-d39c63bccf3c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>4.7k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 4.7k 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Resistors</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="RC0805FR-074K7L" description=""/>
+      <property name="Manufacturer" value="Specification only"/>
+      <property name="MPN" value="AXIAL 4.7k 1pct 0.25W"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Resistors"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Resistors"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>a4ee112b-d49b-5260-8c82-4f160e58dae5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>1k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 1k 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Resistors</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="RC0805FR-071KL" description=""/>
+      <property name="Manufacturer" value="Specification only"/>
+      <property name="MPN" value="AXIAL 1k 1pct 0.25W"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Resistors"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Resistors"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>f9cc812b-bbf9-5d36-bbc4-9d344a6ece1e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>10R</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 10R 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Resistors</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="RC0805FR-0710RL" description=""/>
+      <property name="Manufacturer" value="Specification only"/>
+      <property name="MPN" value="AXIAL 10R 1pct 0.25W"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Resistors"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Resistors"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>c30b8799-85a5-51ba-a735-4be59998f8dc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>10k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</footprint>
+      <fields>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 10k 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+        <field name="ki_keywords">Resistors</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="RC0805FR-0710KL" description=""/>
+      <property name="Manufacturer" value="Specification only"/>
+      <property name="MPN" value="AXIAL 10k 1pct 0.25W"/>
+      <property name="LCSC Part" value=""/>
+      <property name="ki_keywords" value="Resistors"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Resistors"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>adab0266-5d62-5e77-91fb-61959928037c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>10R 25W</value>
+      <description>Resistor</description>
+      <fields>
+        <field name="ki_keywords">R res resistor</field>
+        <field name="ki_fp_filters">R_*</field>
+        <field name="MPN">RH02510R00FE02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="PowerDistro" part="R" description="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <property name="MPN" value="RH02510R00FE02"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>7087d5df-72b6-5b0a-ad53-f6a25419dbc1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>3R 100W 1%</value>
+      <description>Resistor</description>
+      <fields>
+        <field name="ki_keywords">R res resistor</field>
+        <field name="ki_fp_filters">R_*</field>
+        <field name="MPN">RH1003R000FJ01</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="PowerDistro" part="R" description="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <property name="MPN" value="RH1003R000FJ01"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>a1c0a5cd-15e9-59e2-996a-e264b4de1247</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>3R 100W 1%</value>
+      <description>Resistor</description>
+      <fields>
+        <field name="ki_keywords">R res resistor</field>
+        <field name="ki_fp_filters">R_*</field>
+        <field name="MPN">RH1003R000FJ01</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="PowerDistro" part="R" description="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <property name="MPN" value="RH1003R000FJ01"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>f29ba63e-4da7-5ff1-9705-01b8ae6be3df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>1k 1W</value>
+      <description>Resistor</description>
+      <fields>
+        <field name="ki_keywords">R res resistor</field>
+        <field name="ki_fp_filters">R_*</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="PowerDistro" part="R" description="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>7c48a169-2729-5542-9ef4-fb450500491d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>RUN - SPST 30A DC</value>
+      <description>Single Pole Single Throw (SPST) switch</description>
+      <fields>
+        <field name="ki_keywords">switch lever</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Single Pole Single Throw (SPST) switch</field>
+      </fields>
+      <libsource lib="PowerDistro" part="SW_SPST" description="Single Pole Single Throw (SPST) switch"/>
+      <property name="ki_keywords" value="switch lever"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="switch lever"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>1e8b926f-cd59-5eae-bba9-3d45d0da12a6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW2">
+      <value>PRECHARGE - NO 2A DC</value>
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="ki_keywords">switch normally-open pushbutton push-button</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <libsource lib="PowerDistro" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>3a698136-812d-5e4f-9056-59fac2f09ab5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>L7805CV</value>
+      <footprint>kicad-copilot:C111887_TO-220-3_L10.0-W4.5-P2.54-L</footprint>
+      <datasheet>https://lcsc.com/product-detail/Linear-Voltage-Regulators_STMicroelectronics_L7805CV_L7805CV_C111887.html</datasheet>
+      <fields>
+        <field name="Manufacturer">ST(意法半导体)</field>
+        <field name="MPN">L7805CV</field>
+        <field name="LCSC Part">C111887</field>
+        <field name="ki_keywords">Linear Voltage Regulators (LDO)</field>
+        <field name="Footprint">kicad-copilot:C111887_TO-220-3_L10.0-W4.5-P2.54-L</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Linear-Voltage-Regulators_STMicroelectronics_L7805CV_L7805CV_C111887.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="L7805CV" description=""/>
+      <property name="Manufacturer" value="ST(意法半导体)"/>
+      <property name="MPN" value="L7805CV"/>
+      <property name="LCSC Part" value="C111887"/>
+      <property name="ki_keywords" value="Linear Voltage Regulators (LDO)"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Linear Voltage Regulators (LDO)"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>6a7ddaed-ec59-5e81-bede-1727d308bad6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>LM393P</value>
+      <footprint>kicad-copilot:C5209_DIP-8_L10.1-W6.3-P2.54-LS7.6-BL-1</footprint>
+      <datasheet>https://lcsc.com/product-detail/Analog-Comparators_TI_LM393P_LM393P_C5209.html</datasheet>
+      <fields>
+        <field name="Manufacturer">TI(德州仪器)</field>
+        <field name="MPN">LM393P</field>
+        <field name="LCSC Part">C5209</field>
+        <field name="ki_keywords">Comparators</field>
+        <field name="Footprint">kicad-copilot:C5209_DIP-8_L10.1-W6.3-P2.54-LS7.6-BL-1</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Analog-Comparators_TI_LM393P_LM393P_C5209.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="LM393P" description=""/>
+      <property name="Manufacturer" value="TI(德州仪器)"/>
+      <property name="MPN" value="LM393P"/>
+      <property name="LCSC Part" value="C5209"/>
+      <property name="ki_keywords" value="Comparators"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Comparators"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>27e8da51-6444-59d4-9725-c7e59653b1b8 164a8025-c4cb-5080-91d8-418ce1bff1a9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="8"/>
+            <pin num="4"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>TL431BCLP</value>
+      <footprint>kicad-copilot:C1575567_TO-92-3_L4.9-W3.7-P1.27-L</footprint>
+      <datasheet>https://www.lcsc.com/datasheet/C1575567.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer">TI(德州仪器)</field>
+        <field name="MPN">TL431BCLP</field>
+        <field name="LCSC Part">C1575567</field>
+        <field name="ki_keywords">Voltage References</field>
+        <field name="Footprint">kicad-copilot:C1575567_TO-92-3_L4.9-W3.7-P1.27-L</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C1575567.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="TL431BCLP" description=""/>
+      <property name="Manufacturer" value="TI(德州仪器)"/>
+      <property name="MPN" value="TL431BCLP"/>
+      <property name="LCSC Part" value="C1575567"/>
+      <property name="ki_keywords" value="Voltage References"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Voltage References"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>29cef5b8-3613-5a49-ab65-f5e6634cba21</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>TC4420CPA</value>
+      <footprint>kicad-copilot:C48733_DIP-8_L9.8-W6.6-P2.54-LS7.6-BL</footprint>
+      <datasheet>https://lcsc.com/product-detail/MOS-Drivers_MICROCHIP_TC4420CPA_TC4420CPA_C48733.html</datasheet>
+      <fields>
+        <field name="Manufacturer">MICROCHIP(美国微芯)</field>
+        <field name="MPN">TC4420CPA</field>
+        <field name="LCSC Part">C48733</field>
+        <field name="ki_keywords">Gate Drive ICs</field>
+        <field name="Footprint">kicad-copilot:C48733_DIP-8_L9.8-W6.6-P2.54-LS7.6-BL</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/MOS-Drivers_MICROCHIP_TC4420CPA_TC4420CPA_C48733.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="kicad-copilot" part="TC4420CPA" description=""/>
+      <property name="Manufacturer" value="MICROCHIP(美国微芯)"/>
+      <property name="MPN" value="TC4420CPA"/>
+      <property name="LCSC Part" value="C48733"/>
+      <property name="ki_keywords" value="Gate Drive ICs"/>
+      <property name="Sheetname" value="Motor bus / THT surge clamp"/>
+      <property name="Sheetfile" value="motor-bus.kicad_sch"/>
+      <property name="ki_keywords" value="Gate Drive ICs"/>
+      <sheetpath names="/Motor bus / THT surge clamp/" tstamps="/0d8be521-dc71-5cf3-893d-8247b3f6c88c/"/>
+      <tstamps>ec862397-5251-5ae1-8ea3-1477b6262e6d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="PowerDistro" part="C_Polarized">
+      <description>Polarized capacitor</description>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PowerDistro" part="Fuse">
+      <description>Fuse</description>
+      <footprints>
+        <fp>*Fuse*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fuse</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PowerDistro" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PowerDistro" part="SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PowerDistro" part="SW_Push_Open">
+      <description>Push button switch, push-to-open, generic, two pins</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push_Open</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, push-to-open, generic, two pins</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PowerDistro" part="SW_SPST">
+      <description>Single Pole Single Throw (SPST) switch</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_SPST</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Single Pole Single Throw (SPST) switch</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="System" part="DC_converter_external">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">DC_converter_external</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN_POS" type="passive"/>
+        <pin num="2" name="VIN_NEG" type="passive"/>
+        <pin num="3" name="VOUT_POS" type="passive"/>
+        <pin num="4" name="VOUT_NEG" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="System" part="LiPo_2S">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">LiPo_2S</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="MAIN_POS" type="passive"/>
+        <pin num="2" name="MAIN_NEG" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="System" part="Monitor_existing">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">Monitor_existing</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="J1.1_VBAT" type="passive"/>
+        <pin num="2" name="J1.2_GND" type="passive"/>
+        <pin num="3" name="J10.3_PACK_A_POS" type="passive"/>
+        <pin num="4" name="J11.3_PACK_B_POS" type="passive"/>
+        <pin num="5" name="MON_J3-J6.1_3V3_OUT" type="passive"/>
+        <pin num="6" name="J8.1_ARM" type="passive"/>
+        <pin num="7" name="J9.1_STOP" type="passive"/>
+        <pin num="8" name="J8.2_J9.2_GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="System" part="Motor_board_existing">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">Motor_board_existing</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="J1.1_12V" type="passive"/>
+        <pin num="2" name="J1.2_GND" type="passive"/>
+        <pin num="3" name="J4.1_MON_3V3" type="passive"/>
+        <pin num="4" name="J3.1_FPGA_3V3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="System" part="Zybo_Z7_20_existing">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">Zybo_Z7_20_existing</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="J17_CENTER_5V" type="passive"/>
+        <pin num="2" name="J17_SHELL_GND" type="passive"/>
+        <pin num="3" name="PMOD_3V3_OUT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="C0805C104K5RACTU_C3018562">
+      <docs>https://www.vishay.com/docs/45171/kseries.pdf</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C0805C104K5RACTU_C3018562</field>
+        <field name="Footprint">Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet">https://www.vishay.com/docs/45171/kseries.pdf</field>
+        <field name="Description"/>
+        <field name="Manufacturer">Vishay</field>
+        <field name="MPN">K104K15X7RF5TH5</field>
+        <field name="LCSC Part"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="C0805C105K5RACTU">
+      <docs>https://www.vishay.com/docs/45171/kseries.pdf</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C0805C105K5RACTU</field>
+        <field name="Footprint">Capacitor_THT:C_Disc_D7.5mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet">https://www.vishay.com/docs/45171/kseries.pdf</field>
+        <field name="Description"/>
+        <field name="Manufacturer">Vishay</field>
+        <field name="MPN">K105M20X7RF53H5</field>
+        <field name="LCSC Part"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="EEUFR1C101">
+      <docs>https://lcsc.com/product-detail/Aluminum-Electrolytic-Capacitors-Leaded_PANASONIC-EEUFR1C101_C278532.html</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">EEUFR1C101</field>
+        <field name="Footprint">kicad-copilot:C278532_CAP-TH_BD5.0-P2.00-D0.8-FD</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Aluminum-Electrolytic-Capacitors-Leaded_PANASONIC-EEUFR1C101_C278532.html</field>
+        <field name="Description"/>
+        <field name="Manufacturer">PANASONIC(松下)</field>
+        <field name="MPN">EEUFR1C101</field>
+        <field name="LCSC Part">C278532</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="IRLZ44NPBF">
+      <docs>https://lcsc.com/product-detail/MOSFET_IR_IRLZ44NPBF_IRLZ44NPBF_C38774.html</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">IRLZ44NPBF</field>
+        <field name="Footprint">kicad-copilot:C38774_TO-220-3_L10.0-W4.5-P2.54-T</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/MOSFET_IR_IRLZ44NPBF_IRLZ44NPBF_C38774.html</field>
+        <field name="Description"/>
+        <field name="Manufacturer">Infineon(英飞凌)</field>
+        <field name="MPN">IRLZ44NPBF</field>
+        <field name="LCSC Part">C38774</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="passive"/>
+        <pin num="2" name="D" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="L7805CV">
+      <docs>https://lcsc.com/product-detail/Linear-Voltage-Regulators_STMicroelectronics_L7805CV_L7805CV_C111887.html</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">L7805CV</field>
+        <field name="Footprint">kicad-copilot:C111887_TO-220-3_L10.0-W4.5-P2.54-L</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Linear-Voltage-Regulators_STMicroelectronics_L7805CV_L7805CV_C111887.html</field>
+        <field name="Description"/>
+        <field name="Manufacturer">ST(意法半导体)</field>
+        <field name="MPN">L7805CV</field>
+        <field name="LCSC Part">C111887</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="OUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="LM393P">
+      <docs>https://lcsc.com/product-detail/Analog-Comparators_TI_LM393P_LM393P_C5209.html</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LM393P</field>
+        <field name="Footprint">kicad-copilot:C5209_DIP-8_L10.1-W6.3-P2.54-LS7.6-BL-1</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Analog-Comparators_TI_LM393P_LM393P_C5209.html</field>
+        <field name="Description"/>
+        <field name="Manufacturer">TI(德州仪器)</field>
+        <field name="MPN">LM393P</field>
+        <field name="LCSC Part">C5209</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1OUT" type="open_collector"/>
+        <pin num="2" name="1IN-" type="input"/>
+        <pin num="3" name="1IN+" type="input"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="2IN+" type="input"/>
+        <pin num="6" name="2IN-" type="input"/>
+        <pin num="7" name="2OUT" type="open_collector"/>
+        <pin num="8" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="MKDS5_2-9.5">
+      <docs>https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</docs>
+      <fields>
+        <field name="Reference">CN</field>
+        <field name="Value">MKDS5/2-9.5</field>
+        <field name="Footprint">kicad-copilot:C92145_CONN-TH_MKDS5-2-9.5</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_Phoenix-Contact_MKDS5-2-9-5_MKDS-5-2-9-5_C92145.html</field>
+        <field name="Description"/>
+        <field name="Manufacturer">Phoenix Contact(菲尼克斯)</field>
+        <field name="MPN">1714971</field>
+        <field name="LCSC Part">C92145</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="RC0805FR-0710KL">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0805FR-0710KL</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 10k 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="RC0805FR-0710RL">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0805FR-0710RL</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 10R 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="RC0805FR-071KL">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0805FR-071KL</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 1k 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="RC0805FR-07432KL">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0805FR-07432KL</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 432k_1pct 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="RC0805FR-0743K2L">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0805FR-0743K2L</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 43.2k_1pct 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="RC0805FR-074K7L">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0805FR-074K7L</field>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer">Specification only</field>
+        <field name="MPN">AXIAL 4.7k 1pct 0.25W</field>
+        <field name="LCSC Part"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="STPS30100ST">
+      <docs>https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_STMicroelectronics_STPS30100ST_STMicroelectronics-STPS30100ST_C172485.html</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">STPS30100ST</field>
+        <field name="Footprint">kicad-copilot:C172485_TO-220-3_L10.0-W4.5-P2.54-L</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_STMicroelectronics_STPS30100ST_STMicroelectronics-STPS30100ST_C172485.html</field>
+        <field name="Description"/>
+        <field name="Manufacturer">ST(意法半导体)</field>
+        <field name="MPN">STPS30100ST</field>
+        <field name="LCSC Part">C172485</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="TC4420CPA">
+      <docs>https://lcsc.com/product-detail/MOS-Drivers_MICROCHIP_TC4420CPA_TC4420CPA_C48733.html</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TC4420CPA</field>
+        <field name="Footprint">kicad-copilot:C48733_DIP-8_L9.8-W6.6-P2.54-LS7.6-BL</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/MOS-Drivers_MICROCHIP_TC4420CPA_TC4420CPA_C48733.html</field>
+        <field name="Description"/>
+        <field name="Manufacturer">MICROCHIP(美国微芯)</field>
+        <field name="MPN">TC4420CPA</field>
+        <field name="LCSC Part">C48733</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="INPUT" type="input"/>
+        <pin num="3" name="NC" type="passive"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="OUTPUT/2" type="passive"/>
+        <pin num="7" name="OUTPUT" type="output"/>
+        <pin num="8" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="kicad-copilot" part="TL431BCLP">
+      <docs>https://www.lcsc.com/datasheet/C1575567.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TL431BCLP</field>
+        <field name="Footprint">kicad-copilot:C1575567_TO-92-3_L4.9-W3.7-P1.27-L</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C1575567.pdf</field>
+        <field name="Description"/>
+        <field name="Manufacturer">TI(德州仪器)</field>
+        <field name="MPN">TL431BCLP</field>
+        <field name="LCSC Part">C1575567</field>
+      </fields>
+      <pins>
+        <pin num="1" name="REF" type="passive"/>
+        <pin num="2" name="ANODE" type="passive"/>
+        <pin num="3" name="CATHODE" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="PowerDistro">
+      <uri>${KIPRJMOD}/PowerDistro.kicad_sym</uri>
+    </library>
+    <library logical="System">
+      <uri>${KIPRJMOD}/System.kicad_sym</uri>
+    </library>
+    <library logical="kicad-copilot">
+      <uri>${KIPRJMOD}/kicad-copilot.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/ARM_CONTACT" class="Default">
+      <node ref="A101" pin="6" pinfunction="J8.1_ARM_6" pintype="passive"/>
+      <node ref="SW102" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/FPGA_3V3" class="Default">
+      <node ref="A102" pin="3" pinfunction="PMOD_3V3_OUT_3" pintype="passive"/>
+      <node ref="A103" pin="4" pinfunction="J3.1_FPGA_3V3_4" pintype="passive"/>
+      <node ref="A104" pin="4" pinfunction="J3.1_FPGA_3V3_4" pintype="passive"/>
+      <node ref="A105" pin="4" pinfunction="J3.1_FPGA_3V3_4" pintype="passive"/>
+      <node ref="A106" pin="4" pinfunction="J3.1_FPGA_3V3_4" pintype="passive"/>
+    </net>
+    <net code="3" name="/FUSED_PACK" class="Default">
+      <node ref="F101" pin="2" pintype="passive"/>
+      <node ref="SW101" pin="1" pinfunction="A_1" pintype="passive"/>
+    </net>
+    <net code="4" name="/MON_3V3" class="Default">
+      <node ref="A101" pin="5" pinfunction="MON_J3-J6.1_3V3_OUT_5" pintype="passive"/>
+      <node ref="A103" pin="3" pinfunction="J4.1_MON_3V3_3" pintype="passive"/>
+      <node ref="A104" pin="3" pinfunction="J4.1_MON_3V3_3" pintype="passive"/>
+      <node ref="A105" pin="3" pinfunction="J4.1_MON_3V3_3" pintype="passive"/>
+      <node ref="A106" pin="3" pinfunction="J4.1_MON_3V3_3" pintype="passive"/>
+    </net>
+    <net code="5" name="/MON_VBAT" class="Default">
+      <node ref="A101" pin="1" pinfunction="J1.1_VBAT_1" pintype="passive"/>
+      <node ref="F102" pin="2" pintype="passive"/>
+    </net>
+    <net code="6" name="/MOTOR_VIN" class="Default">
+      <node ref="F104" pin="2" pintype="passive"/>
+      <node ref="PS101" pin="1" pinfunction="VIN_POS_1" pintype="passive"/>
+    </net>
+    <net code="7" name="/Motor bus / THT surge clamp/+5V_CLAMP" class="Default">
+      <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="OUT_3" pintype="power_out"/>
+      <node ref="U2" pin="8" pinfunction="VCC_8" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="VDD_1" pintype="power_in"/>
+      <node ref="U4" pin="8" pinfunction="VDD_8" pintype="power_in"/>
+    </net>
+    <net code="8" name="/Motor bus / THT surge clamp/BLOCKED12" class="Default">
+      <node ref="D1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="9" name="/Motor bus / THT surge clamp/CLAMP_CMD" class="Default">
+      <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="1OUT_1" pintype="open_collector"/>
+      <node ref="U4" pin="2" pinfunction="INPUT_2" pintype="input"/>
+    </net>
+    <net code="10" name="/Motor bus / THT surge clamp/DUMP_DRAIN" class="Default">
+      <node ref="D2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J8" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="D_2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+    <net code="11" name="/Motor bus / THT surge clamp/GATE" class="Default">
+      <node ref="Q1" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R7" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="12" name="/Motor bus / THT surge clamp/GATE_DRIVE" class="Default">
+      <node ref="R6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="OUTPUT/2_6" pintype="passive"/>
+      <node ref="U4" pin="7" pinfunction="OUTPUT_7" pintype="output"/>
+    </net>
+    <net code="13" name="/Motor bus / THT surge clamp/MOTOR_BUS" class="Default">
+      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="F2" pin="1" pintype="passive"/>
+      <node ref="F3" pin="1" pintype="passive"/>
+      <node ref="F4" pin="1" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="B_2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="IN_1" pintype="power_in"/>
+    </net>
+    <net code="14" name="/Motor bus / THT surge clamp/PRE_R" class="Default">
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="15" name="/Motor bus / THT surge clamp/SENSE" class="Default">
+      <node ref="R1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="1IN+_3" pintype="input"/>
+    </net>
+    <net code="16" name="/Motor bus / THT surge clamp/VREF" class="Default">
+      <node ref="R5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="1IN-_2" pintype="input"/>
+      <node ref="U2" pin="6" pinfunction="2IN-_6" pintype="input"/>
+      <node ref="U3" pin="1" pinfunction="REF_1" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="CATHODE_3" pintype="passive"/>
+    </net>
+    <net code="17" name="/PACK_MID" class="Default">
+      <node ref="A101" pin="3" pinfunction="J10.3_PACK_A_POS_3" pintype="passive"/>
+      <node ref="BT101" pin="1" pinfunction="MAIN_POS_1" pintype="passive"/>
+      <node ref="BT102" pin="2" pinfunction="MAIN_NEG_2" pintype="passive"/>
+    </net>
+    <net code="18" name="/PACK_PLUS" class="Default">
+      <node ref="A101" pin="4" pinfunction="J11.3_PACK_B_POS_4" pintype="passive"/>
+      <node ref="BT102" pin="1" pinfunction="MAIN_POS_1" pintype="passive"/>
+      <node ref="F101" pin="1" pintype="passive"/>
+    </net>
+    <net code="19" name="/STOP_CONTACT" class="Default">
+      <node ref="A101" pin="7" pinfunction="J9.1_STOP_7" pintype="passive"/>
+      <node ref="SW103" pin="1" pinfunction="A_1" pintype="passive"/>
+    </net>
+    <net code="20" name="/VBAT_SWITCHED" class="Default">
+      <node ref="F102" pin="1" pintype="passive"/>
+      <node ref="F103" pin="1" pintype="passive"/>
+      <node ref="F104" pin="1" pintype="passive"/>
+      <node ref="SW101" pin="2" pinfunction="B_2" pintype="passive"/>
+    </net>
+    <net code="21" name="/ZYNQ_5V" class="Default">
+      <node ref="A102" pin="1" pinfunction="J17_CENTER_5V_1" pintype="passive"/>
+      <node ref="PS102" pin="3" pinfunction="VOUT_POS_3" pintype="passive"/>
+    </net>
+    <net code="22" name="/ZYNQ_VIN" class="Default">
+      <node ref="F103" pin="2" pintype="passive"/>
+      <node ref="PS102" pin="1" pinfunction="VIN_POS_1" pintype="passive"/>
+    </net>
+    <net code="23" name="GND" class="Default">
+      <node ref="A101" pin="2" pinfunction="J1.2_GND_2" pintype="passive"/>
+      <node ref="A101" pin="8" pinfunction="J8.2_J9.2_GND_8" pintype="passive"/>
+      <node ref="A102" pin="2" pinfunction="J17_SHELL_GND_2" pintype="passive"/>
+      <node ref="A103" pin="2" pinfunction="J1.2_GND_2" pintype="passive"/>
+      <node ref="A104" pin="2" pinfunction="J1.2_GND_2" pintype="passive"/>
+      <node ref="A105" pin="2" pinfunction="J1.2_GND_2" pintype="passive"/>
+      <node ref="A106" pin="2" pinfunction="J1.2_GND_2" pintype="passive"/>
+      <node ref="BT101" pin="2" pinfunction="MAIN_NEG_2" pintype="passive"/>
+      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="PS101" pin="2" pinfunction="VIN_NEG_2" pintype="passive"/>
+      <node ref="PS101" pin="4" pinfunction="VOUT_NEG_4" pintype="passive"/>
+      <node ref="PS102" pin="2" pinfunction="VIN_NEG_2" pintype="passive"/>
+      <node ref="PS102" pin="4" pinfunction="VOUT_NEG_4" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="S_3" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="SW102" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="SW103" pin="2" pinfunction="B_2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U2" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U2" pin="5" pinfunction="2IN+_5" pintype="input"/>
+      <node ref="U3" pin="2" pinfunction="ANODE_2" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U4" pin="5" pinfunction="GND_5" pintype="power_in"/>
+    </net>
+    <net code="24" name="M0_PWR" class="Default">
+      <node ref="A103" pin="1" pinfunction="J1.1_12V_1" pintype="passive"/>
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="25" name="M1_PWR" class="Default">
+      <node ref="A104" pin="1" pinfunction="J1.1_12V_1" pintype="passive"/>
+      <node ref="F2" pin="2" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="26" name="M2_PWR" class="Default">
+      <node ref="A105" pin="1" pinfunction="J1.1_12V_1" pintype="passive"/>
+      <node ref="F3" pin="2" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="27" name="M3_PWR" class="Default">
+      <node ref="A106" pin="1" pinfunction="J1.1_12V_1" pintype="passive"/>
+      <node ref="F4" pin="2" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="28" name="VIN12" class="Default">
+      <node ref="D1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D1" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="PS101" pin="3" pinfunction="VOUT_POS_3" pintype="passive"/>
+    </net>
+    <net code="29" name="unconnected-(U2B-2OUT-Pad7)" class="Default">
+      <node ref="U2" pin="7" pinfunction="2OUT_7" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(U4-NC-Pad3)" class="Default">
+      <node ref="U4" pin="3" pinfunction="NC_3" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

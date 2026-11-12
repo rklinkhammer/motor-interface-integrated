@@ -1,0 +1,18 @@
+References,Quantity,Prototype replacement,Where,Notes
+R1,1,"43.2k ohm 1% axial metal film >=0.25W",Solderless control,Same value/tolerance as circuit
+R2,1,"10k ohm 1% axial metal film >=0.25W",Solderless control,Same value/tolerance as circuit
+R3,1,"432k ohm 1% axial metal film >=0.25W",Solderless control,Do not substitute 43.2k
+R4,1,"4.7k ohm 1% axial metal film >=0.25W",Solderless control,Same value/tolerance as circuit
+R5,1,"1k ohm 1% axial metal film >=0.25W",Solderless control,Same value/tolerance as circuit
+C6,1,"100nF X7R radial ceramic >=25V",Solderless control,Nonpolarized; bend leads to 3-row pitch
+U2,1,LM393P DIP8,Solderless control,Same part as circuit
+U3,1,TL431BCLP TO92 plus numbered adapter if needed,Solderless control,Same 0.5% reference grade; do not substitute package pinout
+R6,1,"10 ohm axial >=0.25W",Soldered gate island,At Q1 gate
+R7,1,"10k ohm axial >=0.25W",Soldered gate island,At Q1 gate-source
+C1-C4,4,"1uF X7R radial ceramic 50V",Soldered gate island,Replace original SMD form only
+C7,1,"100nF X7R radial ceramic >=25V",Soldered gate island,Directly at U4 supply pins
+Breadboard,1,830 contacts with 5-hole strips,Solderless control,Only first 30 rows used; side rails unused
+Jumpers,13,Insulated solid-core breadboard jumpers,Solderless control,Use exact endpoints in jumpers.csv
+Boundary leads,4,Insulated low-current leads,Control to soldered island,Ground is Kelvin return not motor-current path
+Perfboard,1,Isolated-pad board for low-current gate/supply wiring,Soldered gate island,Heavy current uses separate wire or busbars
+Other circuit parts,1,Unchanged original BOM and system BOM,Offboard power assembly,No electrical substitutions for power components implied

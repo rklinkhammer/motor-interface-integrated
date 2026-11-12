@@ -1,0 +1,145 @@
+[
+  {
+    "designator": "SW1",
+    "value": "RUN - SPST 30A DC",
+    "nets": [
+      "BLOCKED12",
+      "MOTOR_BUS"
+    ],
+    "kind": "passive",
+    "mpn": "",
+    "note": "external harness / chassis mounted"
+  },
+  {
+    "designator": "SW2",
+    "value": "PRECHARGE - NO 2A DC",
+    "nets": [
+      "BLOCKED12",
+      "PRE_R"
+    ],
+    "kind": "passive",
+    "mpn": "",
+    "note": "external harness / chassis mounted"
+  },
+  {
+    "designator": "R8",
+    "value": "10R 25W",
+    "nets": [
+      "PRE_R",
+      "MOTOR_BUS"
+    ],
+    "kind": "passive",
+    "mpn": "RH02510R00FE02",
+    "note": "external harness / chassis mounted"
+  },
+  {
+    "designator": "C8",
+    "value": "4700uF 35V",
+    "nets": [
+      "MOTOR_BUS",
+      "GND"
+    ],
+    "kind": "passive",
+    "mpn": "EEUHD1V472",
+    "note": "external electrolytic; pin 1 POSITIVE; check ripple capability"
+  },
+  {
+    "designator": "C9",
+    "value": "4700uF 35V",
+    "nets": [
+      "MOTOR_BUS",
+      "GND"
+    ],
+    "kind": "passive",
+    "mpn": "EEUHD1V472",
+    "note": "external parallel capacitor; pin 1 POSITIVE"
+  },
+  {
+    "designator": "C10",
+    "value": "4700uF 35V",
+    "nets": [
+      "MOTOR_BUS",
+      "GND"
+    ],
+    "kind": "passive",
+    "mpn": "EEUHD1V472",
+    "note": "external parallel capacitor; pin 1 POSITIVE"
+  },
+  {
+    "designator": "R9",
+    "value": "3R 100W 1%",
+    "nets": [
+      "MOTOR_BUS",
+      "DUMP_DRAIN"
+    ],
+    "kind": "passive",
+    "mpn": "RH1003R000FJ01",
+    "note": "external harness / chassis mounted"
+  },
+  {
+    "designator": "R10",
+    "value": "3R 100W 1%",
+    "nets": [
+      "MOTOR_BUS",
+      "DUMP_DRAIN"
+    ],
+    "kind": "passive",
+    "mpn": "RH1003R000FJ01",
+    "note": "external harness / chassis mounted"
+  },
+  {
+    "designator": "R11",
+    "value": "1k 1W",
+    "nets": [
+      "MOTOR_BUS",
+      "GND"
+    ],
+    "kind": "passive",
+    "mpn": "",
+    "note": "external discharge resistor, flameproof"
+  },
+  {
+    "designator": "F1",
+    "value": "5A 32V DC fuse",
+    "nets": [
+      "MOTOR_BUS",
+      "M0_PWR"
+    ],
+    "kind": "passive",
+    "mpn": "",
+    "note": "external inline automotive fuse and holder; provisional rating"
+  },
+  {
+    "designator": "F2",
+    "value": "5A 32V DC fuse",
+    "nets": [
+      "MOTOR_BUS",
+      "M1_PWR"
+    ],
+    "kind": "passive",
+    "mpn": "",
+    "note": "external inline automotive fuse and holder; provisional rating"
+  },
+  {
+    "designator": "F3",
+    "value": "5A 32V DC fuse",
+    "nets": [
+      "MOTOR_BUS",
+      "M2_PWR"
+    ],
+    "kind": "passive",
+    "mpn": "",
+    "note": "external inline automotive fuse and holder; provisional rating"
+  },
+  {
+    "designator": "F4",
+    "value": "5A 32V DC fuse",
+    "nets": [
+      "MOTOR_BUS",
+      "M3_PWR"
+    ],
+    "kind": "passive",
+    "mpn": "",
+    "note": "external inline automotive fuse and holder; provisional rating"
+  }
+]

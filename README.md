@@ -89,3 +89,9 @@ Fabrication stackup review and electrical/thermal validation are pending.
 PCB is routed and DRC-clean (0 violations, 0 unconnected; DevKitC footprint
 geometry verification pending). Nothing is released; the archived two-motor
 board is superseded, not qualified.
+
+## Power distribution prototype
+
+[power-distro](power-distro/README.md) contains the editable KiCad LiPo-to-Zybo/monitor/four-motor-board circuit,
+including through-hole surge-clamp and fused distribution, BOM, manual precharge/staged-startup procedure and
+validation evidence. Circuit/ERC checked; not routed or hardware qualified.

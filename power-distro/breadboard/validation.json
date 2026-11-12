@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "schematic_sha256": "9aa870f506698bc169cdba114b720f04feb5edea2ec1ed1d63b6b27ca92859e9",
+  "checks": [
+    "one lead per hole",
+    "five-hole strip connectivity",
+    "no shorts between schematic nets",
+    "every intended common net joined",
+    "unused U2.7 isolated"
+  ],
+  "pin_count": 23,
+  "jumper_count": 13,
+  "scope": "Only solderless comparator/reference section; offboard construction requires physical verification"
+}

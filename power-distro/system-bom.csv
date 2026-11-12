@@ -1,0 +1,18 @@
+Reference,Qty,Description,Status,Notes
+BT101,1,Pack A - lower 2S,existing battery,Main leads; no balance-ground return
+BT102,1,Pack B - upper 2S,existing battery,Pack A positive joins pack B negative with heavy wire
+F101,1,MAIN FUSE - size to wiring,new wired,At battery positive; value pending actual input budget
+SW101,1,MASTER DC DISCONNECT,new wired,DC rating and wire-current capability required
+F102,1,MONITOR - 1A provisional,new wired,Verify monitor input/inrush and wire protection
+A101,1,MONITOR - already assembled,existing board,Onboard RECOM 5V and ESP32 3V3; MAX706/permit gate already present
+F103,1,ZYNQ INPUT - 3A provisional,new wired,Input side fuse; verify converter inrush
+PS102,1,5V >=3A DC/DC,new external module,"Selection pending; full 4S input; screw/wire or THT terminals, no hand SMD"
+A102,1,ZYBO Z7-20 - JP6 WALL,existing board,Onboard SW4 power and SW0 maintenance; never connect 12V
+SW102,1,ARM - existing NO button,existing switch,"Monitor J8; request only, not a power switch"
+SW103,1,STOP - existing NC button,existing switch,Monitor J9; keep series STOP harness on monitor/motors
+F104,1,MOTOR INPUT - size to converter,new wired,"Input fuse not output 20A; allow boost/input losses, coordinate cable"
+PS101,1,12V DC/DC - 20A target,new external module,Full loaded 4S input range; buck-boost if regulated 12V required at low battery; model pending
+A103,1,MOTOR BOARD 0,existing board,Retain all original MON/FPGA signal harnesses; local L7805 powers encoder
+A104,1,MOTOR BOARD 1,existing board,Retain all original MON/FPGA signal harnesses; local L7805 powers encoder
+A105,1,MOTOR BOARD 2,existing board,Retain all original MON/FPGA signal harnesses; local L7805 powers encoder
+A106,1,MOTOR BOARD 3,existing board,Retain all original MON/FPGA signal harnesses; local L7805 powers encoder

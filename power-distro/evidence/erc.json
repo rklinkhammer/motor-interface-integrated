@@ -1,0 +1,41 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-11T19:04:50",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/ccd3a008-0f53-5c40-8aa0-46f31bc881e1",
+            "violations": []
+        },
+        {
+            "path": "/Motor bus / THT surge clamp/",
+            "uuid_path": "/ccd3a008-0f53-5c40-8aa0-46f31bc881e1/0d8be521-dc71-5cf3-893d-8247b3f6c88c",
+            "violations": []
+        }
+    ],
+    "source": "power-distro.kicad_sch"
+}
