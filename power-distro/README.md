@@ -5,7 +5,7 @@ three existing board types: **Zybo Z7-20, one monitor, and four motor boards**.
 It reuses their onboard power and protection circuitry. The previous clamp-only
 revision is retained in `archive/rev-a-clamp-only/` for reference.
 
-Open [power-distro.kicad_pro](power-distro.kicad_pro). The root schematic is the
+Open [power-distrkicao.kicad_pro](power-distro.kicad_pro). The root schematic is the
 complete system; its child sheet contains the motor-bus surge circuit.
 
 - [Complete system drawing](exports/power-distro.svg)
