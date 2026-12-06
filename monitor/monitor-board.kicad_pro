@@ -561,7 +561,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "monitor-board.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
