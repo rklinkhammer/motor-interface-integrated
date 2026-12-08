@@ -39,15 +39,15 @@ returns must not rely on signal-harness ground wires.
 |---|---|
 | Battery | Two 2S LiPo packs connected in series |
 | Main protection/disconnect | 30 A fuse followed by heavy-duty switch on battery positive |
-| Main converter | DROK buck-boost, advertised 20 A / 240 W, set to 12 V; exact model not recorded |
+| Main converter | DROK buck-boost, advertised 20 A / 240 W, set to 12 V; ASIN B0B6VK97KR |
 | Distribution | Four motor-board feeds, one monitor feed, one 5 V converter feed |
 | Logic converter | DC/DC buck, 5 V output, advertised 5 A; exact model not recorded |
 | Branch protection / wiring | Individual branch fuses, wire gauges, terminal ratings and return layout not specified |
-| Battery sensing | Connection of monitor J10/J11 to the series midpoint/full battery not yet confirmed |
+| Battery sensing | J10/J11 currently disconnected (owner confirmed) |
 | Regeneration | Converter reverse-energy behavior and any installed bus clamp not yet confirmed |
 
 Supplying the monitor with regulated 12 V does not itself provide raw battery
-voltage measurement. Its separate battery-sense wiring must be recorded before
+voltage measurement. J10/J11 are currently disconnected. Its separate battery-sense wiring must be connected and checked before
 battery monitoring can be treated as operational. If those sense leads remain
 connected upstream of the switch, opening the switch does not disconnect them.
 
@@ -75,3 +75,40 @@ local TVS protection. Their carrier-mounted C9 remains part of the motor assembl
 
 See [project status](../../dmotor/docs/system_status.md) and
 [next steps](../../dmotor/docs/system_bringup_plan.md) for staged bring-up.
+
+## Balance-plug sensing connections
+
+Confirmed against Rev B PCB pads and circuit intent: J10 and J11 are vertical
+3-position JST-XH, 2.50 mm pitch. **Only pin 3 is electrically connected**;
+pins 1 and 2 remain isolated NC pads, even if a three-wire plug is inserted.
+
+Define lower pack A as the pack whose negative is the battery-string negative;
+upper pack B negative joins A positive at the series midpoint.
+
+| Connector | Balance plug | Required wire at board pin 3 | Voltage relative to string negative, fully charged |
+|---|---|---|---|
+| J10 | Lower pack A | Pack A positive / series midpoint | 8.4 V |
+| J11 | Upper pack B | Pack B positive / full-string positive | 16.8 V |
+
+Direct mating is appropriate only if the actual battery connector and polarity
+match this assignment. Verify with a meter; connector fit or wire color alone
+does not establish pin order. Do not add ground connections to the NC pins:
+the upper pack's local negative is the series midpoint, not system ground.
+Monitor GND must have a verified reference to battery-string negative through
+the intended power-return wiring; converter isolation/common-negative behavior
+has not been established from a manufacturer datasheet.
+
+This measures each **2S pack total** (lower = midpoint; upper = full minus
+midpoint), not individual cells, and it does not balance or charge the packs.
+Balance leads remain battery-live with the master switch off. Disconnect them
+for service; preserve the main return when sensing is connected.
+
+## Main converter identification
+
+Owner's [Amazon product link](https://www.amazon.com/dp/B0B6VK97KR) identifies
+DROK ASIN **B0B6VK97KR**. Amazon could not be fetched during this review.
+[Matching-ASIN listing](https://www.desertcart.in/products/471482560-drok-boost-buck-converter-9v-36v-to-12v-20a-240w)
+corroborates the advertised **9–36 V input, fixed 12 V output, 20 A / 240 W**.
+These are listing ratings. Continuous capacity at the installation's input voltage,
+thermal conditions, input/output ground relationship and tolerance of regenerative
+energy remain unverified; no reverse-energy handling is inferred from “buck-boost.”
