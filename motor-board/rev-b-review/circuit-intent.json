@@ -1,0 +1,426 @@
+{
+  "C1": {
+    "1": "BUS12",
+    "2": "GND"
+  },
+  "C10": {
+    "1": "VM",
+    "2": "GND"
+  },
+  "C2": {
+    "1": "BUS12",
+    "2": "GND"
+  },
+  "C3": {
+    "1": "DRV_3V3",
+    "2": "GND"
+  },
+  "C4": {
+    "1": "+3V3",
+    "2": "GND"
+  },
+  "C5": {
+    "1": "ENC_3V3",
+    "2": "GND"
+  },
+  "C6": {
+    "1": "IPROPI_F",
+    "2": "GND"
+  },
+  "C7": {
+    "1": "+5V",
+    "2": "GND"
+  },
+  "C8": {
+    "1": "BUS12",
+    "2": "GND"
+  },
+  "C9": {
+    "1": "VM",
+    "2": "GND"
+  },
+  "D1": {
+    "1": "BUS12",
+    "2": "GND"
+  },
+  "D2": {
+    "1": "VM",
+    "2": "GND"
+  },
+  "J1": {
+    "1": "VIN_RAW",
+    "2": "GND"
+  },
+  "J2": {
+    "1": "OUT1",
+    "2": "OUT2"
+  },
+  "J3": {
+    "1": "FPGA_3V3",
+    "2": "PWM",
+    "3": "DIR",
+    "4": "QA_3V3",
+    "5": "QB_3V3",
+    "6": "GND"
+  },
+  "J4": {
+    "1": "+3V3",
+    "10": "STOP_CHAIN",
+    "2": "GND",
+    "3": "SDA",
+    "4": "SCL",
+    "5": "ALERT",
+    "6": "NFAULT_MON",
+    "7": "PERMIT",
+    "8": "IPROPI_F",
+    "9": "STOP_CHAIN"
+  },
+  "J5": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "QA_5",
+    "4": "QB_5"
+  },
+  "J6": {
+    "1": "BENCH_3V3",
+    "2": "GND"
+  },
+  "JP10": {
+    "1": "ITRIP",
+    "2": "ITRIP_R"
+  },
+  "JP11": {
+    "1": "GND",
+    "2": "MODE",
+    "3": "MODE_IND"
+  },
+  "JP12": {
+    "1": "GND",
+    "2": "SR",
+    "3": "SR_MED"
+  },
+  "JP13": {
+    "1": "DIAG_NORMAL",
+    "2": "DIAG_SET",
+    "3": "DIAG_TEST"
+  },
+  "JP14": {
+    "1": "NFAULT",
+    "2": "NFAULT_MON"
+  },
+  "JP15": {
+    "1": "IPROPI",
+    "2": "IPROPI_LINK"
+  },
+  "JP16": {
+    "1": "BENCH_EN_HI",
+    "2": "BENCH_EN",
+    "3": "GND"
+  },
+  "JP17": {
+    "1": "BENCH_PH_HI",
+    "2": "BENCH_PH",
+    "3": "GND"
+  },
+  "JP18": {
+    "1": "BENCH_SLEEP_HI",
+    "2": "BENCH_SLEEP",
+    "3": "GND"
+  },
+  "JP19": {
+    "1": "BENCH_DRVOFF_HI",
+    "2": "BENCH_DRVOFF",
+    "3": "GND"
+  },
+  "JP20": {
+    "1": "BENCH_PERMIT_HI",
+    "2": "BENCH_PERMIT",
+    "3": "GND"
+  },
+  "JP3": {
+    "1": "PWM",
+    "2": "EN_SRC",
+    "3": "BENCH_EN"
+  },
+  "JP4": {
+    "1": "DIR",
+    "2": "PH_SRC",
+    "3": "BENCH_PH"
+  },
+  "JP5": {
+    "1": "DRV_3V3",
+    "2": "SLEEP_SRC",
+    "3": "BENCH_SLEEP"
+  },
+  "JP6": {
+    "1": "Q1_C",
+    "2": "DRVOFF",
+    "3": "BENCH_DRVOFF"
+  },
+  "JP7": {
+    "1": "PERMIT",
+    "2": "PERMIT_SRC",
+    "3": "BENCH_PERMIT"
+  },
+  "JP8": {
+    "1": "+3V3",
+    "2": "DRV_3V3",
+    "3": "BENCH_3V3"
+  },
+  "JP9": {
+    "1": "FPGA_3V3",
+    "2": "ENC_3V3",
+    "3": "BENCH_3V3"
+  },
+  "Q1": {
+    "1": "STOP_CHAIN",
+    "2": "Q1_B",
+    "3": "Q1_C"
+  },
+  "R1": {
+    "1": "EN_SRC",
+    "2": "PWM_DRV"
+  },
+  "R10": {
+    "1": "IPROPI_LINK",
+    "2": "IPROPI_F"
+  },
+  "R11": {
+    "1": "IPROPI_F",
+    "2": "GND"
+  },
+  "R12": {
+    "1": "VIN_RAW",
+    "2": "SNS_HI",
+    "3": "SNS_LO",
+    "4": "BUS12"
+  },
+  "R13": {
+    "1": "ITRIP_SET",
+    "2": "GND"
+  },
+  "R14": {
+    "1": "SLEEP",
+    "2": "GND"
+  },
+  "R15": {
+    "1": "SLEEP_SRC",
+    "2": "SLEEP"
+  },
+  "R16": {
+    "1": "MODE_IND",
+    "2": "GND"
+  },
+  "R17": {
+    "1": "SR_MED",
+    "2": "GND"
+  },
+  "R18": {
+    "1": "DIAG_TEST",
+    "2": "GND"
+  },
+  "R19": {
+    "1": "BENCH_3V3",
+    "2": "BENCH_EN_HI"
+  },
+  "R2": {
+    "1": "PWM_DRV",
+    "2": "GND"
+  },
+  "R20": {
+    "1": "BENCH_3V3",
+    "2": "BENCH_PH_HI"
+  },
+  "R21": {
+    "1": "BENCH_3V3",
+    "2": "BENCH_SLEEP_HI"
+  },
+  "R22": {
+    "1": "BENCH_3V3",
+    "2": "BENCH_DRVOFF_HI"
+  },
+  "R23": {
+    "1": "BENCH_3V3",
+    "2": "BENCH_PERMIT_HI"
+  },
+  "R24": {
+    "1": "BENCH_EN",
+    "2": "GND"
+  },
+  "R25": {
+    "1": "BENCH_PH",
+    "2": "GND"
+  },
+  "R26": {
+    "1": "BENCH_SLEEP",
+    "2": "GND"
+  },
+  "R27": {
+    "1": "BENCH_PERMIT",
+    "2": "GND"
+  },
+  "R3": {
+    "1": "PH_SRC",
+    "2": "DIR_DRV"
+  },
+  "R4": {
+    "1": "DIR_DRV",
+    "2": "GND"
+  },
+  "R5": {
+    "1": "DIAG_NORMAL",
+    "2": "GND"
+  },
+  "R6": {
+    "1": "+5V",
+    "2": "DRVOFF"
+  },
+  "R7": {
+    "1": "PERMIT_SRC",
+    "2": "Q1_B"
+  },
+  "R8": {
+    "1": "Q1_B",
+    "2": "STOP_CHAIN"
+  },
+  "R9": {
+    "1": "+3V3",
+    "2": "NFAULT_MON"
+  },
+  "RV1": {
+    "1": "ITRIP_R",
+    "2": "ITRIP_SET",
+    "3": "ITRIP_SET"
+  },
+  "TP1": {
+    "1": "ITRIP",
+    "2": "GND"
+  },
+  "TP10": {
+    "1": "DIR_DRV",
+    "2": "GND"
+  },
+  "TP11": {
+    "1": "NFAULT",
+    "2": "GND"
+  },
+  "TP12": {
+    "1": "IPROPI",
+    "2": "GND"
+  },
+  "TP13": {
+    "1": "PERMIT",
+    "2": "GND"
+  },
+  "TP14": {
+    "1": "Q1_B",
+    "2": "GND"
+  },
+  "TP15": {
+    "1": "Q1_C",
+    "2": "GND"
+  },
+  "TP16": {
+    "1": "STOP_CHAIN",
+    "2": "GND"
+  },
+  "TP17": {
+    "1": "IPROPI_F",
+    "2": "GND"
+  },
+  "TP18": {
+    "1": "+5V",
+    "2": "GND"
+  },
+  "TP19": {
+    "1": "NFAULT_MON",
+    "2": "GND"
+  },
+  "TP2": {
+    "1": "GND",
+    "2": "GND"
+  },
+  "TP20": {
+    "1": "ENC_3V3",
+    "2": "GND"
+  },
+  "TP3": {
+    "1": "VIN_RAW",
+    "2": "GND"
+  },
+  "TP4": {
+    "1": "BUS12",
+    "2": "GND"
+  },
+  "TP5": {
+    "1": "VM",
+    "2": "GND"
+  },
+  "TP6": {
+    "1": "DRV_3V3",
+    "2": "GND"
+  },
+  "TP7": {
+    "1": "SLEEP",
+    "2": "GND"
+  },
+  "TP8": {
+    "1": "DRVOFF",
+    "2": "GND"
+  },
+  "TP9": {
+    "1": "PWM_DRV",
+    "2": "GND"
+  },
+  "U1": {
+    "DIAG": "DIAG_SET",
+    "DRVOFF": "DRVOFF",
+    "EN": "PWM_DRV",
+    "FAULT": "NFAULT",
+    "GND": "GND",
+    "IPROPI": "IPROPI",
+    "ITRIP": "ITRIP",
+    "MODE": "MODE",
+    "OUT1": "OUT1",
+    "OUT2": "OUT2",
+    "PH": "DIR_DRV",
+    "SLEEP": "SLEEP",
+    "SR": "SR",
+    "VDD": "DRV_3V3",
+    "VIN": "BUS12",
+    "VM": "VM"
+  },
+  "U2": {
+    "1": "BUS12",
+    "2": "GND",
+    "3": "+5V"
+  },
+  "U3": {
+    "1": "+3V3",
+    "2": "GND",
+    "3": "SDA",
+    "4": "SCL",
+    "5": "ALERT",
+    "6": "SNS_LO",
+    "7": "SNS_LO",
+    "8": "SNS_HI"
+  },
+  "U4": {
+    "1": "ENC_3V3",
+    "10": null,
+    "11": "GND",
+    "12": null,
+    "13": null,
+    "14": "GND",
+    "15": null,
+    "16": null,
+    "2": "QA_3V3",
+    "3": "QA_5",
+    "4": "QB_3V3",
+    "5": "QB_5",
+    "6": null,
+    "7": "GND",
+    "8": "GND",
+    "9": "GND"
+  }
+}

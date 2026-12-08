@@ -1,0 +1,51 @@
+FABRICATION NOTES - motor-rev-d-2layer
+Prepared 2026-12-06. Bare PCB fabrication, not an assembly order.
+
+ORDER SETTINGS
+Size: 100.00 x 83.00 mm, measured on Edge_Cuts centerline.
+Material: FR-4. Finished thickness: nominal 1.6 mm.
+Copper layers: 2. Copper weight: 2 oz each side.
+Finish: lead-free HASL; ENIG is an acceptable alternative.
+Solder mask: both sides, green suggested. Silkscreen: both sides, white suggested.
+No controlled impedance requirement. No blind/buried vias, countersinks,
+edge plating, V-scores, castellations, or stencil required.
+Single board per design; no panelization supplied. Quantity chosen at ordering.
+Fabricator standard dielectric construction is acceptable at the specified
+finished thickness and copper weights; no exact prepreg/core dimensions mandated.
+
+FILE MAPPING
+Copper, top to bottom: F_Cu.gtl -> B_Cu.gbl
+F_Mask.gts / B_Mask.gbs: top/bottom solder mask openings.
+F_Silkscreen.gto / B_Silkscreen.gbo: top/bottom silkscreen.
+Edge_Cuts.gm1: CLOSED BOARD OUTLINE. Route on centerline; do not add
+its 0.1 mm plotting stroke to the board dimensions.
+PTH.drl: plated through holes.
+NPTH.drl: unplated holes, separate from plated drilling.
+All files share the absolute origin. No file is mirrored. Do not mirror bottom
+layers on import. Gerbers are X2; drills are metric decimal Excellon.
+Gerber job metadata is retained outside the upload ZIP; use this layer map.
+
+MANUFACTURING DETAILS
+Minimum signal track width: 0.200 mm.
+Minimum via drill: 0.400 mm.
+Minimum via pad diameter: 0.600 mm.
+Some vias have a 0.10 mm nominal annular ring; vendor must support this geometry.
+Four main mounting holes: finished 4.3 mm NON-PLATED, centers 88 x 72 mm.
+Mask and silk are supplied separately; silk has been clipped from mask openings.
+No copper geometry changes without approval. Do not convert plated holes to NPTH.
+Two additional 2.2 mm NPTH holes are present for the carrier mounting.
+Signal/GND clearance is 0.4 mm; power/output and pour clearance is 0.5 mm.
+The original R12 Kelvin footprint retains its local 0.2 mm clearance exception.
+Confirm these features and 0.2 mm signal tracks with the selected 2 oz process.
+J3/J4 remain the original 2.54 mm-pitch, 1.0 mm-hole header footprints.
+They are not the monitor's enlarged shared JST-XH footprints. Use the same
+connector parts proven on the original board; genuine 2.50 mm XH fit depends on
+hole/pin tolerances. J4 housing is close to the upper mounting hardware area.
+
+VALIDATION AND SCOPE
+Native DRC/ERC: zero violations. Zero unconnected and schematic-parity issues.
+Gerber copper-layer count and outline verified; exported drill positions,
+diameters and slot axes compared with the native PCB within 0.00051 mm.
+Exported copper/drill renders inspected, including both four-layer inner planes.
+Electrical, thermal and assembly qualification remains pending. Gerbers are not
+a certificate of motor current capability or completed hardware acceptance tests.

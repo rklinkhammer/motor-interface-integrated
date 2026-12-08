@@ -1,0 +1,43 @@
+{
+  "validated_utc": "2026-12-07T01:38:23.075133+00:00",
+  "kicad": "10.0.8",
+  "outline_mm": [
+    100,
+    83
+  ],
+  "erc_violations": 0,
+  "drc_violations": 0,
+  "unconnected_items": 0,
+  "schematic_parity_issues": 0,
+  "variants_same_placement_and_non_ground_routing": true,
+  "status": "engineering review; capacitor physical fit and electrical qualification pending",
+  "sha256": {
+    "configuration.kicad_sch": "ffb49814a85ac0b831802fd3c893a19b8f2811d1eef6bf75d08e754c294f93a9",
+    "debug.kicad_sch": "62fe7a0aab3ee75719d1795e0521136b334fbf73d5587ab9b106a6bc8f66c192",
+    "interfaces.kicad_sch": "06967f863e12eaca7c6824e3e9fe91c3d398a34a57496a6327705eb364e8e48e",
+    "control.kicad_sch": "90e6466b87105b886a265410c4219f07c13915dba03ed914e89248555792604e",
+    "power.kicad_sch": "a3ecf3e80fac1c5971bcf5b1cdbb9e23b4293dbc37ea6d672665b56321918716",
+    "motor-board.kicad_sch": "73b4a7ce8797a4e42157963089273489c8f7243da8abfe2f6e99aec64032679d",
+    "carrier.kicad_sch": "49c65f96a9dfda4121205096411ec43edb3374fda2cc34138410eea3be0e6d4c",
+    "motor-board.kicad_pcb": "fa0a2158706162fad3c4afb66bdecebf60ac60e88f9329793a3e898f629538cc",
+    "motor-board.kicad_pro": "acc86dbb822a7af143c558b8da51c8a2c06a928c27c1afe0d156f713f48f1e12",
+    "MotorBoard.kicad_sym": "719ef3aecacbc47fe3d73f397951001c11bd4845c19b48396530037ec6f4ed05",
+    "netlist.xml": "6877d560a4478d136337fe7af7f8fda531e434c764f75895897f53f9f73a72e1",
+    "circuit-intent.json": "312be04c55b8b58842c7c012984e1f0b24c350cf06aa5a1da3677cf6b873258e"
+  },
+  "spacing_update": {
+    "signal_clearance_mm": 0.4,
+    "outer_zone_clearance_mm": 0.5,
+    "power_clearance_mm": 0.5,
+    "R12_local_exception_mm": 0.2,
+    "component_positions_changed": false
+  },
+  "cleanup_checks": {
+    "locked_power_geometry_unchanged": true,
+    "component_positions_unchanged": true,
+    "variants_same_non_ground_routing": true
+  },
+  "U4_pad2_cleanup": "QA_3V3: nine segments replaced by two 0.3mm segments, 45-degree exit and straight run; native DRC/parity pass.",
+  "U4_pad3_cleanup": "QA_5: six segments with a reversal and square corner replaced by three continuous 0.3mm segments with 45-degree bends; both variants pass DRC/parity.",
+  "variant_note": "Previous 100x83 four-layer option restored; primary PCB unchanged."
+}

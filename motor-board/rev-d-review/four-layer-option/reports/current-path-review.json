@@ -1,0 +1,39 @@
+{
+  "design_target_continuous_A": 3.5,
+  "nominal_outer_copper_um": 70,
+  "scope": "Locked main trunks only. Segment sums are not network analysis. Excludes pads, sockets, solder joints, carrier and parallel pours. Not thermal qualification.",
+  "main_trunks": {
+    "VIN_RAW": {
+      "minimum_width_mm": 2.5,
+      "summed_length_mm": 19.639,
+      "summed_segment_resistance_mohm_20C": 1.935,
+      "loss_if_all_segments_carry_3_5A_W": 0.0237
+    },
+    "BUS12": {
+      "minimum_width_mm": 2.0,
+      "summed_length_mm": 11.243,
+      "summed_segment_resistance_mohm_20C": 1.17,
+      "loss_if_all_segments_carry_3_5A_W": 0.0143
+    },
+    "OUT1": {
+      "minimum_width_mm": 2.0,
+      "summed_length_mm": 25.793,
+      "summed_segment_resistance_mohm_20C": 3.176,
+      "loss_if_all_segments_carry_3_5A_W": 0.0389
+    },
+    "OUT2": {
+      "minimum_width_mm": 2.0,
+      "summed_length_mm": 16.074,
+      "summed_segment_resistance_mohm_20C": 1.646,
+      "loss_if_all_segments_carry_3_5A_W": 0.0202
+    },
+    "GND": {
+      "minimum_width_mm": 2.0,
+      "summed_length_mm": 77.843,
+      "summed_segment_resistance_mohm_20C": 7.731,
+      "loss_if_all_segments_carry_3_5A_W": 0.0947
+    }
+  },
+  "R12_loss_at_3_5A_W": 0.06125,
+  "qualification": "Pending assembled-board thermal/load tests and mated socket rating verification."
+}

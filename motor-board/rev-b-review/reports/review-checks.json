@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "mounting_holes": "PASS: four original coordinates and 4.3mm drills",
+    "width": "PASS: 75mm; growth only in +X",
+    "stackup": "PASS: four copper layers, GND zones on both internal layers",
+    "ground_planes": "GND uses planes; zero explicit GND tracks is intentional",
+    "probes": "PASS: 20 two-pin 2.54mm headers; pin 2 always GND",
+    "R12": "PASS: original footprint and 33.30mm pad span",
+    "Q1": "PASS: 2.54mm adjacent hole pitch"
+  },
+  "power_nets": {
+    "VIN_RAW": {
+      "track_count": 16,
+      "width_min_mm": 1.0,
+      "width_max_mm": 2.0,
+      "length_mm": 102.87,
+      "via_count": 0
+    },
+    "BUS12": {
+      "track_count": 72,
+      "width_min_mm": 1.0,
+      "width_max_mm": 2.5,
+      "length_mm": 209.18,
+      "via_count": 3
+    },
+    "VM": {
+      "track_count": 30,
+      "width_min_mm": 0.375,
+      "width_max_mm": 2.0,
+      "length_mm": 146.76,
+      "via_count": 2
+    },
+    "OUT1": {
+      "track_count": 9,
+      "width_min_mm": 1.8,
+      "width_max_mm": 2.0,
+      "length_mm": 18.13,
+      "via_count": 0
+    },
+    "OUT2": {
+      "track_count": 8,
+      "width_min_mm": 1.8,
+      "width_max_mm": 2.0,
+      "length_mm": 12.51,
+      "via_count": 0
+    },
+    "GND": {
+      "track_count": 0,
+      "width_min_mm": null,
+      "width_max_mm": null,
+      "length_mm": 0,
+      "via_count": 0
+    }
+  },
+  "limitations": [
+    "Current capacity and temperature rise are not qualified by DRC.",
+    "INA226 module height/retainer and connector mating require physical verification.",
+    "TVS footprints D1/D2 are DNP provisions; no qualified clamp is claimed."
+  ],
+  "outline_mm": {
+    "x": 20.0,
+    "y": 20.0,
+    "length": 140.0,
+    "width": 75.0
+  }
+}

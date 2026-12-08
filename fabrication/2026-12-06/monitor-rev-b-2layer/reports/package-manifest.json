@@ -1,0 +1,45 @@
+{
+  "prepared_at_utc": "2026-12-07T03:17:32.341043+00:00",
+  "source_project": "monitor/rev-b-review",
+  "source_pcb_sha256": "11f157b121b051d34deb1a52ec7a285a82c52e69a01f91e58113d325e8286256",
+  "zip": "monitor-rev-b-2layer-gerbers.zip",
+  "zip_sha256": "044ac22dce32663fca1fb3c2147c7c104af037b16a1d56da657f347f90776001",
+  "files": {
+    "FABRICATION-NOTES.txt": "91825c81a625e497de97a1bc6ec06e32c6b604e49e6841d1417828682695af23",
+    "monitor-board-B_Cu.gbl": "a765666cf8e0116825d72c89d95bc08f26d6baada6e9bca282f098640ec1d05b",
+    "monitor-board-B_Mask.gbs": "dfeb128ec41bed39d6cfd42bfd19afc8f8e344f4ac07b064fb374bc27022a8c7",
+    "monitor-board-B_Silkscreen.gbo": "cf91f624a59b8b9a78eeb0ac2579146007606408b43f3eccfb67f513c1f56916",
+    "monitor-board-Edge_Cuts.gm1": "2418d2492b9b044c6898e778f48ba3e3aaf9d268c0b8b23e06fe4ce664ff7758",
+    "monitor-board-F_Cu.gtl": "9a4e1bbc800d50fdd6f8e7f43a5770cfb1b8327e4d218484daeaf994e981f614",
+    "monitor-board-F_Mask.gts": "d7d23da9a069f46c0fe5c5a873798c86ca2403f466d2c5f84f26f4aa62b539c7",
+    "monitor-board-F_Silkscreen.gto": "3bee995784b5e2921ac52656602cd64f0bfaaa3e0cede713f60cb3e8381484aa",
+    "monitor-board-NPTH.drl": "c3ed3be706351ad387f5268362ba9a8103e33dca826feaae05957dcf27524890",
+    "monitor-board-PTH.drl": "40ae4768c612a3071b905dc2e6eeeb95f3085024398db010d7384fb120ab38ff"
+  },
+  "native_checks": "0 DRC, 0 ERC, 0 unconnected, 0 schematic parity issues",
+  "gerber_checks": {
+    "parser": "gerbonara",
+    "all_drill_positions_sizes_and_slot_axes_match_source": true,
+    "parsed_copper_layers": [
+      [
+        "top",
+        "copper"
+      ],
+      [
+        "bottom",
+        "copper"
+      ]
+    ],
+    "outline_centerline_bounds_mm": [
+      20.0,
+      -103.0,
+      120.0,
+      -20.0
+    ],
+    "npth_count": 4,
+    "pth_drill_objects": 313,
+    "plated_slots": 48,
+    "slot_dimensions_verified": true,
+    "renders": "Generated from exported Gerbers and Excellon, all viewed from top (bottom not mirrored)."
+  }
+}

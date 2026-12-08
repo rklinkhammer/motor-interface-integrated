@@ -1,0 +1,55 @@
+REV D REMOVABLE BENCH ADAPTER — WIRING / ASSEMBLY SPECIFICATION
+
+This is a separate small perfboard/boxed wiring fixture, not populated on the
+motor PCB. Use labeled female leads on the exposed male headers. It needs no
+FPGA, Zynq, or monitor firmware. All signal grounds share motor-board GND.
+
+SUPPLY
+  External regulated 3.3 V -> J6 pin1; common GND -> J6 pin2.
+  Do not use 5 V on J6. JP8 selects driver VDD; JP9 selects encoder buffer VDD.
+  For standalone work disconnect J3/J4 harnesses before selecting BENCH supplies.
+  JP9 can stay NORMAL if the encoder buffer is not needed; never drive an
+  attached, unpowered FPGA through its encoder inputs.
+
+FOUR MANUAL CHANNELS (EN, PH, SLEEP, PERMIT)
+  Per channel: SPDT ON-OFF-ON switch; center/common -> output lead.
+    HIGH throw -> dedicated 1 kohm resistor -> regulated 3.3 V.
+    LOW throw -> GND.
+    Center OFF -> external generator input, if connected.
+  Motherboard retains default pulldowns. Never attach a generator while the
+  switch selects HIGH or LOW. Generator signals must be 0..3.3 V with common GND.
+  EN output     -> JP3 pin3; fit JP3 shunt 2-3.
+  PH output     -> JP4 pin3; fit JP4 shunt 2-3.
+  SLEEP output  -> JP5 pin3; fit JP5 shunt 2-3.
+  PERMIT output -> JP7 pin3; fit JP7 shunt 2-3.
+  Default all switches LOW. HIGH EN means full duty, not speed adjustment.
+  For PWM use EN center OFF and a generator. PH stays a static direction level.
+
+Q1 AND STOP
+  Leave JP6 CLOSED to exercise Q1 and the existing STOP-return circuit.
+  With J4 unplugged, connect J4 pin9 through an external normally-closed STOP
+  switch to GND. Pins9/10 are the same STOP_CHAIN node. Opening this switch must
+  inhibit this isolated board; this does not qualify the vehicle daisy chain.
+  PERMIT HIGH allows Q1 to pull DRVOFF low only with that return intact.
+  To isolate Q1, remove JP6. Driver DRVOFF then has its own 10k pull-up to +5V.
+  Optional separate, guarded override: JP6 pin2 -> 1k -> switch -> GND.
+  Switch OPEN = inhibited; CLOSED = bypasses Q1, monitor AND STOP.
+  Keep this override disconnected for normal testing. Do not inject 5V into
+  the ordinary bench channels or use the probe-only J9 as a shorting jumper.
+
+CONFIGURATION / OBSERVATION
+  JP10 CLOSED selects R13/RV1 network; OPEN floats ITRIP (~10A stock).
+  JP11 CLOSED selects PH/EN; OPEN selects IN/IN. Relatch via sleep/wake.
+  JP14/15 normally CLOSED; open for monitor fault/IPROPI isolation if required.
+  Observe actual driver-side signals at J7; VIN/VM/VDD at J8.
+  DRVOFF can approach 5V. J8 VIN/VM are motor rails. Use voltage-rated probes.
+
+ADAPTER PARTS (not included in motherboard BOM)
+  4 x SPDT ON-OFF-ON switches; 4 x 1k resistors; labeled female jumper leads;
+  perfboard, enclosure, strain relief, 3.3V/GND input connector.
+  Optional guarded DRVOFF SPST override + 1k resistor + two separate leads.
+  External normally-closed STOP switch and its return lead.
+  Optional 0..3.3V PWM generator; no onboard oscillator specified.
+
+Motherboard NORMAL uses eleven shunts: JP3/4/5/6/7/8/9/10/11/14/15.
+J6/J7/J8/J9 are connectors/probes, not shunt positions.

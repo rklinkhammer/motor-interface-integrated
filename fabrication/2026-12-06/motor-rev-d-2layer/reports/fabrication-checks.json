@@ -1,0 +1,48 @@
+{
+  "source_project": "motor-board/rev-d-review",
+  "source_pcb_sha256": "fa0a2158706162fad3c4afb66bdecebf60ac60e88f9329793a3e898f629538cc",
+  "copper_layers_top_to_bottom": [
+    "F.Cu",
+    "B.Cu"
+  ],
+  "outline_mm": [
+    100,
+    83
+  ],
+  "thickness_mm": 1.6,
+  "minimum_track_width_mm": 0.2,
+  "minimum_via_drill_mm": 0.4,
+  "minimum_via_diameter_mm": 0.6,
+  "slots": [],
+  "npth_holes": [
+    {
+      "reference": "H2",
+      "diameter_mm": 4.3
+    },
+    {
+      "reference": "U1",
+      "diameter_mm": 2.2
+    },
+    {
+      "reference": "U1",
+      "diameter_mm": 2.2
+    },
+    {
+      "reference": "H4",
+      "diameter_mm": 4.3
+    },
+    {
+      "reference": "H3",
+      "diameter_mm": 4.3
+    },
+    {
+      "reference": "H1",
+      "diameter_mm": 4.3
+    }
+  ],
+  "export_options": {
+    "gerber": "X2, absolute origin, 4.6 coordinates, no mirroring, soldermask subtracted from silk",
+    "drills": "Excellon, metric decimal, absolute origin, separate PTH/NPTH, routed slots"
+  },
+  "native_checks": "0 DRC, 0 ERC, 0 unconnected, 0 schematic parity issues"
+}

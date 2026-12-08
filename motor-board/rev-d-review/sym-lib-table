@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MotorBoard")(type "KiCad")(uri "${KIPRJMOD}/MotorBoard.kicad_sym")(options "")(descr "Motor-board embedded symbols"))
+)

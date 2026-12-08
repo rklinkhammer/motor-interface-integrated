@@ -1,0 +1,11 @@
+[
+  {
+    "net": "/GPIO3",
+    "routed": true,
+    "width_mm": 0.2
+  },
+  {
+    "net": "/GPIO46",
+    "routed": false
+  }
+]

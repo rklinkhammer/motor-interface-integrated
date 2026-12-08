@@ -1,0 +1,14 @@
+[
+  {
+    "action": "solid_ground_connection",
+    "pad": "R5.2"
+  },
+  {
+    "action": "solid_ground_connection",
+    "pad": "C5.2"
+  },
+  {
+    "action": "solid_ground_connection",
+    "pad": "JP11.1"
+  }
+]

@@ -1,0 +1,74 @@
+19:53:09: Debug: Adding duplicate image handler for 'PNG file'
+19:53:09: Debug: Adding duplicate image handler for 'JPEG file'
+19:53:09: Debug: Adding duplicate image handler for 'TIFF file'
+19:53:09: Debug: Adding duplicate image handler for 'GIF file'
+19:53:09: Debug: Adding duplicate image handler for 'PNM file'
+19:53:09: Debug: Adding duplicate image handler for 'PCX file'
+19:53:09: Debug: Adding duplicate image handler for 'IFF file'
+19:53:09: Debug: Adding duplicate image handler for 'Windows icon file'
+19:53:09: Debug: Adding duplicate image handler for 'Windows cursor file'
+19:53:09: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+19:53:09: Debug: Adding duplicate image handler for 'TGA file'
+19:53:09: Debug: Adding duplicate image handler for 'XPM file'
+{
+  "checks": {
+    "mounting": "PASS: original top row; bottom +8mm; 4.3mm drills; 88x72mm spans",
+    "J3_J4": "PASS: original coordinates/orientation/pad numbering",
+    "R12": "PASS: same footprint/pad geometry; rotated 90 degrees in short power path",
+    "probes": "PASS: 12 driver +4 power +2 STOP pins; no 40-pin bank",
+    "C9": "Off motherboard, fitted directly to carrier VM/GND; horizontal 10x16mm body x51.25..61.25/y64..80 plus 0.5mm margin reserved; physical fit pending",
+    "removed_options": "PASS: no manual-level headers, independent mode, alternate slew/DIAG, or unqualified TVS footprints",
+    "Q1": "PASS: 2.54mm adjacent /5.08mm outer lead pitch",
+    "C7_proximity": 5.25,
+    "C8_proximity": 8.3,
+    "C5_proximity": 4.42
+  },
+  "power_nets": {
+    "VIN_RAW": {
+      "length_total_mm": 19.64,
+      "locked_main_length_mm": 19.64,
+      "width_min_mm": 2.5,
+      "width_max_mm": 2.5
+    },
+    "BUS12": {
+      "length_total_mm": 104.19,
+      "locked_main_length_mm": 11.24,
+      "width_min_mm": 0.5,
+      "width_max_mm": 2.5
+    },
+    "OUT1": {
+      "length_total_mm": 25.79,
+      "locked_main_length_mm": 25.79,
+      "width_min_mm": 2.0,
+      "width_max_mm": 2.0
+    },
+    "OUT2": {
+      "length_total_mm": 16.07,
+      "locked_main_length_mm": 16.07,
+      "width_min_mm": 2.0,
+      "width_max_mm": 2.5
+    },
+    "VM": {
+      "length_total_mm": 16.37,
+      "locked_main_length_mm": 0,
+      "width_min_mm": 0.5,
+      "width_max_mm": 0.5
+    },
+    "GND": {
+      "length_total_mm": 449.63,
+      "locked_main_length_mm": 77.84,
+      "width_min_mm": 0.375,
+      "width_max_mm": 2.5
+    }
+  },
+  "outline_mm": [
+    100.0,
+    83.0
+  ],
+  "layers": 2,
+  "limitations": [
+    "DRC does not qualify current/thermal or transient protection.",
+    "C9 exact part, carrier capacitor-hole pitch, height and mechanical support must be verified.",
+    "INA226 breakout pinout/shunt/pullups and socket current ratings require assembly verification."
+  ]
+}

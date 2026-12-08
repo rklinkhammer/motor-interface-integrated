@@ -1,0 +1,41 @@
+18:18:08: Debug: Adding duplicate image handler for 'PNG file'
+18:18:08: Debug: Adding duplicate image handler for 'JPEG file'
+18:18:08: Debug: Adding duplicate image handler for 'TIFF file'
+18:18:08: Debug: Adding duplicate image handler for 'GIF file'
+18:18:08: Debug: Adding duplicate image handler for 'PNM file'
+18:18:08: Debug: Adding duplicate image handler for 'PCX file'
+18:18:08: Debug: Adding duplicate image handler for 'IFF file'
+18:18:08: Debug: Adding duplicate image handler for 'Windows icon file'
+18:18:08: Debug: Adding duplicate image handler for 'Windows cursor file'
+18:18:08: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+18:18:08: Debug: Adding duplicate image handler for 'TGA file'
+18:18:08: Debug: Adding duplicate image handler for 'XPM file'
+18:18:09: Debug: Adding duplicate image handler for 'PNG file'
+18:18:09: Debug: Adding duplicate image handler for 'JPEG file'
+18:18:09: Debug: Adding duplicate image handler for 'TIFF file'
+18:18:09: Debug: Adding duplicate image handler for 'GIF file'
+18:18:09: Debug: Adding duplicate image handler for 'PNM file'
+18:18:09: Debug: Adding duplicate image handler for 'PCX file'
+18:18:09: Debug: Adding duplicate image handler for 'IFF file'
+18:18:09: Debug: Adding duplicate image handler for 'Windows icon file'
+18:18:09: Debug: Adding duplicate image handler for 'Windows cursor file'
+18:18:09: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+18:18:09: Debug: Adding duplicate image handler for 'TGA file'
+18:18:09: Debug: Adding duplicate image handler for 'XPM file'
+silkscreen pass: 52 references placed, 0 unresolved
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.
+swig/python detected a memory leak of type 'PCB_TEXT *', no destructor found.

@@ -1,0 +1,21 @@
+{
+  "validated_utc": "2026-12-06T23:24:28.037222+00:00",
+  "kicad": "10.0.8",
+  "drc_violations": 0,
+  "unconnected_items": 0,
+  "schematic_parity_issues": 0,
+  "erc_violations": 0,
+  "status": "engineering review; physical qualification pending",
+  "sha256": {
+    "configuration.kicad_sch": "c8c1fe866c9deac239149866b291c3755ff6debb102da78a256d0e5cc39a472e",
+    "debug.kicad_sch": "7213687456df52455ccea2bd3b375118a7d8054dca245733720f108b40a6acfe",
+    "interfaces.kicad_sch": "18490157439ed5e918f616f3ddb64c43b979a337695830b26f023d5d236bd94e",
+    "control.kicad_sch": "7a5f3979c38fa4d64baecf4280874851fd0df0bc9ed40aba5bc3cf2b993ef82f",
+    "power.kicad_sch": "e1a0da5d165d3e64046eacacb918cb80f4adfc8cc4185a287f4f3ac3bc5c5526",
+    "motor-board.kicad_sch": "83ba593434143e2bfd93534b93bd884cc4da08def0c21e69b1002ab887895bdd",
+    "carrier.kicad_sch": "b3ac7443dc9b1ef51fe6fdd35975cc35ea6017094712a9465c8eff708999cf9b",
+    "motor-board.kicad_pcb": "dec59f8e1c8eb2ef7eba0c7ed6d9ac3bb52a227e267756fa59a5291278ab551d",
+    "motor-board.kicad_pro": "c161a0b50586012efd66f2a6210fbd23a083712c2105cbfd1c417c9f57abb97a",
+    "MotorBoard.kicad_sym": "a5e38bfadd5821d6b69e1796a35bd32a2a2ea14e201ba32932b4919f430c1573"
+  }
+}

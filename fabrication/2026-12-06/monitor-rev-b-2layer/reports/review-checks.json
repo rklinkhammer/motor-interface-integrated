@@ -1,0 +1,154 @@
+{
+  "outline_mm": [
+    100,
+    83
+  ],
+  "unchanged": "Circuit, all component pin-net mappings, ESP32 module placement, top M4 mounting-hole positions",
+  "connectors": {
+    "J3": {
+      "pins": 10,
+      "header_pitch_mm": 2.54,
+      "JST_pitch_mm": 2.5,
+      "JST_array_center_offset_mm": 0.18,
+      "finished_slot_nominal_mm": [
+        1.1,
+        1.5
+      ],
+      "nominal_radial_fit_margin_mm": 0.1114,
+      "mating_header": "B10B-XH-A (no locating boss)",
+      "mating_housing": "XHP-10",
+      "unchanged_pinout": {
+        "1": "+3V3",
+        "2": "GND",
+        "3": "/SDA",
+        "4": "/SCL",
+        "5": "/ALERT",
+        "6": "/NFAULT0",
+        "7": "/PERMIT0",
+        "8": "/IPROPI0",
+        "9": "/STOP_SW",
+        "10": "/ST01"
+      }
+    },
+    "J4": {
+      "pins": 10,
+      "header_pitch_mm": 2.54,
+      "JST_pitch_mm": 2.5,
+      "JST_array_center_offset_mm": 0.18,
+      "finished_slot_nominal_mm": [
+        1.1,
+        1.5
+      ],
+      "nominal_radial_fit_margin_mm": 0.1114,
+      "mating_header": "B10B-XH-A (no locating boss)",
+      "mating_housing": "XHP-10",
+      "unchanged_pinout": {
+        "1": "+3V3",
+        "2": "GND",
+        "3": "/SDA",
+        "4": "/SCL",
+        "5": "/ALERT",
+        "6": "/NFAULT1",
+        "7": "/PERMIT1",
+        "8": "/IPROPI1",
+        "9": "/ST01",
+        "10": "/ST12"
+      }
+    },
+    "J5": {
+      "pins": 10,
+      "header_pitch_mm": 2.54,
+      "JST_pitch_mm": 2.5,
+      "JST_array_center_offset_mm": 0.18,
+      "finished_slot_nominal_mm": [
+        1.1,
+        1.5
+      ],
+      "nominal_radial_fit_margin_mm": 0.1114,
+      "mating_header": "B10B-XH-A (no locating boss)",
+      "mating_housing": "XHP-10",
+      "unchanged_pinout": {
+        "1": "+3V3",
+        "2": "GND",
+        "3": "/SDA",
+        "4": "/SCL",
+        "5": "/ALERT",
+        "6": "/NFAULT2",
+        "7": "/PERMIT2",
+        "8": "/IPROPI2",
+        "9": "/ST12",
+        "10": "/ST23"
+      }
+    },
+    "J6": {
+      "pins": 10,
+      "header_pitch_mm": 2.54,
+      "JST_pitch_mm": 2.5,
+      "JST_array_center_offset_mm": 0.18,
+      "finished_slot_nominal_mm": [
+        1.1,
+        1.5
+      ],
+      "nominal_radial_fit_margin_mm": 0.1114,
+      "mating_header": "B10B-XH-A (no locating boss)",
+      "mating_housing": "XHP-10",
+      "unchanged_pinout": {
+        "1": "+3V3",
+        "2": "GND",
+        "3": "/SDA",
+        "4": "/SCL",
+        "5": "/ALERT",
+        "6": "/NFAULT3",
+        "7": "/PERMIT3",
+        "8": "/IPROPI3",
+        "9": "/ST23",
+        "10": "/STOP_SENSE"
+      }
+    },
+    "J7": {
+      "pins": 6,
+      "header_pitch_mm": 2.54,
+      "JST_pitch_mm": 2.5,
+      "JST_array_center_offset_mm": 0.1,
+      "finished_slot_nominal_mm": [
+        1.1,
+        1.5
+      ],
+      "nominal_radial_fit_margin_mm": 0.1617,
+      "mating_header": "B6B-XH-A (no locating boss)",
+      "mating_housing": "XHP-6",
+      "unchanged_pinout": {
+        "1": "GND",
+        "2": "/HB_OUT",
+        "3": "/HALT_IN_J",
+        "4": "/TXD_OUT",
+        "5": "/RXD_IN",
+        "6": "GND"
+      }
+    },
+    "J9": {
+      "pins": 2,
+      "header_pitch_mm": 2.54,
+      "JST_pitch_mm": 2.5,
+      "JST_array_center_offset_mm": 0.02,
+      "finished_slot_nominal_mm": [
+        1.1,
+        1.5
+      ],
+      "nominal_radial_fit_margin_mm": 0.2007,
+      "mating_header": "B2B-XH-A (no locating boss)",
+      "mating_housing": "XHP-2",
+      "unchanged_pinout": {
+        "1": "/STOP_SW",
+        "2": "GND"
+      }
+    }
+  },
+  "sources": [
+    "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+  ],
+  "limitations": [
+    "Shared slots are custom, not the JST standard round-hole land pattern. Verify finished plated-slot dimensions with the fabricator and perform physical fit checks with both intended connectors before production.",
+    "Existing electrical and firmware qualification items remain in the Rev A documentation."
+  ]
+}

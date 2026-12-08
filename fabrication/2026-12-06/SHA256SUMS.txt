@@ -1,0 +1,3 @@
+044ac22dce32663fca1fb3c2147c7c104af037b16a1d56da657f347f90776001  monitor-rev-b-2layer-gerbers.zip
+a0df33654919eb92a5095b901802a9e915000bcae4b311896431a5cb63e19001  motor-rev-d-2layer-gerbers.zip
+07dc2c9ff8e4e34642022397df18e6c0814111b5493890a05f2abe04fae68a8a  motor-rev-d-4layer-gerbers.zip

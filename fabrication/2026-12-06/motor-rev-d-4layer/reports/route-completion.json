@@ -1,0 +1,12 @@
+[
+  {
+    "net": "SDA",
+    "routed": true,
+    "width_mm": 0.2
+  },
+  {
+    "net": "SCL",
+    "routed": true,
+    "width_mm": 0.2
+  }
+]

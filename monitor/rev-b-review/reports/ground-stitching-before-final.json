@@ -1,0 +1,13 @@
+{
+  "initial_ground_components_estimate": 5,
+  "remaining_components_estimate": 4,
+  "added_vias_mm": [
+    [
+      75.0,
+      68.0
+    ]
+  ],
+  "via_diameter_mm": 0.6,
+  "drill_mm": 0.3,
+  "note": "Native DRC is authoritative for final connectivity."
+}

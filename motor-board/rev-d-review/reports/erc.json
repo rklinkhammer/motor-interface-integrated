@@ -1,0 +1,66 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-06T19:53:09",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/a7c0a9f2-5f05-4bd0-9b1b-2f6d1a3e8c01",
+            "violations": []
+        },
+        {
+            "path": "/POWER/",
+            "uuid_path": "/a7c0a9f2-5f05-4bd0-9b1b-2f6d1a3e8c01/dc9c20b3-b483-5aed-a590-048792e3db3d",
+            "violations": []
+        },
+        {
+            "path": "/CARRIER/",
+            "uuid_path": "/a7c0a9f2-5f05-4bd0-9b1b-2f6d1a3e8c01/68a6f554-762c-5ba4-b28d-97ac501baab9",
+            "violations": []
+        },
+        {
+            "path": "/CONTROL/",
+            "uuid_path": "/a7c0a9f2-5f05-4bd0-9b1b-2f6d1a3e8c01/c7d1c249-88e3-5678-963b-3d3f2d47776a",
+            "violations": []
+        },
+        {
+            "path": "/CONFIGURATION/",
+            "uuid_path": "/a7c0a9f2-5f05-4bd0-9b1b-2f6d1a3e8c01/01872594-cbd6-5c25-a9bf-590628a898a9",
+            "violations": []
+        },
+        {
+            "path": "/INTERFACES/",
+            "uuid_path": "/a7c0a9f2-5f05-4bd0-9b1b-2f6d1a3e8c01/a2a3525b-4bd7-52c4-8049-6d0994f9aa5e",
+            "violations": []
+        },
+        {
+            "path": "/DEBUG/",
+            "uuid_path": "/a7c0a9f2-5f05-4bd0-9b1b-2f6d1a3e8c01/255e4304-1a65-58ec-8948-cdcad1e91b06",
+            "violations": []
+        }
+    ],
+    "source": "motor-board.kicad_sch"
+}

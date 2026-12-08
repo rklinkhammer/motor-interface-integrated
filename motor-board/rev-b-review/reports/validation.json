@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-06",
+  "status": "ENGINEERING REVIEW; NOT FABRICATION RELEASE",
+  "native_drc": {
+    "violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0
+  },
+  "mechanical_checks": {
+    "mounting_holes": "PASS: four original coordinates and 4.3mm drills",
+    "width": "PASS: 75mm; growth only in +X",
+    "stackup": "PASS: four copper layers, GND zones on both internal layers",
+    "ground_planes": "GND uses planes; zero explicit GND tracks is intentional",
+    "probes": "PASS: 20 two-pin 2.54mm headers; pin 2 always GND",
+    "R12": "PASS: original footprint and 33.30mm pad span",
+    "Q1": "PASS: 2.54mm adjacent hole pitch"
+  },
+  "files": {
+    "motor-board.kicad_pcb": "19371d303ea1ca7f8f553610d5a6f06164bc0b6155ee87bb3ea26374763c5f82",
+    "motor-board.kicad_sch": "11944e21d75162fe9b62b5a3c56ca6fd3f97528931697ee98578697f27fa3437",
+    "power.kicad_sch": "2be2bb67967b335d001ab3dbfafb6ff5b097c5e0fa009544e72ca9397bfb410c",
+    "carrier.kicad_sch": "c02a6c50d68bb3dc7d03a4ed1c1bca7439d5baeb2b9b34df7debec1fe61250cf",
+    "control.kicad_sch": "3942e2264d8767c012dccd988103586c48a6722952b08686d62127e1163b89fd",
+    "configuration.kicad_sch": "bbbf5b59107a46acb72df7d390663a25f9cbc6f90acffab81959a36cc12e4fb5",
+    "interfaces.kicad_sch": "5dc68a00bcab39cf6c7c988fbca658ec5e6fb3345a109854f2ebb4cfaadf2dd4"
+  },
+  "native_erc_violations": 0
+}

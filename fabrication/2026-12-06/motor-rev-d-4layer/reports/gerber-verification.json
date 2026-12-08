@@ -1,0 +1,33 @@
+{
+  "parser": "gerbonara",
+  "all_drill_positions_sizes_and_slot_axes_match_source": true,
+  "parsed_copper_layers": [
+    [
+      "top",
+      "copper"
+    ],
+    [
+      "bottom",
+      "copper"
+    ],
+    [
+      "inner_1",
+      "copper"
+    ],
+    [
+      "inner_2",
+      "copper"
+    ]
+  ],
+  "outline_centerline_bounds_mm": [
+    20.0,
+    -103.0,
+    120.0,
+    -20.0
+  ],
+  "npth_count": 6,
+  "pth_drill_objects": 210,
+  "plated_slots": 0,
+  "slot_dimensions_verified": false,
+  "renders": "Generated from exported Gerbers and Excellon, all viewed from top (bottom not mirrored)."
+}

@@ -1,0 +1,40 @@
+{
+  "checked_at_utc": "2026-12-07T03:09:01.980476+00:00",
+  "kicad_version": "10.0.8",
+  "outline_mm": [
+    100,
+    83
+  ],
+  "copper_layers": 2,
+  "native_checks": {
+    "violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0,
+    "erc_violations": 0
+  },
+  "parity": "PARITY OK: 59 nets, 202 pins, 7 NC pins verified",
+  "mechanical_checks": "reports/review-checks.json",
+  "visual_review": [
+    "assembly courtyards and labels",
+    "top copper",
+    "bottom copper and wiring legend"
+  ],
+  "limitations": [
+    "Custom shared plated slots require fabrication-tolerance confirmation and physical connector fit check before production.",
+    "Electrical hardware and firmware qualification remains outstanding as documented in Rev A."
+  ],
+  "sha256": {
+    "Review_Connectors.pretty/Header_JSTXH_1x02_Shared.kicad_mod": "ade494522607ae84cc598e8c30765538cd79a9f9c3e856053523d74da68eb33c",
+    "Review_Connectors.pretty/Header_JSTXH_1x06_Shared.kicad_mod": "786f8ccc7fc2338cd0f3ad4a1173af803f4aabab7ce60fdd6251445cea922a75",
+    "Review_Connectors.pretty/Header_JSTXH_1x10_Shared.kicad_mod": "b21e895ebea4f8481b1a0ff2dcde72f286d7103eaf1d85a21768514f9af627d8",
+    "circuit-intent.json": "18f7e04ae21805cd52d8dd8eb2eb65aba5ed5b28e9fd51ca15ac3a0bea7d4a54",
+    "monitor-board.kicad_pcb": "11f157b121b051d34deb1a52ec7a285a82c52e69a01f91e58113d325e8286256",
+    "monitor-board.kicad_pro": "f3d5cbd85bc5d674155f9f21e3e1d0471ad58d549c3e59c32aa887b4676f57f6",
+    "monitor-board.kicad_sch": "35ef2785bcc68072ad3cbf9ed09fb1678706a859352e6306e2d6c0c09d82e513",
+    "netlist.xml": "82b0458721d694931dbe98abc6b14d64a90d1b4d2a2704e25cb36545882ffb76",
+    "placement.json": "246207fa8f5509c4824faedab15862d7f0ad2521db2c498881d27ebc46fbb754",
+    "reports/assembly-spacing.json": "2a151f5e39ba16d6bf10998507b976e446c5ce9ff8e5031617cd9682d8431e6c"
+  },
+  "mechanical_revision": "100x83, components spread below and beside ESP32; crowded resistor columns widened to 5.5\u20136 mm. J2 shifts 6.5 mm left, R15 shifts 6 mm left. ESP32, edge connectors and mounting holes unchanged from edge-connector revision. J8 ARM relocated with lower circuit.",
+  "assembly_spacing_report": "reports/assembly-spacing.json"
+}

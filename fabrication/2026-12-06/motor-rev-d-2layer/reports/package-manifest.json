@@ -1,0 +1,45 @@
+{
+  "prepared_at_utc": "2026-12-07T03:17:32.365688+00:00",
+  "source_project": "motor-board/rev-d-review",
+  "source_pcb_sha256": "fa0a2158706162fad3c4afb66bdecebf60ac60e88f9329793a3e898f629538cc",
+  "zip": "motor-rev-d-2layer-gerbers.zip",
+  "zip_sha256": "a0df33654919eb92a5095b901802a9e915000bcae4b311896431a5cb63e19001",
+  "files": {
+    "FABRICATION-NOTES.txt": "a39b34392c724026cd2289b660ef52f61fa3cee3c916ceff5642c2621df92830",
+    "motor-board-B_Cu.gbl": "b85ced14f01cc7768a33deb313f5ee60f2c7953a87ee4df4a4e73d1d71dedb11",
+    "motor-board-B_Mask.gbs": "e2a6a067f4b352d9c495b80a949681743e37d5b4861390c1cd7990f133587b62",
+    "motor-board-B_Silkscreen.gbo": "ced332b9c29217cecef7a4be3da79822798a06117c837e66d72850d29d096a50",
+    "motor-board-Edge_Cuts.gm1": "c7dd66b2cde8dcbb0c0ff988f47bea288bd0129347540c0f95e03aa248b1794a",
+    "motor-board-F_Cu.gtl": "79c82eeea06dc25883d443a3b68e721ba007c38bede7050b4edd18014cdaab32",
+    "motor-board-F_Mask.gts": "68c6653668a773da0f86b09501939bff86ef240158eb15119b2548d24d3779da",
+    "motor-board-F_Silkscreen.gto": "841e5e6199d14dc3e6a9c9cbc4a775f8fa45b7cb8e88c5ff1d507278263173be",
+    "motor-board-NPTH.drl": "eabe7739a3225f30d4d9fae3494e936d3a0b9001d1f91e9ad5293da703e80975",
+    "motor-board-PTH.drl": "8f7c3e8b0f36cf12267f03b580ad6823631f939d09c0b747bb2e0d2924e1f461"
+  },
+  "native_checks": "0 DRC, 0 ERC, 0 unconnected, 0 schematic parity issues",
+  "gerber_checks": {
+    "parser": "gerbonara",
+    "all_drill_positions_sizes_and_slot_axes_match_source": true,
+    "parsed_copper_layers": [
+      [
+        "top",
+        "copper"
+      ],
+      [
+        "bottom",
+        "copper"
+      ]
+    ],
+    "outline_centerline_bounds_mm": [
+      20.0,
+      -103.0,
+      120.0,
+      -20.0
+    ],
+    "npth_count": 6,
+    "pth_drill_objects": 210,
+    "plated_slots": 0,
+    "slot_dimensions_verified": false,
+    "renders": "Generated from exported Gerbers and Excellon, all viewed from top (bottom not mirrored)."
+  }
+}

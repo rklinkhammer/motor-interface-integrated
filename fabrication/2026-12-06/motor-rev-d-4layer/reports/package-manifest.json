@@ -1,0 +1,55 @@
+{
+  "prepared_at_utc": "2026-12-07T03:17:32.410220+00:00",
+  "source_project": "motor-board/rev-d-review/four-layer-option",
+  "source_pcb_sha256": "dae4bfd67e11fe81ca3b03f28dbc7f75a6b901de5a17894736626795c41b9a61",
+  "zip": "motor-rev-d-4layer-gerbers.zip",
+  "zip_sha256": "07dc2c9ff8e4e34642022397df18e6c0814111b5493890a05f2abe04fae68a8a",
+  "files": {
+    "FABRICATION-NOTES.txt": "0c99ec1fb9b13e54f09cf40dba51ce773e40374b57925ee2a81455659c8355b5",
+    "motor-board-B_Cu.gbl": "053dd04209dfd9ba3dc9a66510aac1aa79ace6cc0fca93c13a25b383fa929c34",
+    "motor-board-B_Mask.gbs": "daa4a376cba23f884177d7e6ccc316a6a520c7f796053f5d7bf9b0d591a91ce8",
+    "motor-board-B_Silkscreen.gbo": "cd132a805fc8f446a917ce9f8fd6b5716827f0714ffd029bfc752a44e8ba4a5a",
+    "motor-board-Edge_Cuts.gm1": "9cd2cfec1f3de39f93aa2d54b47c7d82f4a58e0b73aa5984f903ad6a424f86ac",
+    "motor-board-F_Cu.gtl": "27474c7ae106f92d289a08648f389e87b7d8a6667738661036fe991e03e98c9e",
+    "motor-board-F_Mask.gts": "eb6aac0e623050edb1085ad331e80c3cf09def3075d8507d44b42f034fc22eac",
+    "motor-board-F_Silkscreen.gto": "9e545d5e7af21fc3fd9b85a9877fb689e4b6b12579348ee6f803c15a86133be3",
+    "motor-board-In1_Cu.g1": "356d9313afd9e19fd9f201b87c43a0e418d2deb69bf0482ab67999796d2315aa",
+    "motor-board-In2_Cu.g2": "1c7fd4c8f46f1829be533ab34567d1e9249396a65282719af2b014299dcde9f7",
+    "motor-board-NPTH.drl": "a1e89d145a5828278395e5f6a9f0a702287ef15585c32d5a8bc8244f2efcba8d",
+    "motor-board-PTH.drl": "d1339c5ae4442e9fef5573dec76154a766008f53c47fadc4ca1041349e3ed49b"
+  },
+  "native_checks": "0 DRC, 0 ERC, 0 unconnected, 0 schematic parity issues",
+  "gerber_checks": {
+    "parser": "gerbonara",
+    "all_drill_positions_sizes_and_slot_axes_match_source": true,
+    "parsed_copper_layers": [
+      [
+        "top",
+        "copper"
+      ],
+      [
+        "bottom",
+        "copper"
+      ],
+      [
+        "inner_1",
+        "copper"
+      ],
+      [
+        "inner_2",
+        "copper"
+      ]
+    ],
+    "outline_centerline_bounds_mm": [
+      20.0,
+      -103.0,
+      120.0,
+      -20.0
+    ],
+    "npth_count": 6,
+    "pth_drill_objects": 210,
+    "plated_slots": 0,
+    "slot_dimensions_verified": false,
+    "renders": "Generated from exported Gerbers and Excellon, all viewed from top (bottom not mirrored)."
+  }
+}

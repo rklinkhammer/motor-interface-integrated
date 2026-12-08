@@ -1,0 +1,158 @@
+{
+  "changes": [
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "old_segments": 3,
+      "new_segments": 2,
+      "old_length_mm": 7.8189,
+      "new_length_mm": 7.8189
+    },
+    {
+      "net": "/Q2_B",
+      "layer": "B.Cu",
+      "old_segments": 4,
+      "new_segments": 2,
+      "old_length_mm": 37.702,
+      "new_length_mm": 37.1203
+    },
+    {
+      "net": "/ENABLE",
+      "layer": "B.Cu",
+      "old_segments": 4,
+      "new_segments": 2,
+      "old_length_mm": 12.7406,
+      "new_length_mm": 12.7406
+    },
+    {
+      "net": "/TXD_OUT",
+      "layer": "F.Cu",
+      "old_segments": 3,
+      "new_segments": 2,
+      "old_length_mm": 10.0518,
+      "new_length_mm": 9.2014
+    },
+    {
+      "net": "/RXD_IN",
+      "layer": "B.Cu",
+      "old_segments": 3,
+      "new_segments": 2,
+      "old_length_mm": 5.4473,
+      "new_length_mm": 4.5969
+    },
+    {
+      "net": "/RXD_IN",
+      "layer": "B.Cu",
+      "old_segments": 5,
+      "new_segments": 2,
+      "old_length_mm": 55.9328,
+      "new_length_mm": 55.9328
+    },
+    {
+      "net": "/RXD_IN",
+      "layer": "B.Cu",
+      "old_segments": 6,
+      "new_segments": 2,
+      "old_length_mm": 24.8969,
+      "new_length_mm": 24.5657
+    },
+    {
+      "net": "/GPIO3",
+      "layer": "F.Cu",
+      "old_segments": 6,
+      "new_segments": 2,
+      "old_length_mm": 20.2857,
+      "new_length_mm": 20.0765
+    },
+    {
+      "net": "/GPIO3",
+      "layer": "B.Cu",
+      "old_segments": 6,
+      "new_segments": 2,
+      "old_length_mm": 8.5595,
+      "new_length_mm": 8.5163
+    },
+    {
+      "net": "/GPIO46",
+      "layer": "F.Cu",
+      "old_segments": 5,
+      "new_segments": 2,
+      "old_length_mm": 19.5054,
+      "new_length_mm": 19.3355
+    },
+    {
+      "net": "/GPIO43",
+      "layer": "F.Cu",
+      "old_segments": 5,
+      "new_segments": 2,
+      "old_length_mm": 27.5265,
+      "new_length_mm": 27.5072
+    },
+    {
+      "net": "/GPIO44",
+      "layer": "F.Cu",
+      "old_segments": 4,
+      "new_segments": 2,
+      "old_length_mm": 31.0161,
+      "new_length_mm": 30.6114
+    },
+    {
+      "net": "/GPIO48",
+      "layer": "B.Cu",
+      "old_segments": 4,
+      "new_segments": 2,
+      "old_length_mm": 1.9522,
+      "new_length_mm": 1.9522
+    },
+    {
+      "net": "/RXD",
+      "layer": "F.Cu",
+      "old_segments": 5,
+      "new_segments": 2,
+      "old_length_mm": 18.689,
+      "new_length_mm": 18.689
+    },
+    {
+      "net": "/RXD",
+      "layer": "F.Cu",
+      "old_segments": 4,
+      "new_segments": 2,
+      "old_length_mm": 23.6754,
+      "new_length_mm": 23.6
+    },
+    {
+      "net": "/GPIO3",
+      "layer": "F.Cu",
+      "old_segments": 5,
+      "new_segments": 2,
+      "old_length_mm": 19.1504,
+      "new_length_mm": 19.1504
+    },
+    {
+      "net": "/RXD_IN",
+      "layer": "B.Cu",
+      "old_segments": 4,
+      "new_segments": 2,
+      "old_length_mm": 36.663,
+      "new_length_mm": 36.663
+    },
+    {
+      "net": "/RXD_IN",
+      "layer": "B.Cu",
+      "old_segments": 3,
+      "new_segments": 2,
+      "old_length_mm": 3.7193,
+      "new_length_mm": 3.7193
+    },
+    {
+      "net": "/GPIO3",
+      "layer": "F.Cu",
+      "old_segments": 3,
+      "new_segments": 2,
+      "old_length_mm": 52.4517,
+      "new_length_mm": 52.4517
+    }
+  ],
+  "segments_removed": 44,
+  "length_removed_mm": 3.5354
+}

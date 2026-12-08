@@ -1,0 +1,6 @@
+[
+  {
+    "action": "remove_dangling_stub",
+    "net": "SR"
+  }
+]
