@@ -26,10 +26,11 @@ monitor uses custom shared JST-XH/0.1-inch footprints with plated slots.
 are maintained in dmotor. Latest VIN/VM loss and no-motion behavior remain
 unexplained; a failed carrier is not confirmed.
 
-[Power distribution](power-distro/README.md) remains a schematic/wired prototype,
-not a routed PCB. Its older local motor TVS references do not describe Rev D;
-Rev D does not claim that protection. Converter, fuse, wiring and regenerative
-bus behavior still need practical verification.
+[Current power distribution](power-distro/README.md): two series 2S LiPo packs,
+30 A main fuse and switch, DROK 12 V buck-boost feeding all four motor boards,
+the monitor, and a 5 V / 5 A buck for the Zynq. Exact converter models, battery-sense
+wiring, branch protection and regenerative bus behavior remain to be recorded or
+checked. Existing power-distribution CAD describes the older proposal.
 
 [Historical boards and documentation](history/2026-12-07/README.md) retain older
 review generations. Original Rev A native projects, libraries, `panel/` and

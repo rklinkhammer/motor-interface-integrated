@@ -1,3 +1,6 @@
+> **Earlier proposed assembly, not confirmed installed.** See the [current reported power wiring](../README.md).
+> The current system uses a shared regulated 12 V distribution for motors and logic.
+
 # Power-distro breadboard build
 
 This layout separates the **solderless comparator/reference breadboard** from the

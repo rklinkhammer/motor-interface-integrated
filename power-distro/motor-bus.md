@@ -1,3 +1,6 @@
+> **Earlier proposed assembly, not confirmed installed.** See the [current reported power wiring](README.md).
+> The current system uses a shared regulated 12 V distribution for motors and logic.
+
 # Motor-bus surge subassembly — revision B
 
 Created 2026-11-11 for the four assembled motor boards. This is an editable

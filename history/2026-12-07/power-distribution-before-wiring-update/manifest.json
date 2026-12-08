@@ -1,0 +1,14 @@
+[
+  {
+    "original": "power-distro/README.md",
+    "sha256": "ec2ea51765b875760dbcf009c9809f9d55b8d95886170e351fa2ef526b37c974"
+  },
+  {
+    "original": "power-distro/motor-bus.md",
+    "sha256": "b48b4986edb4114c0a9cecb3dba0f801a9c03c4637c0c19de78adcc8e808f3a5"
+  },
+  {
+    "original": "power-distro/breadboard/BUILD.md",
+    "sha256": "6ba5e8e194b68a2160e128fa8d6eff93eb49b3debcb719619556dfd90e2682fd"
+  }
+]
