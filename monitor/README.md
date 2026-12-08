@@ -1,3 +1,7 @@
+> **Original Rev A reference.** Current design: [rev-b-review](rev-b-review/README.md).
+> Use the [current fabrication set](../fabrication/2026-12-06/README.md).
+> Retained native files support comparison and review tools.
+
 # Central monitor / protection module — rev A schematic
 
 One microcontroller for the whole vehicle performs all fault detection,

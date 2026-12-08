@@ -1,0 +1,20 @@
+[
+  {
+    "repository": "motor-interface-integrated",
+    "path": "README.md",
+    "archive": "history/2026-12-07/originals/README.md",
+    "sha256": "5b4404314449a3d32a9ff8b253f33366da35427e80b6133b28805c72be99ec53"
+  },
+  {
+    "repository": "motor-interface-integrated",
+    "path": "motor-board/README.md",
+    "archive": "history/2026-12-07/originals/motor-board/README.md",
+    "sha256": "ee738dd5de020fea54b206beab7e5ae0fb2615afd1075f404e708e12ad4c1c0a"
+  },
+  {
+    "repository": "motor-interface-integrated",
+    "path": "monitor/README.md",
+    "archive": "history/2026-12-07/originals/monitor/README.md",
+    "sha256": "b9f8f566e035d3e620c70eff4200dcb1cb5995064cc3e8e492da0990e4628cec"
+  }
+]

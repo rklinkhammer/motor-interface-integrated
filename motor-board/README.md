@@ -1,3 +1,7 @@
+> **Original Rev A reference.** Current design: [rev-d-review](rev-d-review/README.md).
+> Use the [current fabrication set](../fabrication/2026-12-06/README.md).
+> Retained native files support comparison and review tools.
+
 # Per-motor PCB — rev A schematic
 
 One identical board per motor; four per vehicle. Each board carries exactly
